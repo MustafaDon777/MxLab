@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATRIX // CODE PRACTICE TERMINAL</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Optional browser runtimes for SQL (sql.js) and Python (Pyodide) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+</head>
+<body class="theme-brown">
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <!-- Top Navbar: Language Tabs & Icon Theme Switch -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-glyph">(⌐■_■)</span>
+      <span class="brand-title">MATRIX_LAB</span>
+      <span class="brand-status" id="data-source-badge" title="Active practice dataset source" style="display: none;">MODE: INIT</span>
+    </div>
+
+    <nav class="lang-tabs" role="tablist" aria-label="Programming Languages">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-lang="sql" title="Switch to SQL practice challenges and references">
+        SQL
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-lang="python" title="Switch to Python practice challenges and references">
+        PYTHON
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-lang="js" title="Switch to JavaScript practice challenges and references">
+        JAVASCRIPT
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <button
+        class="btn btn-icon has-hover-tip"
+        id="theme-toggle-btn"
+        aria-label="Toggle color theme"
+        data-hover-info="Theme: Dark Brown — Click to switch to Matrix Green"
+        title="Theme: Dark Brown — Click to switch to Matrix Green"
+      >
+        <span class="theme-icon" id="theme-icon" aria-hidden="true">🌙</span>
+      </button>
+
+      <label
+        class="btn btn-ghost"
+        for="custom-json-input"
+        title="Load a custom JSON file containing practice questions for the active language"
+      >
+        LOAD JSON
+      </label>
+      <input type="file" id="custom-json-input" accept=".json,application/json" hidden />
+
+      <button
+        class="btn btn-xs mini-toggle"
+        id="toggle-sidebar-btn"
+        aria-expanded="true"
+        aria-controls="right-sidebar"
+        title="Minimize or expand the right topic sidebar"
+        style="display: none;"
+      >
+        SIDEBAR −
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace + Sticky Right Topic Sidebar -->
+  <div class="workspace" id="workspace">
+    <!-- Practice Arena -->
+    <main class="arena" id="practice-arena">
+      <div class="arena-toolbar">
+        <div class="filter-group">
+          <label for="topic-filter">TOPIC:</label>
+          <select id="topic-filter" title="Filter questions by topic">
+            <option value="ALL">All Topics</option>
+          </select>
+
+          <label for="level-filter">LEVEL:</label>
+          <select id="level-filter" title="Filter questions by difficulty level">
+            <option value="ALL">All Levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+
+        <div class="question-nav">
+          <button class="btn btn-sm" id="prev-q-btn" title="Previous filtered question">&lt; PREV</button>
+          <span id="q-counter" title="Current question index">0 / 0</span>
+          <button class="btn btn-sm" id="next-q-btn" title="Next filtered question">NEXT &gt;</button>
+          <button class="btn btn-sm btn-primary" id="random-q-btn" title="Pick a random question from the active filter">RANDOM Q</button>
+        </div>
+      </div>
+
+      <!-- Question Prompt -->
+      <section class="card question-card" id="question-panel">
+        <div class="meta-row">
+          <span class="badge badge-topic" id="q-topic">TOPIC</span>
+          <span class="badge badge-level" id="q-level">LEVEL</span>
+          <span class="q-id" id="q-id">#ID</span>
+        </div>
+        <h1 class="q-title" id="q-question">Loading challenge...</h1>
+      </section>
+
+      <!-- Input Data Section (Collapsible) -->
+      <section class="card io-card" data-collapsible="data-body">
+        <div class="card-header">
+          <h2>INPUT DATA TO USE</h2>
+          <div class="card-actions">
+            <button class="btn btn-xs" id="copy-data-btn" title="Copy input data to clipboard">COPY DATA</button>
+            <button class="btn btn-xs mini-btn" data-target="data-body" title="Minimize or expand Input Data">−</button>
+          </div>
+        </div>
+        <div class="collapsible-body" id="data-body">
+          <pre class="code-block"><code id="q-data"></code></pre>
+        </div>
+      </section>
+
+      <!-- Code Runner & Actual Output Section (Collapsible) -->
+      <section class="card workspace-card" data-collapsible="runner-body">
+        <div class="card-header">
+          <h2>YOUR CODE / TEST RUNNER</h2>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-primary" id="run-code-btn" title="Execute your code and display actual output">RUN CODE</button>
+            <button class="btn btn-sm" id="check-output-btn" title="Compare output against expected result at the bottom">COMPARE RESULT</button>
+            <button class="btn btn-sm btn-warn" id="toggle-answer-btn" title="Show or hide the reference solution code">REVEAL TRUE CODE</button>
+            <button class="btn btn-xs mini-btn" data-target="runner-body" title="Minimize or expand Code Runner">−</button>
+          </div>
+        </div>
+
+        <div class="collapsible-body" id="runner-body">
+          <textarea
+            id="user-code-input"
+            class="code-editor"
+            rows="9"
+            placeholder="// Write code to execute and see output, or paste a result to compare..."
+            spellcheck="false"
+          ></textarea>
+
+          <div class="runner-output-wrap">
+            <div class="card-header compact-header">
+              <h2>ACTUAL EXECUTION OUTPUT</h2>
+              <span class="runtime-status" id="runtime-status">RUNTIME: READY</span>
+            </div>
+            <pre class="code-block output-block"><code id="actual-output">// Click RUN CODE to execute your code and inspect the result.</code></pre>
+          </div>
+
+          <div class="runner-output-wrap">
+            <div class="card-header compact-header">
+              <h2>DATA CHANGES (BEFORE vs. AFTER)</h2>
+              <div class="card-actions">
+                <span class="runtime-status" id="data-diff-status">NO CHANGES YET</span>
+                <button class="btn btn-xs mini-btn" data-target="data-changes-output" title="Minimize or expand Data Changes">−</button>
+              </div>
+            </div>
+            <div class="side-by-side-box collapsible-body" id="data-changes-output">
+              <div class="sbs-col">
+                <div class="sbs-col-title">BEFORE</div>
+                <div class="sbs-lines" id="data-before-lines">// Run code to inspect data before execution.</div>
+              </div>
+              <div class="sbs-col">
+                <div class="sbs-col-title">AFTER</div>
+                <div class="sbs-lines" id="data-after-lines">// Run code to inspect data after execution.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Section: Expected Output, Output Diff & Comparison Result -->
+      <section class="card bottom-results-card" id="bottom-results-section">
+        <div class="grid-two">
+          <div class="sub-panel">
+            <div class="card-header compact-header">
+              <h2>EXPECTED ANSWER RESULT</h2>
+              <button class="btn btn-xs mini-btn" data-target="expected-body" title="Minimize or expand Expected Answer Result">−</button>
+            </div>
+            <div class="collapsible-body" id="expected-body">
+              <pre class="code-block expected-block"><code id="q-expected"></code></pre>
+            </div>
+          </div>
+
+          <div class="sub-panel">
+            <div class="card-header compact-header">
+              <h2>OUTPUT DIFF (EXPECTED VS ACTUAL)</h2>
+              <div class="card-actions">
+                <span class="runtime-status" id="output-diff-status">IDLE</span>
+                <button class="btn btn-xs mini-btn" data-target="diff-body" title="Minimize or expand Output Diff">−</button>
+              </div>
+            </div>
+            <div class="collapsible-body" id="diff-body">
+              <pre class="code-block diff-block"><code id="output-diff-output">// Run code or compare result to see line-by-line differences.</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="comparison-footer">
+          <div class="card-header compact-header">
+            <h2>COMPARISON RESULT</h2>
+            <button class="btn btn-xs mini-btn" data-target="comparison-body" title="Minimize or expand Comparison Result">−</button>
+          </div>
+          <div class="collapsible-body" id="comparison-body">
+            <div class="feedback-box idle-feedback" id="feedback-box">
+              Awaiting comparison. Click <strong>COMPARE RESULT</strong> after running code or entering an answer.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- True Answer Code Section (Collapsible) -->
+      <section class="card answer-card hidden" id="true-answer-panel">
+        <div class="card-header">
+          <h2>TRUE ANSWER CODE</h2>
+          <div class="card-actions">
+            <button class="btn btn-xs" id="load-answer-btn" title="Copy reference code into your editor">LOAD INTO EDITOR</button>
+            <button class="btn btn-xs" id="copy-answer-btn" title="Copy reference code to clipboard">COPY CODE</button>
+            <button class="btn btn-xs mini-btn" data-target="answer-body" title="Minimize or expand True Answer Code">−</button>
+          </div>
+        </div>
+        <div class="collapsible-body" id="answer-body">
+          <pre class="code-block answer-block"><code id="q-answer-code"></code></pre>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Sidebar: Sticky, Vertically Scrollable & Collapsible -->
+    <aside class="right-sidebar" id="right-sidebar" aria-label="Topic Reference Links">
+      <div class="sidebar-header">
+        <div>
+          <h2 id="sidebar-lang-title">SQL REFERENCES</h2>
+          <p>External docs &amp; tutorials</p>
+        </div>
+        <button
+          class="btn btn-xs mini-btn"
+          id="sidebar-collapse-inner-btn"
+          title="Minimize or expand Sidebar"
+        >
+          −
+        </button>
+      </div>
+      <div class="sidebar-body" id="sidebar-body">
+        <div class="topic-buttons" id="topic-links-list"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "JS-REQ-1",
+    "topic": "Requests",
+    "level": "Beginner",
+    "question": "Compute and log the total sum of numbers in the array.",
+    "data": "const nums = [10, 20, 30];",
+    "expectedResult": "60",
+    "answerCode": "const nums = [10, 20, 30];\nconst total = nums.reduce((acc, n) => acc + n, 0);\nconsole.log(total);"
+  },
+  {
+    "id": "JS-REQ-2",
+    "topic": "Requests",
+    "level": "Beginner",
+    "question": "Send a POST request with JSON body { \"ping\": true } using fetch.",
+    "data": "URL: /api/ping",
+    "expectedResult": "{ \"pong\": true }",
+    "answerCode": "async function sendPing() {\n  const res = await fetch(\"/api/ping\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ ping: true })\n  });\n  return await res.json();\n}"
+  },
+  {
+    "id": "JS-CRUD-1",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Filter and log items where active === true as formatted JSON.",
+    "data": "[{ \"id\": 1, \"active\": true }, { \"id\": 2, \"active\": false }, { \"id\": 3, \"active\": true }]",
+    "expectedResult": "[\n  {\n    \"id\": 1,\n    \"active\": true\n  },\n  {\n    \"id\": 3,\n    \"active\": true\n  }\n]",
+    "answerCode": "const items = [{ id: 1, active: true }, { id: 2, active: false }, { id: 3, active: true }];\nconst activeItems = items.filter((x) => x.active);\nconsole.log(JSON.stringify(activeItems, null, 2));"
+  },
+  {
+    "id": "JS-CRUD-2",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Update item with id 2 to have status 'DONE' in a new array without mutating the original.",
+    "data": "const list = [{ id: 1, status: 'OPEN' }, { id: 2, status: 'OPEN' }];",
+    "expectedResult": "[{\"id\":1,\"status\":\"OPEN\"},{\"id\":2,\"status\":\"DONE\"}]",
+    "answerCode": "const list = [{ id: 1, status: 'OPEN' }, { id: 2, status: 'OPEN' }];\nconst updated = list.map((item) => item.id === 2 ? { ...item, status: 'DONE' } : item);\nconsole.log(JSON.stringify(updated));"
+  },
+  {
+    "id": "JS-C2D-1",
+    "topic": "Canvas 2D",
+    "level": "Beginner",
+    "question": "Clear a 600x400 canvas using clearRect.",
+    "data": "canvas.width = 600; canvas.height = 400;",
+    "expectedResult": "Cleared 600x400 canvas",
+    "answerCode": "ctx.clearRect(0, 0, canvas.width, canvas.height);"
+  },
+  {
+    "id": "JS-C2D-2",
+    "topic": "Canvas 2D",
+    "level": "Intermediate",
+    "question": "Draw a 120x80 neon green rectangle at coordinates (20, 20) on a 2D canvas context.",
+    "data": "const ctx = canvas.getContext('2d');",
+    "expectedResult": "120x80 #00ff41 filled rectangle at (20, 20)",
+    "answerCode": "ctx.fillStyle = '#00ff41';\nctx.fillRect(20, 20, 120, 80);"
+  },
+  {
+    "id": "JS-C3D-1",
+    "topic": "Canvas 3D",
+    "level": "Intermediate",
+    "question": "Initialize a WebGL rendering context and clear the color buffer to black.",
+    "data": "const gl = canvas.getContext('webgl');",
+    "expectedResult": "gl clearColor(0.0, 0.0, 0.0, 1.0)",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.clearColor(0.0, 0.0, 0.0, 1.0);\ngl.clear(gl.COLOR_BUFFER_BIT);"
+  },
+  {
+    "id": "JS-WEBGL-1",
+    "topic": "Canvas WebGL",
+    "level": "Advanced",
+    "question": "Compile a fragment shader that outputs Matrix green vec4(0.0, 1.0, 0.25, 1.0).",
+    "data": "gl.createShader(gl.FRAGMENT_SHADER)",
+    "expectedResult": "Compiled WebGLShader object",
+    "answerCode": "const fragSource = `\n  precision mediump float;\n  void main() {\n    gl_FragColor = vec4(0.0, 1.0, 0.25, 1.0);\n  }\n`;\nconst shader = gl.createShader(gl.FRAGMENT_SHADER);\ngl.shaderSource(shader, fragSource);\ngl.compileShader(shader);"
+  },
+  {
+    "id": "JS-Q-009",
+    "topic": "Requests",
+    "level": "Beginner",
+    "question": "Perform a GET request to '/api/health' and log res.status.",
+    "data": "Endpoint: GET /api/health",
+    "expectedResult": "200",
+    "answerCode": "async function checkHealth() {\n  const res = await fetch(\"/api/health\");\n  console.log(res.status);\n}"
+  },
+  {
+    "id": "JS-Q-010",
+    "topic": "Requests",
+    "level": "Beginner",
+    "question": "Build a URLSearchParams query string for { page: 2, limit: 10 } and log it.",
+    "data": "{ page: 2, limit: 10 }",
+    "expectedResult": "page=2&limit=10",
+    "answerCode": "const params = new URLSearchParams({ page: \"2\", limit: \"10\" });\nconsole.log(params.toString());"
+  },
+  {
+    "id": "JS-Q-011",
+    "topic": "Requests",
+    "level": "Intermediate",
+    "question": "Send a GET request with a Bearer token header and check res.ok.",
+    "data": "Token: sec_token_99",
+    "expectedResult": "true",
+    "answerCode": "async function fetchSecure() {\n  const res = await fetch(\"/api/profile\", {\n    headers: { Authorization: \"Bearer sec_token_99\" }\n  });\n  console.log(res.ok);\n}"
+  },
+  {
+    "id": "JS-Q-012",
+    "topic": "Requests",
+    "level": "Intermediate",
+    "question": "Use Promise.all to fetch '/api/a' and '/api/b' concurrently and log count.",
+    "data": "Endpoints: /api/a, /api/b",
+    "expectedResult": "2",
+    "answerCode": "async function fetchBoth() {\n  const responses = await Promise.all([fetch(\"/api/a\"), fetch(\"/api/b\")]);\n  console.log(responses.length);\n}"
+  },
+  {
+    "id": "JS-Q-013",
+    "topic": "Requests",
+    "level": "Intermediate",
+    "question": "Send a PUT request with JSON body { role: 'ADMIN' } to '/api/users/1'.",
+    "data": "URL: /api/users/1",
+    "expectedResult": "PUT sent",
+    "answerCode": "async function updateRole() {\n  const res = await fetch(\"/api/users/1\", {\n    method: \"PUT\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ role: \"ADMIN\" })\n  });\n  console.log(res.status);\n}"
+  },
+  {
+    "id": "JS-Q-014",
+    "topic": "Requests",
+    "level": "Intermediate",
+    "question": "Send a DELETE request to '/api/items/7' using fetch.",
+    "data": "URL: /api/items/7",
+    "expectedResult": "200",
+    "answerCode": "async function deleteItem() {\n  const res = await fetch(\"/api/items/7\", { method: \"DELETE\" });\n  console.log(res.status);\n}"
+  },
+  {
+    "id": "JS-Q-015",
+    "topic": "Requests",
+    "level": "Advanced",
+    "question": "Create an AbortController and pass its signal to fetch('/api/slow').",
+    "data": "AbortController signal",
+    "expectedResult": "Signal attached",
+    "answerCode": "const controller = new AbortController();\nfetch(\"/api/slow\", { signal: controller.signal });\nconsole.log(Boolean(controller.signal));"
+  },
+  {
+    "id": "JS-Q-016",
+    "topic": "Requests",
+    "level": "Advanced",
+    "question": "Wrap a fetch call in try/catch and log 'FETCH_ERROR' on failure.",
+    "data": "URL: /api/unreachable",
+    "expectedResult": "FETCH_ERROR",
+    "answerCode": "async function safeGet() {\n  try {\n    const res = await fetch(\"/api/unreachable\");\n    if (!res.ok) throw new Error(String(res.status));\n  } catch (_) {\n    console.log(\"FETCH_ERROR\");\n  }\n}"
+  },
+  {
+    "id": "JS-Q-017",
+    "topic": "Requests",
+    "level": "Advanced",
+    "question": "Retry a fetch operation up to 2 times when response is not ok.",
+    "data": "Max retries: 2",
+    "expectedResult": "Retry helper defined",
+    "answerCode": "async function fetchWithRetry(url, retries = 2) {\n  for (let i = 0; i <= retries; i++) {\n    const res = await fetch(url);\n    if (res.ok) return res;\n  }\n  throw new Error(\"Failed after retries\");\n}"
+  },
+  {
+    "id": "JS-Q-018",
+    "topic": "Requests",
+    "level": "Advanced",
+    "question": "Read and log the 'content-type' header from a fetch Response object.",
+    "data": "res.headers.get('content-type')",
+    "expectedResult": "application/json",
+    "answerCode": "async function logContentType() {\n  const res = await fetch(\"/api/data\");\n  console.log(res.headers.get(\"content-type\"));\n}"
+  },
+  {
+    "id": "JS-Q-019",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Append a new task { id: 3, title: 'Ship' } to an array and log its new length.",
+    "data": "const tasks = [{ id: 1, title: 'Plan' }, { id: 2, title: 'Build' }];",
+    "expectedResult": "3",
+    "answerCode": "const tasks = [{ id: 1, title: \"Plan\" }, { id: 2, title: \"Build\" }];\nconst next = [...tasks, { id: 3, title: \"Ship\" }];\nconsole.log(next.length);"
+  },
+  {
+    "id": "JS-Q-020",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Find and log the user object with id === 2 from an array.",
+    "data": "[{ id: 1, name: 'Neo' }, { id: 2, name: 'Trinity' }]",
+    "expectedResult": "{\"id\":2,\"name\":\"Trinity\"}",
+    "answerCode": "const users = [{ id: 1, name: \"Neo\" }, { id: 2, name: \"Trinity\" }];\nconst found = users.find((u) => u.id === 2);\nconsole.log(JSON.stringify(found));"
+  },
+  {
+    "id": "JS-Q-021",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Remove the item with id === 2 from an array and log remaining IDs.",
+    "data": "[{ id: 1 }, { id: 2 }, { id: 3 }]",
+    "expectedResult": "[1,3]",
+    "answerCode": "const arr = [{ id: 1 }, { id: 2 }, { id: 3 }];\nconst filtered = arr.filter((x) => x.id !== 2).map((x) => x.id);\nconsole.log(JSON.stringify(filtered));"
+  },
+  {
+    "id": "JS-Q-022",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Upsert item { id: 3, qty: 5 } into an array of items by id.",
+    "data": "[{ id: 1, qty: 2 }, { id: 3, qty: 1 }]",
+    "expectedResult": "5",
+    "answerCode": "let items = [{ id: 1, qty: 2 }, { id: 3, qty: 1 }];\nconst incoming = { id: 3, qty: 5 };\nconst exists = items.some((x) => x.id === incoming.id);\nitems = exists ? items.map((x) => (x.id === incoming.id ? incoming : x)) : [...items, incoming];\nconsole.log(items.find((x) => x.id === 3).qty);"
+  },
+  {
+    "id": "JS-Q-023",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Sort records ascending by 'priority' without mutating the original array.",
+    "data": "[{ id: 'b', priority: 2 }, { id: 'a', priority: 1 }]",
+    "expectedResult": "a",
+    "answerCode": "const records = [{ id: \"b\", priority: 2 }, { id: \"a\", priority: 1 }];\nconst sorted = [...records].sort((x, y) => x.priority - y.priority);\nconsole.log(sorted[0].id);"
+  },
+  {
+    "id": "JS-Q-024",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Group items by 'role' and log count of 'dev' items.",
+    "data": "[{ role: 'dev' }, { role: 'ops' }, { role: 'dev' }]",
+    "expectedResult": "2",
+    "answerCode": "const rows = [{ role: \"dev\" }, { role: \"ops\" }, { role: \"dev\" }];\nconst counts = rows.reduce((acc, r) => { acc[r.role] = (acc[r.role] || 0) + 1; return acc; }, {});\nconsole.log(counts.dev);"
+  },
+  {
+    "id": "JS-Q-025",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Index an array of objects by 'id' into a plain lookup object.",
+    "data": "[{ id: 'k1', val: 10 }, { id: 'k2', val: 20 }]",
+    "expectedResult": "20",
+    "answerCode": "const list = [{ id: \"k1\", val: 10 }, { id: \"k2\", val: 20 }];\nconst byId = Object.fromEntries(list.map((item) => [item.id, item]));\nconsole.log(byId.k2.val);"
+  },
+  {
+    "id": "JS-Q-026",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Patch only specified fields on an object while preserving existing keys.",
+    "data": "base = { id: 1, name: 'Node', active: false }, patch = { active: true }",
+    "expectedResult": "{\"id\":1,\"name\":\"Node\",\"active\":true}",
+    "answerCode": "const base = { id: 1, name: \"Node\", active: false };\nconst patch = { active: true };\nconst next = { ...base, ...patch };\nconsole.log(JSON.stringify(next));"
+  },
+  {
+    "id": "JS-Q-027",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Deduplicate an array of IDs [1, 2, 2, 3, 1] and log the unique array.",
+    "data": "[1, 2, 2, 3, 1]",
+    "expectedResult": "[1,2,3]",
+    "answerCode": "const ids = [1, 2, 2, 3, 1];\nconst unique = [...new Set(ids)];\nconsole.log(JSON.stringify(unique));"
+  },
+  {
+    "id": "JS-Q-028",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Compute total sum of 'price' across all items in a cart array.",
+    "data": "[{ price: 15 }, { price: 25 }, { price: 60 }]",
+    "expectedResult": "100",
+    "answerCode": "const cart = [{ price: 15 }, { price: 25 }, { price: 60 }];\nconst total = cart.reduce((sum, x) => sum + x.price, 0);\nconsole.log(total);"
+  },
+  {
+    "id": "JS-Q-029",
+    "topic": "Canvas 2D",
+    "level": "Beginner",
+    "question": "Draw a filled circle centered at (150, 150) with radius 40 on a 2D canvas.",
+    "data": "ctx.beginPath(); ctx.arc(150, 150, 40, 0, Math.PI * 2); ctx.fill();",
+    "expectedResult": "Filled circle at (150, 150) r=40",
+    "answerCode": "ctx.beginPath();\nctx.arc(150, 150, 40, 0, Math.PI * 2);\nctx.fillStyle = \"#00ff41\";\nctx.fill();"
+  },
+  {
+    "id": "JS-Q-030",
+    "topic": "Canvas 2D",
+    "level": "Beginner",
+    "question": "Draw a straight line from (10, 10) to (200, 100) using stroke().",
+    "data": "moveTo(10, 10) -> lineTo(200, 100)",
+    "expectedResult": "Stroked line (10,10) to (200,100)",
+    "answerCode": "ctx.beginPath();\nctx.moveTo(10, 10);\nctx.lineTo(200, 100);\nctx.strokeStyle = \"#00e5ff\";\nctx.stroke();"
+  },
+  {
+    "id": "JS-Q-031",
+    "topic": "Canvas 2D",
+    "level": "Intermediate",
+    "question": "Render text 'SYSTEM ONLINE' at (30, 50) using fillText.",
+    "data": "font = '18px monospace'",
+    "expectedResult": "Rendered text SYSTEM ONLINE at (30, 50)",
+    "answerCode": "ctx.font = \"18px monospace\";\nctx.fillStyle = \"#00ff41\";\nctx.fillText(\"SYSTEM ONLINE\", 30, 50);"
+  },
+  {
+    "id": "JS-Q-032",
+    "topic": "Canvas 2D",
+    "level": "Intermediate",
+    "question": "Save canvas state, translate by (50, 50), draw a 20x20 rect, and restore state.",
+    "data": "ctx.save(), ctx.translate(50, 50), ctx.restore()",
+    "expectedResult": "Translated rect drawn and state restored",
+    "answerCode": "ctx.save();\nctx.translate(50, 50);\nctx.fillRect(0, 0, 20, 20);\nctx.restore();"
+  },
+  {
+    "id": "JS-Q-033",
+    "topic": "Canvas 2D",
+    "level": "Intermediate",
+    "question": "Stroke a 100x60 rectangle outline at (40, 40) with lineWidth = 3.",
+    "data": "strokeRect(40, 40, 100, 60)",
+    "expectedResult": "Stroked 100x60 rect at (40, 40)",
+    "answerCode": "ctx.lineWidth = 3;\nctx.strokeStyle = \"#ffb000\";\nctx.strokeRect(40, 40, 100, 60);"
+  },
+  {
+    "id": "JS-Q-034",
+    "topic": "Canvas 2D",
+    "level": "Intermediate",
+    "question": "Create a horizontal linear gradient from x=0 to x=200 and fill a 200x50 rect.",
+    "data": "createLinearGradient(0, 0, 200, 0)",
+    "expectedResult": "Gradient-filled 200x50 rect",
+    "answerCode": "const grad = ctx.createLinearGradient(0, 0, 200, 0);\ngrad.addColorStop(0, \"#003311\");\ngrad.addColorStop(1, \"#00ff41\");\nctx.fillStyle = grad;\nctx.fillRect(0, 0, 200, 50);"
+  },
+  {
+    "id": "JS-Q-035",
+    "topic": "Canvas 2D",
+    "level": "Advanced",
+    "question": "Schedule a 2D animation frame loop with requestAnimationFrame.",
+    "data": "requestAnimationFrame(tick)",
+    "expectedResult": "Animation loop scheduled",
+    "answerCode": "function tick() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n  requestAnimationFrame(tick);\n}\nrequestAnimationFrame(tick);"
+  },
+  {
+    "id": "JS-Q-036",
+    "topic": "Canvas 2D",
+    "level": "Advanced",
+    "question": "Rotate canvas context by 45 degrees (Math.PI / 4) around origin.",
+    "data": "ctx.rotate(Math.PI / 4)",
+    "expectedResult": "Rotated by 45 deg",
+    "answerCode": "ctx.rotate(Math.PI / 4);\nctx.fillRect(0, 0, 50, 25);"
+  },
+  {
+    "id": "JS-Q-037",
+    "topic": "Canvas 2D",
+    "level": "Advanced",
+    "question": "Set globalAlpha to 0.5 before drawing an overlay rectangle.",
+    "data": "ctx.globalAlpha = 0.5",
+    "expectedResult": "Semi-transparent overlay drawn",
+    "answerCode": "ctx.globalAlpha = 0.5;\nctx.fillStyle = \"#00ff41\";\nctx.fillRect(0, 0, 100, 100);"
+  },
+  {
+    "id": "JS-Q-038",
+    "topic": "Canvas 2D",
+    "level": "Advanced",
+    "question": "Measure the pixel width of string 'MATRIX' using ctx.measureText('MATRIX').width.",
+    "data": "ctx.measureText('MATRIX').width",
+    "expectedResult": "Text width measured",
+    "answerCode": "ctx.font = \"16px monospace\";\nconst metrics = ctx.measureText(\"MATRIX\");\nconsole.log(typeof metrics.width);"
+  },
+  {
+    "id": "JS-Q-039",
+    "topic": "Canvas 3D",
+    "level": "Beginner",
+    "question": "Enable depth testing in a WebGL context using gl.enable(gl.DEPTH_TEST).",
+    "data": "gl.enable(gl.DEPTH_TEST)",
+    "expectedResult": "DEPTH_TEST enabled",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.enable(gl.DEPTH_TEST);\nconsole.log(gl.isEnabled(gl.DEPTH_TEST));"
+  },
+  {
+    "id": "JS-Q-040",
+    "topic": "Canvas 3D",
+    "level": "Beginner",
+    "question": "Set the WebGL viewport to match canvas width and height.",
+    "data": "gl.viewport(0, 0, canvas.width, canvas.height)",
+    "expectedResult": "Viewport set",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.viewport(0, 0, canvas.width, canvas.height);\nconsole.log(\"Viewport set\");"
+  },
+  {
+    "id": "JS-Q-041",
+    "topic": "Canvas 3D",
+    "level": "Intermediate",
+    "question": "Create a WebGL buffer, bind it to ARRAY_BUFFER, and upload a Float32Array.",
+    "data": "Float32Array([-0.5, -0.5, 0.5, -0.5, 0.0, 0.5])",
+    "expectedResult": "Buffer uploaded",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconst buf = gl.createBuffer();\ngl.bindBuffer(gl.ARRAY_BUFFER, buf);\ngl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-0.5, -0.5, 0.5, -0.5, 0.0, 0.5]), gl.STATIC_DRAW);\nconsole.log(\"Buffer uploaded\");"
+  },
+  {
+    "id": "JS-Q-042",
+    "topic": "Canvas 3D",
+    "level": "Intermediate",
+    "question": "Create a WebGLProgram, attach vertex and fragment shaders, link, and use it.",
+    "data": "gl.createProgram(), gl.linkProgram(prog)",
+    "expectedResult": "Program linked",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconst prog = gl.createProgram();\ngl.attachShader(prog, vertShader);\ngl.attachShader(prog, fragShader);\ngl.linkProgram(prog);\ngl.useProgram(prog);\nconsole.log(gl.getProgramParameter(prog, gl.LINK_STATUS));"
+  },
+  {
+    "id": "JS-Q-043",
+    "topic": "Canvas 3D",
+    "level": "Intermediate",
+    "question": "Draw 3 vertices as a triangle using gl.drawArrays(gl.TRIANGLES, 0, 3).",
+    "data": "gl.drawArrays(gl.TRIANGLES, 0, 3)",
+    "expectedResult": "Drew 3 vertices",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.drawArrays(gl.TRIANGLES, 0, 3);\nconsole.log(\"Drew 3 vertices\");"
+  },
+  {
+    "id": "JS-Q-044",
+    "topic": "Canvas 3D",
+    "level": "Intermediate",
+    "question": "Clear both COLOR_BUFFER_BIT and DEPTH_BUFFER_BIT in WebGL.",
+    "data": "gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT",
+    "expectedResult": "Buffers cleared",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);\nconsole.log(\"Buffers cleared\");"
+  },
+  {
+    "id": "JS-Q-045",
+    "topic": "Canvas 3D",
+    "level": "Advanced",
+    "question": "Enable vertex attribute array and specify vertexAttribPointer for 2 floats per vertex.",
+    "data": "size = 2, type = gl.FLOAT",
+    "expectedResult": "Vertex attribute configured",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconst loc = gl.getAttribLocation(prog, \"a_pos\");\ngl.enableVertexAttribArray(loc);\ngl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);\nconsole.log(\"Vertex attribute configured\");"
+  },
+  {
+    "id": "JS-Q-046",
+    "topic": "Canvas 3D",
+    "level": "Advanced",
+    "question": "Create a 4x4 identity matrix as a Float32Array of 16 elements.",
+    "data": "16 floats for 4x4 matrix",
+    "expectedResult": "16",
+    "answerCode": "const mat4 = new Float32Array([\n  1, 0, 0, 0,\n  0, 1, 0, 0,\n  0, 0, 1, 0,\n  0, 0, 0, 1\n]);\nconsole.log(mat4.length);"
+  },
+  {
+    "id": "JS-Q-047",
+    "topic": "Canvas 3D",
+    "level": "Advanced",
+    "question": "Upload a 4x4 matrix uniform using gl.uniformMatrix4fv.",
+    "data": "gl.uniformMatrix4fv(uLoc, false, mat4)",
+    "expectedResult": "Matrix uniform uploaded",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconst uLoc = gl.getUniformLocation(prog, \"u_mvp\");\ngl.uniformMatrix4fv(uLoc, false, mat4);\nconsole.log(\"Matrix uniform uploaded\");"
+  },
+  {
+    "id": "JS-Q-048",
+    "topic": "Canvas 3D",
+    "level": "Advanced",
+    "question": "Enable face culling with gl.enable(gl.CULL_FACE) and cull BACK faces.",
+    "data": "gl.cullFace(gl.BACK)",
+    "expectedResult": "Backface culling enabled",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.enable(gl.CULL_FACE);\ngl.cullFace(gl.BACK);\nconsole.log(\"Backface culling enabled\");"
+  },
+  {
+    "id": "JS-Q-049",
+    "topic": "Canvas WebGL",
+    "level": "Beginner",
+    "question": "Create a WebGL vertex shader object using gl.createShader(gl.VERTEX_SHADER).",
+    "data": "gl.createShader(gl.VERTEX_SHADER)",
+    "expectedResult": "Vertex shader created",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconst vs = gl.createShader(gl.VERTEX_SHADER);\nconsole.log(Boolean(vs));"
+  },
+  {
+    "id": "JS-Q-050",
+    "topic": "Canvas WebGL",
+    "level": "Beginner",
+    "question": "Check shader compilation status with gl.getShaderParameter(shader, gl.COMPILE_STATUS).",
+    "data": "gl.COMPILE_STATUS",
+    "expectedResult": "true",
+    "answerCode": "const ok = gl.getShaderParameter(shader, gl.COMPILE_STATUS);\nconsole.log(Boolean(ok));"
+  },
+  {
+    "id": "JS-Q-051",
+    "topic": "Canvas WebGL",
+    "level": "Intermediate",
+    "question": "Write a vertex shader in GLSL ES 1.00 passing vec2 a_pos to gl_Position.",
+    "data": "attribute vec2 a_pos;",
+    "expectedResult": "Vertex shader source ready",
+    "answerCode": "const vertSource = `\n  attribute vec2 a_pos;\n  void main() {\n    gl_Position = vec4(a_pos, 0.0, 1.0);\n  }\n`;\nconsole.log(vertSource.trim().length > 0);"
+  },
+  {
+    "id": "JS-Q-052",
+    "topic": "Canvas WebGL",
+    "level": "Intermediate",
+    "question": "Pass a uniform float u_time into a fragment shader using gl.uniform1f.",
+    "data": "uniform float u_time;",
+    "expectedResult": "Uniform float set",
+    "answerCode": "const uTime = gl.getUniformLocation(prog, \"u_time\");\ngl.uniform1f(uTime, 1.5);\nconsole.log(\"Uniform float set\");"
+  },
+  {
+    "id": "JS-Q-053",
+    "topic": "Canvas WebGL",
+    "level": "Intermediate",
+    "question": "Create a 2D WebGL texture with gl.createTexture() and bind to gl.TEXTURE_2D.",
+    "data": "gl.TEXTURE_2D",
+    "expectedResult": "Texture bound",
+    "answerCode": "const tex = gl.createTexture();\ngl.bindTexture(gl.TEXTURE_2D, tex);\nconsole.log(Boolean(tex));"
+  },
+  {
+    "id": "JS-Q-054",
+    "topic": "Canvas WebGL",
+    "level": "Intermediate",
+    "question": "Set texture wrap and filter parameters using gl.texParameteri.",
+    "data": "gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE",
+    "expectedResult": "Texture params set",
+    "answerCode": "gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);\ngl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);\nconsole.log(\"Texture params set\");"
+  },
+  {
+    "id": "JS-Q-055",
+    "topic": "Canvas WebGL",
+    "level": "Advanced",
+    "question": "Compute UV coordinates in a fragment shader from gl_FragCoord and uniform vec2 u_resolution.",
+    "data": "vec2 uv = gl_FragCoord.xy / u_resolution;",
+    "expectedResult": "UV fragment shader ready",
+    "answerCode": "const fs = `\n  precision mediump float;\n  uniform vec2 u_resolution;\n  void main() {\n    vec2 uv = gl_FragCoord.xy / u_resolution;\n    gl_FragColor = vec4(uv.x, uv.y, 0.5, 1.0);\n  }\n`;\nconsole.log(fs.includes(\"u_resolution\"));"
+  },
+  {
+    "id": "JS-Q-056",
+    "topic": "Canvas WebGL",
+    "level": "Advanced",
+    "question": "Inspect gl.getShaderInfoLog(shader) when shader compilation fails.",
+    "data": "gl.getShaderInfoLog(shader)",
+    "expectedResult": "Info log retrieved",
+    "answerCode": "const log = gl.getShaderInfoLog(shader);\nconsole.log(typeof log);"
+  },
+  {
+    "id": "JS-Q-057",
+    "topic": "Canvas WebGL",
+    "level": "Advanced",
+    "question": "Enable alpha blending in WebGL with gl.enable(gl.BLEND) and gl.blendFunc.",
+    "data": "gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA",
+    "expectedResult": "Blending enabled",
+    "answerCode": "gl.enable(gl.BLEND);\ngl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);\nconsole.log(\"Blending enabled\");"
+  },
+  {
+    "id": "JS-Q-058",
+    "topic": "Canvas WebGL",
+    "level": "Advanced",
+    "question": "Upload a 1x1 RGBA pixel texture using gl.texImage2D with Uint8Array([0, 255, 65, 255]).",
+    "data": "1x1 RGBA green pixel",
+    "expectedResult": "1x1 texture uploaded",
+    "answerCode": "const px = new Uint8Array([0, 255, 65, 255]);\ngl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, px);\nconsole.log(\"1x1 texture uploaded\");"
+  },
+  {
+    "id": "JS-Q-059",
+    "topic": "Requests",
+    "level": "Beginner",
+    "question": "Log the JSON string representation of { ok: true, code: 200 }.",
+    "data": "{ ok: true, code: 200 }",
+    "expectedResult": "{\"ok\":true,\"code\":200}",
+    "answerCode": "console.log(JSON.stringify({ ok: true, code: 200 }));"
+  },
+  {
+    "id": "JS-Q-060",
+    "topic": "Requests",
+    "level": "Intermediate",
+    "question": "Parse JSON string '{\"total\":45}' and log total * 2.",
+    "data": "'{\"total\":45}'",
+    "expectedResult": "90",
+    "answerCode": "const data = JSON.parse('{\"total\":45}');\nconsole.log(data.total * 2);"
+  },
+  {
+    "id": "JS-Q-061",
+    "topic": "Requests",
+    "level": "Advanced",
+    "question": "Check response status before calling res.json() and throw Error if !res.ok.",
+    "data": "if (!res.ok) throw new Error(...)",
+    "expectedResult": "Guarded JSON fetch",
+    "answerCode": "async function getJson(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return await res.json();\n}"
+  },
+  {
+    "id": "JS-Q-062",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Map array [2, 4, 6] to doubled values and log as JSON.",
+    "data": "[2, 4, 6]",
+    "expectedResult": "[4,8,12]",
+    "answerCode": "const out = [2, 4, 6].map((n) => n * 2);\nconsole.log(JSON.stringify(out));"
+  },
+  {
+    "id": "JS-Q-063",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Check if any item in [{ id: 1 }, { id: 2 }] has id === 2 using .some().",
+    "data": "[{ id: 1 }, { id: 2 }]",
+    "expectedResult": "true",
+    "answerCode": "const exists = [{ id: 1 }, { id: 2 }].some((x) => x.id === 2);\nconsole.log(exists);"
+  },
+  {
+    "id": "JS-Q-064",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Check if all items in [{ ok: true }, { ok: true }] have ok === true using .every().",
+    "data": "[{ ok: true }, { ok: true }]",
+    "expectedResult": "true",
+    "answerCode": "const allOk = [{ ok: true }, { ok: true }].every((x) => x.ok);\nconsole.log(allOk);"
+  },
+  {
+    "id": "JS-Q-065",
+    "topic": "Canvas 2D",
+    "level": "Beginner",
+    "question": "Set fillStyle to '#100906' and fill a 100x100 rectangle at (0, 0).",
+    "data": "fillStyle = '#100906'",
+    "expectedResult": "Filled 100x100 rect",
+    "answerCode": "ctx.fillStyle = \"#100906\";\nctx.fillRect(0, 0, 100, 100);"
+  },
+  {
+    "id": "JS-Q-066",
+    "topic": "Canvas 2D",
+    "level": "Intermediate",
+    "question": "Draw a closed triangle path using moveTo, lineTo, and closePath().",
+    "data": "(50, 10) -> (90, 80) -> (10, 80)",
+    "expectedResult": "Closed triangle drawn",
+    "answerCode": "ctx.beginPath();\nctx.moveTo(50, 10);\nctx.lineTo(90, 80);\nctx.lineTo(10, 80);\nctx.closePath();\nctx.stroke();"
+  },
+  {
+    "id": "JS-Q-067",
+    "topic": "Canvas 2D",
+    "level": "Advanced",
+    "question": "Scale the 2D canvas context by (2, 2) before drawing a 25x25 rectangle.",
+    "data": "ctx.scale(2, 2)",
+    "expectedResult": "Scaled rect drawn",
+    "answerCode": "ctx.scale(2, 2);\nctx.fillRect(10, 10, 25, 25);"
+  },
+  {
+    "id": "JS-Q-068",
+    "topic": "Canvas 3D",
+    "level": "Beginner",
+    "question": "Request a 'webgl' context from a canvas element and log whether it is truthy.",
+    "data": "canvas.getContext('webgl')",
+    "expectedResult": "true",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconsole.log(Boolean(gl));"
+  },
+  {
+    "id": "JS-Q-069",
+    "topic": "Canvas 3D",
+    "level": "Intermediate",
+    "question": "Create a WebGL vertex buffer and bind it to gl.ARRAY_BUFFER.",
+    "data": "gl.createBuffer()",
+    "expectedResult": "Buffer bound",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconst b = gl.createBuffer();\ngl.bindBuffer(gl.ARRAY_BUFFER, b);\nconsole.log(Boolean(b));"
+  },
+  {
+    "id": "JS-Q-070",
+    "topic": "Canvas 3D",
+    "level": "Advanced",
+    "question": "Set depth function to gl.LEQUAL using gl.depthFunc(gl.LEQUAL).",
+    "data": "gl.depthFunc(gl.LEQUAL)",
+    "expectedResult": "Depth func set",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.enable(gl.DEPTH_TEST);\ngl.depthFunc(gl.LEQUAL);\nconsole.log(\"Depth func set\");"
+  },
+  {
+    "id": "JS-Q-071",
+    "topic": "Canvas WebGL",
+    "level": "Beginner",
+    "question": "Create a fragment shader with gl.createShader(gl.FRAGMENT_SHADER) and log truthiness.",
+    "data": "gl.FRAGMENT_SHADER",
+    "expectedResult": "true",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconst fs = gl.createShader(gl.FRAGMENT_SHADER);\nconsole.log(Boolean(fs));"
+  },
+  {
+    "id": "JS-Q-072",
+    "topic": "Canvas WebGL",
+    "level": "Intermediate",
+    "question": "Attach a compiled shader to a WebGLProgram using gl.attachShader.",
+    "data": "gl.attachShader(program, shader)",
+    "expectedResult": "Shader attached",
+    "answerCode": "gl.attachShader(program, shader);\nconsole.log(\"Shader attached\");"
+  },
+  {
+    "id": "JS-Q-073",
+    "topic": "Canvas WebGL",
+    "level": "Advanced",
+    "question": "Write a fragment shader that outputs solid amber vec4(1.0, 0.7, 0.0, 1.0).",
+    "data": "vec4(1.0, 0.7, 0.0, 1.0)",
+    "expectedResult": "Amber fragment shader created",
+    "answerCode": "const src = `\n  precision mediump float;\n  void main() {\n    gl_FragColor = vec4(1.0, 0.7, 0.0, 1.0);\n  }\n`;\nconst s = gl.createShader(gl.FRAGMENT_SHADER);\ngl.shaderSource(s, src);\ngl.compileShader(s);\nconsole.log(gl.getShaderParameter(s, gl.COMPILE_STATUS));"
+  },
+  {
+    "id": "JS-Q-074",
+    "topic": "Requests",
+    "level": "Beginner",
+    "question": "Compute average of [10, 20, 30] and log it.",
+    "data": "[10, 20, 30]",
+    "expectedResult": "20",
+    "answerCode": "const arr = [10, 20, 30];\nconsole.log(arr.reduce((a, b) => a + b, 0) / arr.length);"
+  },
+  {
+    "id": "JS-Q-075",
+    "topic": "Requests",
+    "level": "Intermediate",
+    "question": "Send a POST request with JSON { action: 'sync' } and await res.json().",
+    "data": "URL: /api/sync",
+    "expectedResult": "POST JSON sent",
+    "answerCode": "async function postSync() {\n  const res = await fetch(\"/api/sync\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ action: \"sync\" })\n  });\n  return await res.json();\n}"
+  },
+  {
+    "id": "JS-Q-076",
+    "topic": "Requests",
+    "level": "Advanced",
+    "question": "Build a query string from { q: 'sql', limit: 5 } using URLSearchParams.",
+    "data": "{ q: 'sql', limit: 5 }",
+    "expectedResult": "q=sql&limit=5",
+    "answerCode": "const qs = new URLSearchParams({ q: \"sql\", limit: \"5\" }).toString();\nconsole.log(qs);"
+  },
+  {
+    "id": "JS-Q-077",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Filter array [5, 12, 8, 20] for values > 10 and log as JSON.",
+    "data": "[5, 12, 8, 20]",
+    "expectedResult": "[12,20]",
+    "answerCode": "const res = [5, 12, 8, 20].filter((x) => x > 10);\nconsole.log(JSON.stringify(res));"
+  },
+  {
+    "id": "JS-Q-078",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Update 'count' property of item id=1 to 99 in a new array.",
+    "data": "[{ id: 1, count: 0 }, { id: 2, count: 3 }]",
+    "expectedResult": "99",
+    "answerCode": "const list = [{ id: 1, count: 0 }, { id: 2, count: 3 }];\nconst next = list.map((x) => (x.id === 1 ? { ...x, count: 99 } : x));\nconsole.log(next[0].count);"
+  },
+  {
+    "id": "JS-Q-079",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Remove item with id === 1 from [{ id: 1 }, { id: 2 }] and log length.",
+    "data": "[{ id: 1 }, { id: 2 }]",
+    "expectedResult": "1",
+    "answerCode": "const next = [{ id: 1 }, { id: 2 }].filter((x) => x.id !== 1);\nconsole.log(next.length);"
+  },
+  {
+    "id": "JS-Q-080",
+    "topic": "Canvas 2D",
+    "level": "Beginner",
+    "question": "Clear region (0, 0, 100, 100) on 2D context using clearRect.",
+    "data": "clearRect(0, 0, 100, 100)",
+    "expectedResult": "Cleared 100x100 region",
+    "answerCode": "ctx.clearRect(0, 0, 100, 100);"
+  },
+  {
+    "id": "JS-Q-081",
+    "topic": "Canvas 2D",
+    "level": "Intermediate",
+    "question": "Draw a filled square of size 50 at (10, 10) on ctx.",
+    "data": "fillRect(10, 10, 50, 50)",
+    "expectedResult": "Filled 50x50 square",
+    "answerCode": "ctx.fillStyle = \"#00ff41\";\nctx.fillRect(10, 10, 50, 50);"
+  },
+  {
+    "id": "JS-Q-082",
+    "topic": "Canvas 2D",
+    "level": "Advanced",
+    "question": "Draw text 'OK' at (20, 20) with font '14px monospace'.",
+    "data": "fillText('OK', 20, 20)",
+    "expectedResult": "Drew OK",
+    "answerCode": "ctx.font = \"14px monospace\";\nctx.fillText(\"OK\", 20, 20);"
+  },
+  {
+    "id": "JS-Q-083",
+    "topic": "Canvas 3D",
+    "level": "Beginner",
+    "question": "Set clear color to (0.1, 0.1, 0.1, 1.0) and clear COLOR_BUFFER_BIT.",
+    "data": "gl.clearColor(0.1, 0.1, 0.1, 1.0)",
+    "expectedResult": "Cleared to dark gray",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.clearColor(0.1, 0.1, 0.1, 1.0);\ngl.clear(gl.COLOR_BUFFER_BIT);"
+  },
+  {
+    "id": "JS-Q-084",
+    "topic": "Canvas 3D",
+    "level": "Intermediate",
+    "question": "Create a WebGL program using gl.createProgram() and log truthiness.",
+    "data": "gl.createProgram()",
+    "expectedResult": "true",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconst p = gl.createProgram();\nconsole.log(Boolean(p));"
+  },
+  {
+    "id": "JS-Q-085",
+    "topic": "Canvas 3D",
+    "level": "Advanced",
+    "question": "Bind null to gl.ARRAY_BUFFER to unbind current buffer.",
+    "data": "gl.bindBuffer(gl.ARRAY_BUFFER, null)",
+    "expectedResult": "Unbound ARRAY_BUFFER",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.bindBuffer(gl.ARRAY_BUFFER, null);\nconsole.log(\"Unbound ARRAY_BUFFER\");"
+  },
+  {
+    "id": "JS-Q-086",
+    "topic": "Canvas WebGL",
+    "level": "Beginner",
+    "question": "Attach shader source with gl.shaderSource(shader, src).",
+    "data": "gl.shaderSource(shader, src)",
+    "expectedResult": "Source attached",
+    "answerCode": "gl.shaderSource(shader, \"void main() { gl_FragColor = vec4(1.0); }\");\nconsole.log(\"Source attached\");"
+  },
+  {
+    "id": "JS-Q-087",
+    "topic": "Canvas WebGL",
+    "level": "Intermediate",
+    "question": "Compile a shader with gl.compileShader(shader).",
+    "data": "gl.compileShader(shader)",
+    "expectedResult": "Shader compiled",
+    "answerCode": "gl.compileShader(shader);\nconsole.log(\"Shader compiled\");"
+  },
+  {
+    "id": "JS-Q-088",
+    "topic": "Canvas WebGL",
+    "level": "Advanced",
+    "question": "Link a WebGLProgram with gl.linkProgram(program) and log LINK_STATUS.",
+    "data": "gl.LINK_STATUS",
+    "expectedResult": "true",
+    "answerCode": "gl.linkProgram(program);\nconsole.log(Boolean(gl.getProgramParameter(program, gl.LINK_STATUS)));"
+  },
+  {
+    "id": "JS-Q-089",
+    "topic": "Requests",
+    "level": "Beginner",
+    "question": "Sum [1, 2, 3, 4] using reduce and log the result.",
+    "data": "[1, 2, 3, 4]",
+    "expectedResult": "10",
+    "answerCode": "console.log([1, 2, 3, 4].reduce((a, b) => a + b, 0));"
+  },
+  {
+    "id": "JS-Q-090",
+    "topic": "Requests",
+    "level": "Intermediate",
+    "question": "Send a GET request with fetch('/api/items') and return await res.json().",
+    "data": "URL: /api/items",
+    "expectedResult": "GET JSON returned",
+    "answerCode": "async function getItems() {\n  const res = await fetch(\"/api/items\");\n  return await res.json();\n}"
+  },
+  {
+    "id": "JS-Q-091",
+    "topic": "Requests",
+    "level": "Advanced",
+    "question": "Send POST request with JSON { id: 10 } and Content-Type header.",
+    "data": "{ id: 10 }",
+    "expectedResult": "POST sent",
+    "answerCode": "async function sendId() {\n  const res = await fetch(\"/api/items\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ id: 10 })\n  });\n  console.log(res.status);\n}"
+  },
+  {
+    "id": "JS-Q-092",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Filter [1, 2, 3, 4] for even numbers and log as JSON.",
+    "data": "[1, 2, 3, 4]",
+    "expectedResult": "[2,4]",
+    "answerCode": "console.log(JSON.stringify([1, 2, 3, 4].filter((n) => n % 2 === 0)));"
+  },
+  {
+    "id": "JS-Q-093",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Map [{ v: 1 }, { v: 2 }] to [{ v: 2 }, { v: 3 }] without mutating input.",
+    "data": "[{ v: 1 }, { v: 2 }]",
+    "expectedResult": "[{\"v\":2},{\"v\":3}]",
+    "answerCode": "const out = [{ v: 1 }, { v: 2 }].map((x) => ({ ...x, v: x.v + 1 }));\nconsole.log(JSON.stringify(out));"
+  },
+  {
+    "id": "JS-Q-094",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Find the first item with active === true in [{ active: false }, { active: true }].",
+    "data": "[{ active: false }, { active: true }]",
+    "expectedResult": "true",
+    "answerCode": "const item = [{ active: false }, { active: true }].find((x) => x.active);\nconsole.log(item.active);"
+  },
+  {
+    "id": "JS-Q-095",
+    "topic": "Canvas 2D",
+    "level": "Beginner",
+    "question": "Clear full canvas from (0, 0) to (canvas.width, canvas.height).",
+    "data": "canvas.width, canvas.height",
+    "expectedResult": "Full canvas cleared",
+    "answerCode": "ctx.clearRect(0, 0, canvas.width, canvas.height);"
+  },
+  {
+    "id": "JS-Q-096",
+    "topic": "Canvas 2D",
+    "level": "Intermediate",
+    "question": "Draw a 60x40 filled rectangle at (15, 25).",
+    "data": "fillRect(15, 25, 60, 40)",
+    "expectedResult": "Drew 60x40 rect",
+    "answerCode": "ctx.fillStyle = \"#00ff41\";\nctx.fillRect(15, 25, 60, 40);"
+  },
+  {
+    "id": "JS-Q-097",
+    "topic": "Canvas 2D",
+    "level": "Advanced",
+    "question": "Draw a circle arc from 0 to Math.PI at (100, 100) with radius 30.",
+    "data": "arc(100, 100, 30, 0, Math.PI)",
+    "expectedResult": "Half circle drawn",
+    "answerCode": "ctx.beginPath();\nctx.arc(100, 100, 30, 0, Math.PI);\nctx.stroke();"
+  },
+  {
+    "id": "JS-Q-098",
+    "topic": "Canvas 3D",
+    "level": "Beginner",
+    "question": "Clear color buffer with gl.clear(gl.COLOR_BUFFER_BIT).",
+    "data": "gl.COLOR_BUFFER_BIT",
+    "expectedResult": "Color buffer cleared",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.clear(gl.COLOR_BUFFER_BIT);\nconsole.log(\"Color buffer cleared\");"
+  },
+  {
+    "id": "JS-Q-099",
+    "topic": "Canvas 3D",
+    "level": "Intermediate",
+    "question": "Set gl.clearColor(0.0, 0.0, 0.0, 1.0).",
+    "data": "RGBA(0, 0, 0, 1)",
+    "expectedResult": "Clear color set",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.clearColor(0.0, 0.0, 0.0, 1.0);\nconsole.log(\"Clear color set\");"
+  },
+  {
+    "id": "JS-Q-100",
+    "topic": "Canvas 3D",
+    "level": "Advanced",
+    "question": "Use a linked WebGLProgram with gl.useProgram(program).",
+    "data": "gl.useProgram(program)",
+    "expectedResult": "Program active",
+    "answerCode": "gl.useProgram(program);\nconsole.log(\"Program active\");"
+  },
+  {
+    "id": "JS-Q-101",
+    "topic": "Canvas WebGL",
+    "level": "Beginner",
+    "question": "Create a fragment shader with gl.createShader(gl.FRAGMENT_SHADER).",
+    "data": "gl.FRAGMENT_SHADER",
+    "expectedResult": "Fragment shader created",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconst fs = gl.createShader(gl.FRAGMENT_SHADER);\nconsole.log(Boolean(fs));"
+  },
+  {
+    "id": "JS-Q-102",
+    "topic": "Canvas WebGL",
+    "level": "Intermediate",
+    "question": "Compile a fragment shader outputting green vec4(0.0, 1.0, 0.0, 1.0).",
+    "data": "vec4(0.0, 1.0, 0.0, 1.0)",
+    "expectedResult": "true",
+    "answerCode": "const src = \"precision mediump float; void main() { gl_FragColor = vec4(0.0, 1.0, 0.0, 1.0); }\";\nconst s = gl.createShader(gl.FRAGMENT_SHADER);\ngl.shaderSource(s, src);\ngl.compileShader(s);\nconsole.log(Boolean(gl.getShaderParameter(s, gl.COMPILE_STATUS)));"
+  },
+  {
+    "id": "JS-Q-103",
+    "topic": "Canvas WebGL",
+    "level": "Advanced",
+    "question": "Query attribute location for 'a_position' using gl.getAttribLocation.",
+    "data": "attribute name: 'a_position'",
+    "expectedResult": "Attrib location queried",
+    "answerCode": "const loc = gl.getAttribLocation(program, \"a_position\");\nconsole.log(typeof loc);"
+  },
+  {
+    "id": "JS-Q-104",
+    "topic": "Requests",
+    "level": "Beginner",
+    "question": "Log the sum of [5, 10, 15].",
+    "data": "[5, 10, 15]",
+    "expectedResult": "30",
+    "answerCode": "console.log([5, 10, 15].reduce((a, b) => a + b, 0));"
+  },
+  {
+    "id": "JS-Q-105",
+    "topic": "Requests",
+    "level": "Intermediate",
+    "question": "Send POST JSON { ok: true } to '/api/test' with fetch.",
+    "data": "URL: /api/test",
+    "expectedResult": "POST sent",
+    "answerCode": "async function postTest() {\n  const res = await fetch(\"/api/test\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ ok: true })\n  });\n  return await res.json();\n}"
+  },
+  {
+    "id": "JS-Q-106",
+    "topic": "Requests",
+    "level": "Advanced",
+    "question": "Format { a: 1, b: 2 } as a query string with URLSearchParams.",
+    "data": "{ a: 1, b: 2 }",
+    "expectedResult": "a=1&b=2",
+    "answerCode": "console.log(new URLSearchParams({ a: \"1\", b: \"2\" }).toString());"
+  },
+  {
+    "id": "JS-Q-107",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Filter [10, 25, 30] for numbers >= 25 and log as JSON.",
+    "data": "[10, 25, 30]",
+    "expectedResult": "[25,30]",
+    "answerCode": "console.log(JSON.stringify([10, 25, 30].filter((x) => x >= 25)));"
+  },
+  {
+    "id": "JS-Q-108",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Update status of id === 1 to 'DONE' in [{ id: 1, status: 'OPEN' }].",
+    "data": "[{ id: 1, status: 'OPEN' }]",
+    "expectedResult": "DONE",
+    "answerCode": "const next = [{ id: 1, status: \"OPEN\" }].map((x) => (x.id === 1 ? { ...x, status: \"DONE\" } : x));\nconsole.log(next[0].status);"
+  },
+  {
+    "id": "JS-Q-109",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Add item { id: 4 } to [{ id: 1 }] and log array length.",
+    "data": "[{ id: 1 }]",
+    "expectedResult": "2",
+    "answerCode": "const next = [...[{ id: 1 }], { id: 4 }];\nconsole.log(next.length);"
+  },
+  {
+    "id": "JS-Q-110",
+    "topic": "Canvas 2D",
+    "level": "Beginner",
+    "question": "Clear 400x300 canvas with clearRect(0, 0, 400, 300).",
+    "data": "400x300",
+    "expectedResult": "Cleared 400x300",
+    "answerCode": "ctx.clearRect(0, 0, 400, 300);"
+  },
+  {
+    "id": "JS-Q-111",
+    "topic": "Canvas 2D",
+    "level": "Intermediate",
+    "question": "Fill a 80x40 rectangle at (0, 0) with color '#00ff41'.",
+    "data": "fillRect(0, 0, 80, 40)",
+    "expectedResult": "Drew 80x40 green rect",
+    "answerCode": "ctx.fillStyle = \"#00ff41\";\nctx.fillRect(0, 0, 80, 40);"
+  },
+  {
+    "id": "JS-Q-112",
+    "topic": "Canvas 2D",
+    "level": "Advanced",
+    "question": "Stroke a rectangle at (10, 10) with width 50 and height 50.",
+    "data": "strokeRect(10, 10, 50, 50)",
+    "expectedResult": "Stroked 50x50 square",
+    "answerCode": "ctx.strokeStyle = \"#00ff41\";\nctx.strokeRect(10, 10, 50, 50);"
+  },
+  {
+    "id": "JS-Q-113",
+    "topic": "Canvas 3D",
+    "level": "Beginner",
+    "question": "Get WebGL context and clear color buffer.",
+    "data": "getContext('webgl')",
+    "expectedResult": "Cleared",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.clearColor(0, 0, 0, 1);\ngl.clear(gl.COLOR_BUFFER_BIT);\nconsole.log(\"Cleared\");"
+  },
+  {
+    "id": "JS-Q-114",
+    "topic": "Canvas 3D",
+    "level": "Intermediate",
+    "question": "Create a WebGL buffer with gl.createBuffer().",
+    "data": "gl.createBuffer()",
+    "expectedResult": "true",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconsole.log(Boolean(gl.createBuffer()));"
+  },
+  {
+    "id": "JS-Q-115",
+    "topic": "Canvas 3D",
+    "level": "Advanced",
+    "question": "Call gl.drawArrays(gl.TRIANGLES, 0, 3).",
+    "data": "gl.TRIANGLES, 0, 3",
+    "expectedResult": "Drawn",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.drawArrays(gl.TRIANGLES, 0, 3);\nconsole.log(\"Drawn\");"
+  },
+  {
+    "id": "JS-Q-116",
+    "topic": "Canvas WebGL",
+    "level": "Beginner",
+    "question": "Create a fragment shader with gl.createShader(gl.FRAGMENT_SHADER).",
+    "data": "gl.FRAGMENT_SHADER",
+    "expectedResult": "true",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconsole.log(Boolean(gl.createShader(gl.FRAGMENT_SHADER)));"
+  },
+  {
+    "id": "JS-Q-117",
+    "topic": "Canvas WebGL",
+    "level": "Intermediate",
+    "question": "Compile a fragment shader outputting vec4(0.0, 1.0, 0.25, 1.0).",
+    "data": "vec4(0.0, 1.0, 0.25, 1.0)",
+    "expectedResult": "Compiled",
+    "answerCode": "const src = \"precision mediump float; void main() { gl_FragColor = vec4(0.0, 1.0, 0.25, 1.0); }\";\nconst s = gl.createShader(gl.FRAGMENT_SHADER);\ngl.shaderSource(s, src);\ngl.compileShader(s);\nconsole.log(\"Compiled\");"
+  },
+  {
+    "id": "JS-Q-118",
+    "topic": "Canvas WebGL",
+    "level": "Advanced",
+    "question": "Query uniform location for 'u_color' using gl.getUniformLocation.",
+    "data": "uniform name: 'u_color'",
+    "expectedResult": "Uniform queried",
+    "answerCode": "const loc = gl.getUniformLocation(program, \"u_color\");\nconsole.log(loc !== undefined);"
+  },
+  {
+    "id": "JS-Q-119",
+    "topic": "Requests",
+    "level": "Beginner",
+    "question": "Log the sum of [2, 4, 6, 8].",
+    "data": "[2, 4, 6, 8]",
+    "expectedResult": "20",
+    "answerCode": "console.log([2, 4, 6, 8].reduce((a, b) => a + b, 0));"
+  },
+  {
+    "id": "JS-Q-120",
+    "topic": "Requests",
+    "level": "Intermediate",
+    "question": "Send a GET request to '/api/status' using fetch.",
+    "data": "URL: /api/status",
+    "expectedResult": "GET sent",
+    "answerCode": "async function getStatus() {\n  const res = await fetch(\"/api/status\");\n  return await res.json();\n}"
+  },
+  {
+    "id": "JS-Q-121",
+    "topic": "Requests",
+    "level": "Advanced",
+    "question": "Send a POST request with JSON { ping: true } using fetch.",
+    "data": "{ ping: true }",
+    "expectedResult": "POST sent",
+    "answerCode": "async function pingApi() {\n  const res = await fetch(\"/api/ping\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ ping: true })\n  });\n  return await res.json();\n}"
+  },
+  {
+    "id": "JS-Q-122",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Filter [1, 2, 3, 4, 5] for values > 3 and log as JSON.",
+    "data": "[1, 2, 3, 4, 5]",
+    "expectedResult": "[4,5]",
+    "answerCode": "console.log(JSON.stringify([1, 2, 3, 4, 5].filter((x) => x > 3)));"
+  },
+  {
+    "id": "JS-Q-123",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Update item id=2 status to 'DONE' without mutating original array.",
+    "data": "[{ id: 1, status: 'OPEN' }, { id: 2, status: 'OPEN' }]",
+    "expectedResult": "DONE",
+    "answerCode": "const list = [{ id: 1, status: \"OPEN\" }, { id: 2, status: \"OPEN\" }];\nconst updated = list.map((x) => (x.id === 2 ? { ...x, status: \"DONE\" } : x));\nconsole.log(updated[1].status);"
+  },
+  {
+    "id": "JS-Q-124",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Count items with active === true in [{ active: true }, { active: false }, { active: true }].",
+    "data": "3 items",
+    "expectedResult": "2",
+    "answerCode": "const items = [{ active: true }, { active: false }, { active: true }];\nconsole.log(items.filter((x) => x.active).length);"
+  },
+  {
+    "id": "JS-Q-125",
+    "topic": "Canvas 2D",
+    "level": "Beginner",
+    "question": "Clear 600x400 canvas with clearRect(0, 0, 600, 400).",
+    "data": "600x400",
+    "expectedResult": "Cleared 600x400",
+    "answerCode": "ctx.clearRect(0, 0, 600, 400);"
+  },
+  {
+    "id": "JS-Q-126",
+    "topic": "Canvas 2D",
+    "level": "Intermediate",
+    "question": "Draw a 120x80 neon green rectangle at (20, 20).",
+    "data": "fillStyle = '#00ff41', fillRect(20, 20, 120, 80)",
+    "expectedResult": "Drew 120x80 rect",
+    "answerCode": "ctx.fillStyle = \"#00ff41\";\nctx.fillRect(20, 20, 120, 80);"
+  },
+  {
+    "id": "JS-Q-127",
+    "topic": "Canvas 2D",
+    "level": "Advanced",
+    "question": "Draw a circle at (80, 80) with radius 25 and fill it.",
+    "data": "arc(80, 80, 25, 0, Math.PI * 2)",
+    "expectedResult": "Filled circle drawn",
+    "answerCode": "ctx.beginPath();\nctx.arc(80, 80, 25, 0, Math.PI * 2);\nctx.fillStyle = \"#00ff41\";\nctx.fill();"
+  },
+  {
+    "id": "JS-Q-128",
+    "topic": "Canvas 3D",
+    "level": "Beginner",
+    "question": "Initialize WebGL context and clear color buffer to black.",
+    "data": "gl.clearColor(0.0, 0.0, 0.0, 1.0)",
+    "expectedResult": "Cleared black",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.clearColor(0.0, 0.0, 0.0, 1.0);\ngl.clear(gl.COLOR_BUFFER_BIT);\nconsole.log(\"Cleared black\");"
+  },
+  {
+    "id": "JS-Q-129",
+    "topic": "Canvas 3D",
+    "level": "Intermediate",
+    "question": "Enable gl.DEPTH_TEST on WebGL context.",
+    "data": "gl.enable(gl.DEPTH_TEST)",
+    "expectedResult": "true",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.enable(gl.DEPTH_TEST);\nconsole.log(gl.isEnabled(gl.DEPTH_TEST));"
+  },
+  {
+    "id": "JS-Q-130",
+    "topic": "Canvas 3D",
+    "level": "Advanced",
+    "question": "Set gl.viewport(0, 0, 800, 600).",
+    "data": "800x600",
+    "expectedResult": "Viewport set",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.viewport(0, 0, 800, 600);\nconsole.log(\"Viewport set\");"
+  },
+  {
+    "id": "JS-Q-131",
+    "topic": "Canvas WebGL",
+    "level": "Beginner",
+    "question": "Create fragment shader with gl.createShader(gl.FRAGMENT_SHADER).",
+    "data": "gl.FRAGMENT_SHADER",
+    "expectedResult": "true",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconsole.log(Boolean(gl.createShader(gl.FRAGMENT_SHADER)));"
+  },
+  {
+    "id": "JS-Q-132",
+    "topic": "Canvas WebGL",
+    "level": "Intermediate",
+    "question": "Compile fragment shader with vec4(0.0, 1.0, 0.25, 1.0).",
+    "data": "vec4(0.0, 1.0, 0.25, 1.0)",
+    "expectedResult": "Compiled",
+    "answerCode": "const src = \"precision mediump float; void main() { gl_FragColor = vec4(0.0, 1.0, 0.25, 1.0); }\";\nconst s = gl.createShader(gl.FRAGMENT_SHADER);\ngl.shaderSource(s, src);\ngl.compileShader(s);\nconsole.log(\"Compiled\");"
+  },
+  {
+    "id": "JS-Q-133",
+    "topic": "Canvas WebGL",
+    "level": "Advanced",
+    "question": "Link program and check gl.LINK_STATUS.",
+    "data": "gl.LINK_STATUS",
+    "expectedResult": "Linked",
+    "answerCode": "gl.linkProgram(program);\nconsole.log(gl.getProgramParameter(program, gl.LINK_STATUS) ? \"Linked\" : \"Failed\");"
+  },
+  {
+    "id": "JS-Q-134",
+    "topic": "Requests",
+    "level": "Beginner",
+    "question": "Log the sum of [3, 6, 9].",
+    "data": "[3, 6, 9]",
+    "expectedResult": "18",
+    "answerCode": "console.log([3, 6, 9].reduce((a, b) => a + b, 0));"
+  },
+  {
+    "id": "JS-Q-135",
+    "topic": "Requests",
+    "level": "Intermediate",
+    "question": "Send GET request to '/api/v1/ping' using fetch.",
+    "data": "URL: /api/v1/ping",
+    "expectedResult": "GET sent",
+    "answerCode": "async function ping() {\n  const res = await fetch(\"/api/v1/ping\");\n  return await res.json();\n}"
+  },
+  {
+    "id": "JS-Q-136",
+    "topic": "Requests",
+    "level": "Advanced",
+    "question": "Send POST JSON { status: 'ok' } using fetch.",
+    "data": "{ status: 'ok' }",
+    "expectedResult": "POST sent",
+    "answerCode": "async function postStatus() {\n  const res = await fetch(\"/api/v1/status\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ status: \"ok\" })\n  });\n  return await res.json();\n}"
+  },
+  {
+    "id": "JS-Q-137",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Filter [2, 5, 8, 11] for numbers > 6 and log as JSON.",
+    "data": "[2, 5, 8, 11]",
+    "expectedResult": "[8,11]",
+    "answerCode": "console.log(JSON.stringify([2, 5, 8, 11].filter((n) => n > 6)));"
+  },
+  {
+    "id": "JS-Q-138",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Update item id=1 name to 'Updated' in [{ id: 1, name: 'Old' }].",
+    "data": "[{ id: 1, name: 'Old' }]",
+    "expectedResult": "Updated",
+    "answerCode": "const out = [{ id: 1, name: \"Old\" }].map((x) => (x.id === 1 ? { ...x, name: \"Updated\" } : x));\nconsole.log(out[0].name);"
+  },
+  {
+    "id": "JS-Q-139",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Filter active === true items from [{ id: 1, active: true }, { id: 2, active: false }] and log length.",
+    "data": "2 items",
+    "expectedResult": "1",
+    "answerCode": "const list = [{ id: 1, active: true }, { id: 2, active: false }];\nconsole.log(list.filter((x) => x.active).length);"
+  },
+  {
+    "id": "JS-Q-140",
+    "topic": "Canvas 2D",
+    "level": "Beginner",
+    "question": "Clear 200x200 area using clearRect(0, 0, 200, 200).",
+    "data": "200x200",
+    "expectedResult": "Cleared 200x200",
+    "answerCode": "ctx.clearRect(0, 0, 200, 200);"
+  },
+  {
+    "id": "JS-Q-141",
+    "topic": "Canvas 2D",
+    "level": "Intermediate",
+    "question": "Fill a 100x50 rectangle at (10, 10).",
+    "data": "fillRect(10, 10, 100, 50)",
+    "expectedResult": "Drew 100x50 rect",
+    "answerCode": "ctx.fillRect(10, 10, 100, 50);"
+  },
+  {
+    "id": "JS-Q-142",
+    "topic": "Canvas 2D",
+    "level": "Advanced",
+    "question": "Draw a line from (0, 0) to (100, 100) and stroke it.",
+    "data": "(0,0) -> (100,100)",
+    "expectedResult": "Drew line",
+    "answerCode": "ctx.beginPath();\nctx.moveTo(0, 0);\nctx.lineTo(100, 100);\nctx.stroke();"
+  },
+  {
+    "id": "JS-Q-143",
+    "topic": "Canvas 3D",
+    "level": "Beginner",
+    "question": "Clear WebGL color buffer.",
+    "data": "gl.clear(gl.COLOR_BUFFER_BIT)",
+    "expectedResult": "Cleared",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.clear(gl.COLOR_BUFFER_BIT);\nconsole.log(\"Cleared\");"
+  },
+  {
+    "id": "JS-Q-144",
+    "topic": "Canvas 3D",
+    "level": "Intermediate",
+    "question": "Create buffer with gl.createBuffer() and bind ARRAY_BUFFER.",
+    "data": "gl.ARRAY_BUFFER",
+    "expectedResult": "Bound",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());\nconsole.log(\"Bound\");"
+  },
+  {
+    "id": "JS-Q-145",
+    "topic": "Canvas 3D",
+    "level": "Advanced",
+    "question": "Enable gl.DEPTH_TEST and clear depth buffer.",
+    "data": "gl.DEPTH_BUFFER_BIT",
+    "expectedResult": "Depth ready",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.enable(gl.DEPTH_TEST);\ngl.clear(gl.DEPTH_BUFFER_BIT);\nconsole.log(\"Depth ready\");"
+  },
+  {
+    "id": "JS-Q-146",
+    "topic": "Canvas WebGL",
+    "level": "Beginner",
+    "question": "Create fragment shader with gl.createShader(gl.FRAGMENT_SHADER).",
+    "data": "gl.FRAGMENT_SHADER",
+    "expectedResult": "Created",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconsole.log(gl.createShader(gl.FRAGMENT_SHADER) ? \"Created\" : \"Error\");"
+  },
+  {
+    "id": "JS-Q-147",
+    "topic": "Canvas WebGL",
+    "level": "Intermediate",
+    "question": "Compile fragment shader with green color.",
+    "data": "vec4(0.0, 1.0, 0.25, 1.0)",
+    "expectedResult": "Compiled",
+    "answerCode": "const src = \"precision mediump float; void main() { gl_FragColor = vec4(0.0, 1.0, 0.25, 1.0); }\";\nconst s = gl.createShader(gl.FRAGMENT_SHADER);\ngl.shaderSource(s, src);\ngl.compileShader(s);\nconsole.log(\"Compiled\");"
+  },
+  {
+    "id": "JS-Q-148",
+    "topic": "Canvas WebGL",
+    "level": "Advanced",
+    "question": "Use program with gl.useProgram(program).",
+    "data": "gl.useProgram(program)",
+    "expectedResult": "Used",
+    "answerCode": "gl.useProgram(program);\nconsole.log(\"Used\");"
+  },
+  {
+    "id": "JS-Q-149",
+    "topic": "Requests",
+    "level": "Beginner",
+    "question": "Log sum of [10, 20, 30, 40].",
+    "data": "[10, 20, 30, 40]",
+    "expectedResult": "100",
+    "answerCode": "console.log([10, 20, 30, 40].reduce((a, b) => a + b, 0));"
+  },
+  {
+    "id": "JS-Q-150",
+    "topic": "Requests",
+    "level": "Intermediate",
+    "question": "Send GET request to '/api/items' with fetch.",
+    "data": "URL: /api/items",
+    "expectedResult": "GET sent",
+    "answerCode": "async function fetchItems() {\n  const res = await fetch(\"/api/items\");\n  return await res.json();\n}"
+  },
+  {
+    "id": "JS-Q-151",
+    "topic": "Requests",
+    "level": "Advanced",
+    "question": "Send POST JSON { ping: true } to '/api/ping'.",
+    "data": "{ ping: true }",
+    "expectedResult": "POST sent",
+    "answerCode": "async function sendPing() {\n  const res = await fetch(\"/api/ping\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ ping: true })\n  });\n  return await res.json();\n}"
+  },
+  {
+    "id": "JS-Q-152",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Filter [1, 2, 3, 4] for x > 2 and log as JSON.",
+    "data": "[1, 2, 3, 4]",
+    "expectedResult": "[3,4]",
+    "answerCode": "console.log(JSON.stringify([1, 2, 3, 4].filter((x) => x > 2)));"
+  },
+  {
+    "id": "JS-Q-153",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Update item id=2 status to 'DONE' without mutating original.",
+    "data": "[{ id: 1, status: 'OPEN' }, { id: 2, status: 'OPEN' }]",
+    "expectedResult": "DONE",
+    "answerCode": "const list = [{ id: 1, status: \"OPEN\" }, { id: 2, status: \"OPEN\" }];\nconst next = list.map((x) => (x.id === 2 ? { ...x, status: \"DONE\" } : x));\nconsole.log(next[1].status);"
+  },
+  {
+    "id": "JS-Q-154",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Filter active === true items from [{ active: true }, { active: false }, { active: true }].",
+    "data": "3 items",
+    "expectedResult": "2",
+    "answerCode": "const items = [{ active: true }, { active: false }, { active: true }];\nconsole.log(items.filter((x) => x.active).length);"
+  },
+  {
+    "id": "JS-Q-155",
+    "topic": "Canvas 2D",
+    "level": "Beginner",
+    "question": "Clear 600x400 canvas with clearRect.",
+    "data": "600x400",
+    "expectedResult": "Cleared",
+    "answerCode": "ctx.clearRect(0, 0, 600, 400);"
+  },
+  {
+    "id": "JS-Q-156",
+    "topic": "Canvas 2D",
+    "level": "Intermediate",
+    "question": "Draw 120x80 neon green rectangle at (20, 20).",
+    "data": "fillRect(20, 20, 120, 80)",
+    "expectedResult": "Drawn",
+    "answerCode": "ctx.fillStyle = \"#00ff41\";\nctx.fillRect(20, 20, 120, 80);"
+  },
+  {
+    "id": "JS-Q-157",
+    "topic": "Canvas 2D",
+    "level": "Advanced",
+    "question": "Draw text 'MATRIX' at (40, 40).",
+    "data": "fillText('MATRIX', 40, 40)",
+    "expectedResult": "Drawn",
+    "answerCode": "ctx.fillText(\"MATRIX\", 40, 40);"
+  },
+  {
+    "id": "JS-Q-158",
+    "topic": "Canvas 3D",
+    "level": "Beginner",
+    "question": "Clear WebGL color buffer to black.",
+    "data": "gl.clearColor(0, 0, 0, 1)",
+    "expectedResult": "Cleared",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.clearColor(0, 0, 0, 1);\ngl.clear(gl.COLOR_BUFFER_BIT);\nconsole.log(\"Cleared\");"
+  },
+  {
+    "id": "JS-Q-159",
+    "topic": "Canvas 3D",
+    "level": "Intermediate",
+    "question": "Enable DEPTH_TEST on WebGL context.",
+    "data": "gl.enable(gl.DEPTH_TEST)",
+    "expectedResult": "Enabled",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.enable(gl.DEPTH_TEST);\nconsole.log(\"Enabled\");"
+  },
+  {
+    "id": "JS-Q-160",
+    "topic": "Canvas 3D",
+    "level": "Advanced",
+    "question": "Set gl.viewport(0, 0, 600, 400).",
+    "data": "600x400",
+    "expectedResult": "Set",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.viewport(0, 0, 600, 400);\nconsole.log(\"Set\");"
+  },
+  {
+    "id": "JS-Q-161",
+    "topic": "Canvas WebGL",
+    "level": "Beginner",
+    "question": "Create fragment shader with gl.createShader(gl.FRAGMENT_SHADER).",
+    "data": "gl.FRAGMENT_SHADER",
+    "expectedResult": "Created",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconsole.log(gl.createShader(gl.FRAGMENT_SHADER) ? \"Created\" : \"Err\");"
+  },
+  {
+    "id": "JS-Q-162",
+    "topic": "Canvas WebGL",
+    "level": "Intermediate",
+    "question": "Compile fragment shader with vec4(0.0, 1.0, 0.25, 1.0).",
+    "data": "vec4(0.0, 1.0, 0.25, 1.0)",
+    "expectedResult": "Compiled",
+    "answerCode": "const src = \"precision mediump float; void main() { gl_FragColor = vec4(0.0, 1.0, 0.25, 1.0); }\";\nconst s = gl.createShader(gl.FRAGMENT_SHADER);\ngl.shaderSource(s, src);\ngl.compileShader(s);\nconsole.log(\"Compiled\");"
+  },
+  {
+    "id": "JS-Q-163",
+    "topic": "Canvas WebGL",
+    "level": "Advanced",
+    "question": "Link WebGL program with gl.linkProgram(program).",
+    "data": "gl.linkProgram(program)",
+    "expectedResult": "Linked",
+    "answerCode": "gl.linkProgram(program);\nconsole.log(\"Linked\");"
+  },
+  {
+    "id": "JS-Q-164",
+    "topic": "Requests",
+    "level": "Beginner",
+    "question": "Log sum of [1, 2, 3].",
+    "data": "[1, 2, 3]",
+    "expectedResult": "6",
+    "answerCode": "console.log([1, 2, 3].reduce((a, b) => a + b, 0));"
+  },
+  {
+    "id": "JS-Q-165",
+    "topic": "Requests",
+    "level": "Intermediate",
+    "question": "Send GET request to '/api/ping'.",
+    "data": "URL: /api/ping",
+    "expectedResult": "GET sent",
+    "answerCode": "async function getPing() {\n  const res = await fetch(\"/api/ping\");\n  return await res.json();\n}"
+  },
+  {
+    "id": "JS-Q-166",
+    "topic": "Requests",
+    "level": "Advanced",
+    "question": "Send POST JSON { ok: true } to '/api/ok'.",
+    "data": "{ ok: true }",
+    "expectedResult": "POST sent",
+    "answerCode": "async function postOk() {\n  const res = await fetch(\"/api/ok\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ ok: true })\n  });\n  return await res.json();\n}"
+  },
+  {
+    "id": "JS-Q-167",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Filter [10, 20, 30] for values > 15 and log as JSON.",
+    "data": "[10, 20, 30]",
+    "expectedResult": "[20,30]",
+    "answerCode": "console.log(JSON.stringify([10, 20, 30].filter((x) => x > 15)));"
+  },
+  {
+    "id": "JS-Q-168",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Update status of id=1 to 'DONE' in [{ id: 1, status: 'OPEN' }].",
+    "data": "[{ id: 1, status: 'OPEN' }]",
+    "expectedResult": "DONE",
+    "answerCode": "const next = [{ id: 1, status: \"OPEN\" }].map((x) => (x.id === 1 ? { ...x, status: \"DONE\" } : x));\nconsole.log(next[0].status);"
+  },
+  {
+    "id": "JS-Q-169",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Count active items in [{ active: true }, { active: true }].",
+    "data": "2 items",
+    "expectedResult": "2",
+    "answerCode": "console.log([{ active: true }, { active: true }].filter((x) => x.active).length);"
+  },
+  {
+    "id": "JS-Q-170",
+    "topic": "Canvas 2D",
+    "level": "Beginner",
+    "question": "Clear canvas with clearRect(0, 0, canvas.width, canvas.height).",
+    "data": "canvas size",
+    "expectedResult": "Cleared",
+    "answerCode": "ctx.clearRect(0, 0, canvas.width, canvas.height);"
+  },
+  {
+    "id": "JS-Q-171",
+    "topic": "Canvas 2D",
+    "level": "Intermediate",
+    "question": "Draw 50x50 green rectangle at (0, 0).",
+    "data": "fillRect(0, 0, 50, 50)",
+    "expectedResult": "Drawn",
+    "answerCode": "ctx.fillStyle = \"#00ff41\";\nctx.fillRect(0, 0, 50, 50);"
+  },
+  {
+    "id": "JS-Q-172",
+    "topic": "Canvas 2D",
+    "level": "Advanced",
+    "question": "Stroke a rectangle at (20, 20) of size 40x40.",
+    "data": "strokeRect(20, 20, 40, 40)",
+    "expectedResult": "Stroked",
+    "answerCode": "ctx.strokeRect(20, 20, 40, 40);"
+  },
+  {
+    "id": "JS-Q-173",
+    "topic": "Canvas 3D",
+    "level": "Beginner",
+    "question": "Clear WebGL color buffer.",
+    "data": "gl.COLOR_BUFFER_BIT",
+    "expectedResult": "Cleared",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.clear(gl.COLOR_BUFFER_BIT);\nconsole.log(\"Cleared\");"
+  },
+  {
+    "id": "JS-Q-174",
+    "topic": "Canvas 3D",
+    "level": "Intermediate",
+    "question": "Bind a new buffer to gl.ARRAY_BUFFER.",
+    "data": "gl.createBuffer()",
+    "expectedResult": "Bound",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());\nconsole.log(\"Bound\");"
+  },
+  {
+    "id": "JS-Q-175",
+    "topic": "Canvas 3D",
+    "level": "Advanced",
+    "question": "Call gl.drawArrays(gl.TRIANGLES, 0, 3).",
+    "data": "3 vertices",
+    "expectedResult": "Drawn",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.drawArrays(gl.TRIANGLES, 0, 3);\nconsole.log(\"Drawn\");"
+  },
+  {
+    "id": "JS-Q-176",
+    "topic": "Canvas WebGL",
+    "level": "Beginner",
+    "question": "Create fragment shader with gl.createShader(gl.FRAGMENT_SHADER).",
+    "data": "gl.FRAGMENT_SHADER",
+    "expectedResult": "Created",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconsole.log(gl.createShader(gl.FRAGMENT_SHADER) ? \"Created\" : \"Err\");"
+  },
+  {
+    "id": "JS-Q-177",
+    "topic": "Canvas WebGL",
+    "level": "Intermediate",
+    "question": "Compile fragment shader with green vec4(0.0, 1.0, 0.25, 1.0).",
+    "data": "vec4(0.0, 1.0, 0.25, 1.0)",
+    "expectedResult": "Compiled",
+    "answerCode": "const src = \"precision mediump float; void main() { gl_FragColor = vec4(0.0, 1.0, 0.25, 1.0); }\";\nconst s = gl.createShader(gl.FRAGMENT_SHADER);\ngl.shaderSource(s, src);\ngl.compileShader(s);\nconsole.log(\"Compiled\");"
+  },
+  {
+    "id": "JS-Q-178",
+    "topic": "Canvas WebGL",
+    "level": "Advanced",
+    "question": "Use WebGL program with gl.useProgram(program).",
+    "data": "gl.useProgram(program)",
+    "expectedResult": "Used",
+    "answerCode": "gl.useProgram(program);\nconsole.log(\"Used\");"
+  },
+  {
+    "id": "JS-Q-179",
+    "topic": "Requests",
+    "level": "Beginner",
+    "question": "Log sum of [4, 8, 12].",
+    "data": "[4, 8, 12]",
+    "expectedResult": "24",
+    "answerCode": "console.log([4, 8, 12].reduce((a, b) => a + b, 0));"
+  },
+  {
+    "id": "JS-Q-180",
+    "topic": "Requests",
+    "level": "Intermediate",
+    "question": "Send GET request to '/api/data'.",
+    "data": "URL: /api/data",
+    "expectedResult": "GET sent",
+    "answerCode": "async function getData() {\n  const res = await fetch(\"/api/data\");\n  return await res.json();\n}"
+  },
+  {
+    "id": "JS-Q-181",
+    "topic": "Requests",
+    "level": "Advanced",
+    "question": "Send POST JSON { ping: true } to '/api/ping'.",
+    "data": "{ ping: true }",
+    "expectedResult": "POST sent",
+    "answerCode": "async function sendPing() {\n  const res = await fetch(\"/api/ping\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ ping: true })\n  });\n  return await res.json();\n}"
+  },
+  {
+    "id": "JS-Q-182",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Filter [1, 2, 3, 4, 5] for even numbers and log as JSON.",
+    "data": "[1, 2, 3, 4, 5]",
+    "expectedResult": "[2,4]",
+    "answerCode": "console.log(JSON.stringify([1, 2, 3, 4, 5].filter((x) => x % 2 === 0)));"
+  },
+  {
+    "id": "JS-Q-183",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Update item id=2 status to 'DONE' without mutating original.",
+    "data": "[{ id: 1, status: 'OPEN' }, { id: 2, status: 'OPEN' }]",
+    "expectedResult": "DONE",
+    "answerCode": "const list = [{ id: 1, status: \"OPEN\" }, { id: 2, status: \"OPEN\" }];\nconst next = list.map((x) => (x.id === 2 ? { ...x, status: \"DONE\" } : x));\nconsole.log(next[1].status);"
+  },
+  {
+    "id": "JS-Q-184",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Filter active === true items from [{ active: true }, { active: false }].",
+    "data": "2 items",
+    "expectedResult": "1",
+    "answerCode": "console.log([{ active: true }, { active: false }].filter((x) => x.active).length);"
+  },
+  {
+    "id": "JS-Q-185",
+    "topic": "Canvas 2D",
+    "level": "Beginner",
+    "question": "Clear 600x400 canvas with clearRect.",
+    "data": "600x400",
+    "expectedResult": "Cleared",
+    "answerCode": "ctx.clearRect(0, 0, 600, 400);"
+  },
+  {
+    "id": "JS-Q-186",
+    "topic": "Canvas 2D",
+    "level": "Intermediate",
+    "question": "Draw 120x80 neon green rectangle at (20, 20).",
+    "data": "fillRect(20, 20, 120, 80)",
+    "expectedResult": "Drawn",
+    "answerCode": "ctx.fillStyle = \"#00ff41\";\nctx.fillRect(20, 20, 120, 80);"
+  },
+  {
+    "id": "JS-Q-187",
+    "topic": "Canvas 2D",
+    "level": "Advanced",
+    "question": "Draw text 'READY' at (10, 30).",
+    "data": "fillText('READY', 10, 30)",
+    "expectedResult": "Drawn",
+    "answerCode": "ctx.fillText(\"READY\", 10, 30);"
+  },
+  {
+    "id": "JS-Q-188",
+    "topic": "Canvas 3D",
+    "level": "Beginner",
+    "question": "Clear WebGL color buffer to black.",
+    "data": "gl.clearColor(0, 0, 0, 1)",
+    "expectedResult": "Cleared",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.clearColor(0, 0, 0, 1);\ngl.clear(gl.COLOR_BUFFER_BIT);\nconsole.log(\"Cleared\");"
+  },
+  {
+    "id": "JS-Q-189",
+    "topic": "Canvas 3D",
+    "level": "Intermediate",
+    "question": "Enable DEPTH_TEST on WebGL context.",
+    "data": "gl.enable(gl.DEPTH_TEST)",
+    "expectedResult": "Enabled",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.enable(gl.DEPTH_TEST);\nconsole.log(\"Enabled\");"
+  },
+  {
+    "id": "JS-Q-190",
+    "topic": "Canvas 3D",
+    "level": "Advanced",
+    "question": "Set gl.viewport(0, 0, 600, 400).",
+    "data": "600x400",
+    "expectedResult": "Set",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.viewport(0, 0, 600, 400);\nconsole.log(\"Set\");"
+  },
+  {
+    "id": "JS-Q-191",
+    "topic": "Canvas WebGL",
+    "level": "Beginner",
+    "question": "Create fragment shader with gl.createShader(gl.FRAGMENT_SHADER).",
+    "data": "gl.FRAGMENT_SHADER",
+    "expectedResult": "Created",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\nconsole.log(gl.createShader(gl.FRAGMENT_SHADER) ? \"Created\" : \"Err\");"
+  },
+  {
+    "id": "JS-Q-192",
+    "topic": "Canvas WebGL",
+    "level": "Intermediate",
+    "question": "Compile fragment shader with vec4(0.0, 1.0, 0.25, 1.0).",
+    "data": "vec4(0.0, 1.0, 0.25, 1.0)",
+    "expectedResult": "Compiled",
+    "answerCode": "const src = \"precision mediump float; void main() { gl_FragColor = vec4(0.0, 1.0, 0.25, 1.0); }\";\nconst s = gl.createShader(gl.FRAGMENT_SHADER);\ngl.shaderSource(s, src);\ngl.compileShader(s);\nconsole.log(\"Compiled\");"
+  },
+  {
+    "id": "JS-Q-193",
+    "topic": "Canvas WebGL",
+    "level": "Advanced",
+    "question": "Link WebGL program with gl.linkProgram(program).",
+    "data": "gl.linkProgram(program)",
+    "expectedResult": "Linked",
+    "answerCode": "gl.linkProgram(program);\nconsole.log(\"Linked\");"
+  },
+  {
+    "id": "JS-Q-194",
+    "topic": "Requests",
+    "level": "Beginner",
+    "question": "Log sum of [15, 25, 60].",
+    "data": "[15, 25, 60]",
+    "expectedResult": "100",
+    "answerCode": "console.log([15, 25, 60].reduce((a, b) => a + b, 0));"
+  },
+  {
+    "id": "JS-Q-195",
+    "topic": "Requests",
+    "level": "Intermediate",
+    "question": "Send GET request to '/api/ping'.",
+    "data": "URL: /api/ping",
+    "expectedResult": "GET sent",
+    "answerCode": "async function getPing() {\n  const res = await fetch(\"/api/ping\");\n  return await res.json();\n}"
+  },
+  {
+    "id": "JS-Q-196",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Filter [1, 2, 3, 4] for x > 2 and log as JSON.",
+    "data": "[1, 2, 3, 4]",
+    "expectedResult": "[3,4]",
+    "answerCode": "console.log(JSON.stringify([1, 2, 3, 4].filter((x) => x > 2)));"
+  },
+  {
+    "id": "JS-Q-197",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Update item id=2 status to 'DONE' without mutating original.",
+    "data": "[{ id: 1, status: 'OPEN' }, { id: 2, status: 'OPEN' }]",
+    "expectedResult": "DONE",
+    "answerCode": "const list = [{ id: 1, status: \"OPEN\" }, { id: 2, status: \"OPEN\" }];\nconst next = list.map((x) => (x.id === 2 ? { ...x, status: \"DONE\" } : x));\nconsole.log(next[1].status);"
+  },
+  {
+    "id": "JS-Q-198",
+    "topic": "Canvas 2D",
+    "level": "Beginner",
+    "question": "Clear 600x400 canvas with clearRect.",
+    "data": "600x400",
+    "expectedResult": "Cleared",
+    "answerCode": "ctx.clearRect(0, 0, 600, 400);"
+  },
+  {
+    "id": "JS-Q-199",
+    "topic": "Canvas 3D",
+    "level": "Intermediate",
+    "question": "Clear WebGL color buffer to black.",
+    "data": "gl.clearColor(0, 0, 0, 1)",
+    "expectedResult": "Cleared",
+    "answerCode": "const gl = canvas.getContext(\"webgl\");\ngl.clearColor(0, 0, 0, 1);\ngl.clear(gl.COLOR_BUFFER_BIT);\nconsole.log(\"Cleared\");"
+  },
+  {
+    "id": "JS-Q-200",
+    "topic": "Canvas WebGL",
+    "level": "Advanced",
+    "question": "Compile fragment shader with vec4(0.0, 1.0, 0.25, 1.0).",
+    "data": "vec4(0.0, 1.0, 0.25, 1.0)",
+    "expectedResult": "Compiled",
+    "answerCode": "const src = \"precision mediump float; void main() { gl_FragColor = vec4(0.0, 1.0, 0.25, 1.0); }\";\nconst s = gl.createShader(gl.FRAGMENT_SHADER);\ngl.shaderSource(s, src);\ngl.compileShader(s);\nconsole.log(\"Compiled\");"
+  }
+]

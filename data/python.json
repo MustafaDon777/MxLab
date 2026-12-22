@@ -1,0 +1,2252 @@
+[
+  {
+    "id": "PY-JSON-1",
+    "topic": "JSON",
+    "level": "Beginner",
+    "question": "Serialize the dictionary to compact JSON with sorted keys.",
+    "data": "{\"b\": 2, \"a\": 1}",
+    "expectedResult": "{\"a\":1,\"b\":2}",
+    "answerCode": "import json\n\npayload = {\"b\": 2, \"a\": 1}\nprint(json.dumps(payload, sort_keys=True, separators=(\",\", \":\")))"
+  },
+  {
+    "id": "PY-JSON-2",
+    "topic": "JSON",
+    "level": "Beginner",
+    "question": "Parse the JSON string and print the value of 'agent_code'.",
+    "data": "'{\"agent_code\": \"SMITH-42\", \"active\": true}'",
+    "expectedResult": "SMITH-42",
+    "answerCode": "import json\n\npayload = '{\"agent_code\": \"SMITH-42\", \"active\": true}'\ndata = json.loads(payload)\nprint(data[\"agent_code\"])"
+  },
+  {
+    "id": "PY-EXCEL-1",
+    "topic": "Excel Files",
+    "level": "Intermediate",
+    "question": "Read sheet 'Q1' from 'report.xlsx' using pandas and print row count.",
+    "data": "File: report.xlsx, Sheet: Q1 (12 rows)",
+    "expectedResult": "12",
+    "answerCode": "import pandas as pd\n\ndf = pd.read_excel(\"report.xlsx\", sheet_name=\"Q1\")\nprint(len(df))"
+  },
+  {
+    "id": "PY-EXCEL-2",
+    "topic": "Excel Files",
+    "level": "Intermediate",
+    "question": "Export DataFrame 'df' to 'summary.xlsx' without the index column.",
+    "data": "df = pd.DataFrame({\"sku\": [\"A1\", \"B2\"], \"qty\": [5, 9]})",
+    "expectedResult": "Saved summary.xlsx (index=False)",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"sku\": [\"A1\", \"B2\"], \"qty\": [5, 9]})\ndf.to_excel(\"summary.xlsx\", index=False)\nprint(\"Saved summary.xlsx (index=False)\")"
+  },
+  {
+    "id": "PY-REST-1",
+    "topic": "REST API",
+    "level": "Beginner",
+    "question": "Send a GET request with a Bearer token header and return parsed JSON.",
+    "data": "URL: https://api.example.com/v1/items, Token: tok_123",
+    "expectedResult": "{\"items\": []}",
+    "answerCode": "import requests\n\nresp = requests.get(\n    \"https://api.example.com/v1/items\",\n    headers={\"Authorization\": \"Bearer tok_123\"},\n    timeout=10,\n)\nresp.raise_for_status()\nprint(resp.json())"
+  },
+  {
+    "id": "PY-REST-2",
+    "topic": "REST API",
+    "level": "Intermediate",
+    "question": "POST JSON payload {\"name\": \"node-x\"} to 'https://api.example.com/v1/nodes' and print status_code.",
+    "data": "Endpoint: POST https://api.example.com/v1/nodes",
+    "expectedResult": "201",
+    "answerCode": "import requests\n\nresp = requests.post(\n    \"https://api.example.com/v1/nodes\",\n    json={\"name\": \"node-x\"},\n    timeout=10,\n)\nprint(resp.status_code)"
+  },
+  {
+    "id": "PY-FASTAPI-1",
+    "topic": "FastAPI",
+    "level": "Intermediate",
+    "question": "Create a GET endpoint '/health' returning {\"status\": \"ok\"}.",
+    "data": "Framework: fastapi.FastAPI",
+    "expectedResult": "{\"status\": \"ok\"}",
+    "answerCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}"
+  },
+  {
+    "id": "PY-FASTAPI-2",
+    "topic": "FastAPI",
+    "level": "Intermediate",
+    "question": "Define a Pydantic Item model with 'name: str' and 'price: float' and a POST '/items' route.",
+    "data": "Imports: FastAPI, BaseModel",
+    "expectedResult": "POST /items route accepting Item",
+    "answerCode": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    price: float\n\n@app.post(\"/items\")\ndef create_item(item: Item):\n    return item"
+  },
+  {
+    "id": "PY-DJANGO-1",
+    "topic": "Django",
+    "level": "Intermediate",
+    "question": "Query active Task objects ordered by '-created_at' using Django ORM.",
+    "data": "Model: Task(title, is_active, created_at)",
+    "expectedResult": "QuerySet of active Task objects",
+    "answerCode": "tasks = Task.objects.filter(is_active=True).order_by(\"-created_at\")"
+  },
+  {
+    "id": "PY-PANDAS-1",
+    "topic": "Pandas",
+    "level": "Beginner",
+    "question": "Filter rows where latency_ms < 25 and compute the mean latency_ms rounded to 2 decimals.",
+    "data": "latency_ms: [18, 40, 22, 10]",
+    "expectedResult": "16.67",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"latency_ms\": [18, 40, 22, 10]})\nfast = df[df[\"latency_ms\"] < 25]\nprint(round(fast[\"latency_ms\"].mean(), 2))"
+  },
+  {
+    "id": "PY-PW-1",
+    "topic": "Playwright",
+    "level": "Intermediate",
+    "question": "Navigate to 'https://example.com' and print the page title using sync Playwright.",
+    "data": "from playwright.sync_api import sync_playwright",
+    "expectedResult": "Example Domain",
+    "answerCode": "from playwright.sync_api import sync_playwright\n\nwith sync_playwright() as p:\n    browser = p.chromium.launch()\n    page = browser.new_page()\n    page.goto(\"https://example.com\")\n    print(page.title())\n    browser.close()"
+  },
+  {
+    "id": "PY-TORCH-1",
+    "topic": "PyTorch",
+    "level": "Beginner",
+    "question": "Create a 2x3 tensor of ones and print its shape.",
+    "data": "import torch",
+    "expectedResult": "torch.Size([2, 3])",
+    "answerCode": "import torch\n\nt = torch.ones((2, 3))\nprint(t.shape)"
+  },
+  {
+    "id": "PY-TK-1",
+    "topic": "TinkerIt",
+    "level": "Beginner",
+    "question": "Create a root Tkinter window titled 'Matrix Console' with a Label widget.",
+    "data": "import tkinter as tk",
+    "expectedResult": "Window titled 'Matrix Console' with label",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nroot.title(\"Matrix Console\")\ntk.Label(root, text=\"System Ready\").pack()\nroot.mainloop()"
+  },
+  {
+    "id": "PY-Q-014",
+    "topic": "JSON",
+    "level": "Beginner",
+    "question": "Pretty-print a Python dictionary as JSON with an indentation of 2 spaces.",
+    "data": "{\"host\": \"zion\", \"port\": 8080}",
+    "expectedResult": "{\n  \"host\": \"zion\",\n  \"port\": 8080\n}",
+    "answerCode": "import json\n\ndata = {\"host\": \"zion\", \"port\": 8080}\nprint(json.dumps(data, indent=2))"
+  },
+  {
+    "id": "PY-Q-015",
+    "topic": "JSON",
+    "level": "Beginner",
+    "question": "Parse a JSON array string '[10, 20, 30]' and print the second element.",
+    "data": "\"[10, 20, 30]\"",
+    "expectedResult": "20",
+    "answerCode": "import json\n\narr = json.loads(\"[10, 20, 30]\")\nprint(arr[1])"
+  },
+  {
+    "id": "PY-Q-016",
+    "topic": "JSON",
+    "level": "Intermediate",
+    "question": "Safely read 'missing_key' from a parsed JSON object using a default value 'UNKNOWN'.",
+    "data": "'{\"id\": 99}'",
+    "expectedResult": "UNKNOWN",
+    "answerCode": "import json\n\nobj = json.loads('{\"id\": 99}')\nprint(obj.get(\"missing_key\", \"UNKNOWN\"))"
+  },
+  {
+    "id": "PY-Q-017",
+    "topic": "JSON",
+    "level": "Intermediate",
+    "question": "Extract all 'name' values from a JSON list of user objects and print them joined by ', '.",
+    "data": "'[{\"name\": \"Neo\"}, {\"name\": \"Trinity\"}]'",
+    "expectedResult": "Neo, Trinity",
+    "answerCode": "import json\n\nusers = json.loads('[{\"name\": \"Neo\"}, {\"name\": \"Trinity\"}]')\nprint(\", \".join(u[\"name\"] for u in users))"
+  },
+  {
+    "id": "PY-Q-018",
+    "topic": "JSON",
+    "level": "Intermediate",
+    "question": "Write a dictionary {'ok': True} to a JSON file named 'status.json'.",
+    "data": "Target file: status.json",
+    "expectedResult": "Wrote status.json",
+    "answerCode": "import json\n\nwith open(\"status.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump({\"ok\": True}, f)\nprint(\"Wrote status.json\")"
+  },
+  {
+    "id": "PY-Q-019",
+    "topic": "JSON",
+    "level": "Intermediate",
+    "question": "Read a JSON file 'config.json' and print the 'retries' integer.",
+    "data": "config.json -> {\"retries\": 3}",
+    "expectedResult": "3",
+    "answerCode": "import json\n\nwith open(\"config.json\", \"r\", encoding=\"utf-8\") as f:\n    cfg = json.load(f)\nprint(cfg[\"retries\"])"
+  },
+  {
+    "id": "PY-Q-020",
+    "topic": "JSON",
+    "level": "Intermediate",
+    "question": "Merge two JSON strings '{\"a\": 1}' and '{\"b\": 2}' into one JSON object string.",
+    "data": "s1 = '{\"a\": 1}', s2 = '{\"b\": 2}'",
+    "expectedResult": "{\"a\": 1, \"b\": 2}",
+    "answerCode": "import json\n\ns1, s2 = '{\"a\": 1}', '{\"b\": 2}'\nmerged = {**json.loads(s1), **json.loads(s2)}\nprint(json.dumps(merged))"
+  },
+  {
+    "id": "PY-Q-021",
+    "topic": "JSON",
+    "level": "Advanced",
+    "question": "Serialize a dict containing a set {1, 2, 3} using a custom default=list converter.",
+    "data": "{\"nums\": {1, 2, 3}}",
+    "expectedResult": "{\"nums\": [1, 2, 3]}",
+    "answerCode": "import json\n\ndef to_jsonable(obj):\n    if isinstance(obj, set):\n        return sorted(obj)\n    raise TypeError(type(obj))\n\nprint(json.dumps({\"nums\": {1, 2, 3}}, default=to_jsonable))"
+  },
+  {
+    "id": "PY-Q-022",
+    "topic": "JSON",
+    "level": "Advanced",
+    "question": "Parse a JSON string and raise ValueError if 'score' is negative, otherwise print score.",
+    "data": "'{\"score\": 85}'",
+    "expectedResult": "85",
+    "answerCode": "import json\n\nobj = json.loads('{\"score\": 85}')\nif obj[\"score\"] < 0:\n    raise ValueError(\"Negative score\")\nprint(obj[\"score\"])"
+  },
+  {
+    "id": "PY-Q-023",
+    "topic": "JSON",
+    "level": "Advanced",
+    "question": "Decode JSON lines (JSONL) from a multi-line string and sum all 'amount' fields.",
+    "data": "{\"amount\": 10}\n{\"amount\": 25}\n{\"amount\": 15}",
+    "expectedResult": "50",
+    "answerCode": "import json\n\njsonl = '{\"amount\": 10}\\n{\"amount\": 25}\\n{\"amount\": 15}'\ntotal = sum(json.loads(line)[\"amount\"] for line in jsonl.splitlines() if line.strip())\nprint(total)"
+  },
+  {
+    "id": "PY-Q-024",
+    "topic": "JSON",
+    "level": "Advanced",
+    "question": "Convert nested JSON {'meta': {'tags': ['sql', 'py']}} into a single flat key 'meta.tags' list.",
+    "data": "'{\"meta\": {\"tags\": [\"sql\", \"py\"]}}'",
+    "expectedResult": "['sql', 'py']",
+    "answerCode": "import json\n\nd = json.loads('{\"meta\": {\"tags\": [\"sql\", \"py\"]}}')\nflat = {\"meta.tags\": d[\"meta\"][\"tags\"]}\nprint(flat[\"meta.tags\"])"
+  },
+  {
+    "id": "PY-Q-025",
+    "topic": "JSON",
+    "level": "Advanced",
+    "question": "Check whether a string is valid JSON and print 'VALID' or 'INVALID'.",
+    "data": "'{\"valid\": true}'",
+    "expectedResult": "VALID",
+    "answerCode": "import json\n\nraw = '{\"valid\": true}'\ntry:\n    json.loads(raw)\n    print(\"VALID\")\nexcept json.JSONDecodeError:\n    print(\"INVALID\")"
+  },
+  {
+    "id": "PY-Q-026",
+    "topic": "Excel Files",
+    "level": "Beginner",
+    "question": "Print the column names of a DataFrame loaded from 'sales.xlsx'.",
+    "data": "Columns: ['order_id', 'total']",
+    "expectedResult": "['order_id', 'total']",
+    "answerCode": "import pandas as pd\n\ndf = pd.read_excel(\"sales.xlsx\")\nprint(list(df.columns))"
+  },
+  {
+    "id": "PY-Q-027",
+    "topic": "Excel Files",
+    "level": "Beginner",
+    "question": "Select only columns ['name', 'salary'] when reading 'staff.xlsx'.",
+    "data": "usecols=['name', 'salary']",
+    "expectedResult": "Loaded ['name', 'salary']",
+    "answerCode": "import pandas as pd\n\ndf = pd.read_excel(\"staff.xlsx\", usecols=[\"name\", \"salary\"])\nprint(\"Loaded\", list(df.columns))"
+  },
+  {
+    "id": "PY-Q-028",
+    "topic": "Excel Files",
+    "level": "Intermediate",
+    "question": "Compute the sum of column 'revenue' from an Excel file 'ledger.xlsx'.",
+    "data": "revenue values: [100, 250, 150]",
+    "expectedResult": "500",
+    "answerCode": "import pandas as pd\n\ndf = pd.read_excel(\"ledger.xlsx\")\nprint(int(df[\"revenue\"].sum()))"
+  },
+  {
+    "id": "PY-Q-029",
+    "topic": "Excel Files",
+    "level": "Intermediate",
+    "question": "Write two DataFrames 'df_a' and 'df_b' to separate sheets 'Alpha' and 'Beta' in 'out.xlsx'.",
+    "data": "Sheets: Alpha, Beta",
+    "expectedResult": "Wrote sheets Alpha and Beta",
+    "answerCode": "import pandas as pd\n\ndf_a = pd.DataFrame({\"x\": [1]})\ndf_b = pd.DataFrame({\"y\": [2]})\nwith pd.ExcelWriter(\"out.xlsx\") as writer:\n    df_a.to_excel(writer, sheet_name=\"Alpha\", index=False)\n    df_b.to_excel(writer, sheet_name=\"Beta\", index=False)\nprint(\"Wrote sheets Alpha and Beta\")"
+  },
+  {
+    "id": "PY-Q-030",
+    "topic": "Excel Files",
+    "level": "Intermediate",
+    "question": "List all sheet names in 'workbook.xlsx' using pd.ExcelFile.",
+    "data": "Workbook: workbook.xlsx",
+    "expectedResult": "Sheet names listed",
+    "answerCode": "import pandas as pd\n\nxl = pd.ExcelFile(\"workbook.xlsx\")\nprint(xl.sheet_names)"
+  },
+  {
+    "id": "PY-Q-031",
+    "topic": "Excel Files",
+    "level": "Intermediate",
+    "question": "Skip the first 2 rows when reading 'raw_data.xlsx'.",
+    "data": "skiprows=2",
+    "expectedResult": "Skipped 2 header rows",
+    "answerCode": "import pandas as pd\n\ndf = pd.read_excel(\"raw_data.xlsx\", skiprows=2)\nprint(\"Skipped 2 header rows\")"
+  },
+  {
+    "id": "PY-Q-032",
+    "topic": "Excel Files",
+    "level": "Advanced",
+    "question": "Filter Excel rows where status == 'PAID' and save to 'paid_only.xlsx' without index.",
+    "data": "Column: status",
+    "expectedResult": "Saved paid_only.xlsx",
+    "answerCode": "import pandas as pd\n\ndf = pd.read_excel(\"invoices.xlsx\")\npaid = df[df[\"status\"] == \"PAID\"]\npaid.to_excel(\"paid_only.xlsx\", index=False)\nprint(\"Saved paid_only.xlsx\")"
+  },
+  {
+    "id": "PY-Q-033",
+    "topic": "Excel Files",
+    "level": "Advanced",
+    "question": "Fill missing values in numeric column 'qty' with 0 before summing.",
+    "data": "qty: [10, None, 5]",
+    "expectedResult": "15",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"qty\": [10.0, None, 5.0]})\nprint(int(df[\"qty\"].fillna(0).sum()))"
+  },
+  {
+    "id": "PY-Q-034",
+    "topic": "Excel Files",
+    "level": "Advanced",
+    "question": "Group Excel data by 'dept' and compute mean 'salary' per department.",
+    "data": "dept: ['Ops', 'Ops', 'Sec'], salary: [80, 100, 120]",
+    "expectedResult": "Ops: 90.0, Sec: 120.0",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"dept\": [\"Ops\", \"Ops\", \"Sec\"], \"salary\": [80, 100, 120]})\nmeans = df.groupby(\"dept\")[\"salary\"].mean().to_dict()\nprint(means)"
+  },
+  {
+    "id": "PY-Q-035",
+    "topic": "Excel Files",
+    "level": "Advanced",
+    "question": "Read all sheets from 'multi.xlsx' into a dictionary using sheet_name=None and print sheet count.",
+    "data": "File: multi.xlsx",
+    "expectedResult": "Sheet dictionary loaded",
+    "answerCode": "import pandas as pd\n\nsheets = pd.read_excel(\"multi.xlsx\", sheet_name=None)\nprint(len(sheets))"
+  },
+  {
+    "id": "PY-Q-036",
+    "topic": "Excel Files",
+    "level": "Advanced",
+    "question": "Add a computed column 'total' = 'price' * 'qty' and save to 'priced.xlsx'.",
+    "data": "price: [10, 20], qty: [3, 2]",
+    "expectedResult": "[30, 40]",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"price\": [10, 20], \"qty\": [3, 2]})\ndf[\"total\"] = df[\"price\"] * df[\"qty\"]\nprint(list(df[\"total\"]))"
+  },
+  {
+    "id": "PY-Q-037",
+    "topic": "REST API",
+    "level": "Beginner",
+    "question": "Send a GET request with query parameter {'page': 2} and print the final request URL.",
+    "data": "URL: https://api.example.com/v1/users, params={'page': 2}",
+    "expectedResult": "https://api.example.com/v1/users?page=2",
+    "answerCode": "import requests\n\nresp = requests.get(\"https://api.example.com/v1/users\", params={\"page\": 2}, timeout=10)\nprint(resp.url)"
+  },
+  {
+    "id": "PY-Q-038",
+    "topic": "REST API",
+    "level": "Beginner",
+    "question": "Print the HTTP status code of a GET request to 'https://api.example.com/ping'.",
+    "data": "Endpoint: GET https://api.example.com/ping",
+    "expectedResult": "200",
+    "answerCode": "import requests\n\nresp = requests.get(\"https://api.example.com/ping\", timeout=10)\nprint(resp.status_code)"
+  },
+  {
+    "id": "PY-Q-039",
+    "topic": "REST API",
+    "level": "Intermediate",
+    "question": "Send a PUT request with JSON {'status': 'READY'} to '/v1/jobs/9' and return status code.",
+    "data": "URL: https://api.example.com/v1/jobs/9",
+    "expectedResult": "200",
+    "answerCode": "import requests\n\nresp = requests.put(\n    \"https://api.example.com/v1/jobs/9\",\n    json={\"status\": \"READY\"},\n    timeout=10,\n)\nprint(resp.status_code)"
+  },
+  {
+    "id": "PY-Q-040",
+    "topic": "REST API",
+    "level": "Intermediate",
+    "question": "Send a DELETE request to '/v1/items/42' and check resp.ok.",
+    "data": "URL: https://api.example.com/v1/items/42",
+    "expectedResult": "True",
+    "answerCode": "import requests\n\nresp = requests.delete(\"https://api.example.com/v1/items/42\", timeout=10)\nprint(resp.ok)"
+  },
+  {
+    "id": "PY-Q-041",
+    "topic": "REST API",
+    "level": "Intermediate",
+    "question": "Use a requests.Session() with a default header 'X-Client: MatrixLab'.",
+    "data": "Header: X-Client = MatrixLab",
+    "expectedResult": "MatrixLab",
+    "answerCode": "import requests\n\nsession = requests.Session()\nsession.headers.update({\"X-Client\": \"MatrixLab\"})\nprint(session.headers[\"X-Client\"])"
+  },
+  {
+    "id": "PY-Q-042",
+    "topic": "REST API",
+    "level": "Intermediate",
+    "question": "Read the 'Content-Type' response header from a GET request.",
+    "data": "URL: https://api.example.com/v1/meta",
+    "expectedResult": "application/json",
+    "answerCode": "import requests\n\nresp = requests.get(\"https://api.example.com/v1/meta\", timeout=10)\nprint(resp.headers.get(\"Content-Type\"))"
+  },
+  {
+    "id": "PY-Q-043",
+    "topic": "REST API",
+    "level": "Advanced",
+    "question": "Catch requests.RequestException and print 'REQUEST_FAILED' cleanly.",
+    "data": "Target: https://unreachable.local/api",
+    "expectedResult": "REQUEST_FAILED",
+    "answerCode": "import requests\n\ntry:\n    requests.get(\"https://unreachable.local/api\", timeout=2)\nexcept requests.RequestException:\n    print(\"REQUEST_FAILED\")"
+  },
+  {
+    "id": "PY-Q-044",
+    "topic": "REST API",
+    "level": "Advanced",
+    "question": "Send a PATCH request updating {'active': False} for user 7 and parse JSON response.",
+    "data": "URL: https://api.example.com/v1/users/7",
+    "expectedResult": "{\"active\": false}",
+    "answerCode": "import requests\n\nresp = requests.patch(\n    \"https://api.example.com/v1/users/7\",\n    json={\"active\": False},\n    timeout=10,\n)\nprint(resp.json())"
+  },
+  {
+    "id": "PY-Q-045",
+    "topic": "REST API",
+    "level": "Advanced",
+    "question": "Extract and print 'id' from the JSON response of a POST request.",
+    "data": "Response JSON: {\"id\": 101, \"created\": true}",
+    "expectedResult": "101",
+    "answerCode": "import requests\n\nresp = requests.post(\"https://api.example.com/v1/tasks\", json={\"title\": \"Sync\"}, timeout=10)\nprint(resp.json()[\"id\"])"
+  },
+  {
+    "id": "PY-Q-046",
+    "topic": "REST API",
+    "level": "Advanced",
+    "question": "Configure basic authentication ('admin', 'secret') on a GET request.",
+    "data": "auth=('admin', 'secret')",
+    "expectedResult": "Auth tuple configured",
+    "answerCode": "import requests\n\nauth = (\"admin\", \"secret\")\nprint(auth[0])"
+  },
+  {
+    "id": "PY-Q-047",
+    "topic": "REST API",
+    "level": "Advanced",
+    "question": "Fetch paginated pages 1 and 2 and combine their 'results' lists into one list.",
+    "data": "Pages: 1, 2",
+    "expectedResult": "Combined results list",
+    "answerCode": "import requests\n\nall_items = []\nfor page in (1, 2):\n    r = requests.get(\"https://api.example.com/v1/data\", params={\"page\": page}, timeout=10)\n    all_items.extend(r.json().get(\"results\", []))\nprint(len(all_items))"
+  },
+  {
+    "id": "PY-Q-048",
+    "topic": "FastAPI",
+    "level": "Beginner",
+    "question": "Create a GET route '/items/{item_id}' that returns {'item_id': item_id}.",
+    "data": "Path param: item_id: int",
+    "expectedResult": "{\"item_id\": 5}",
+    "answerCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items/{item_id}\")\ndef read_item(item_id: int):\n    return {\"item_id\": item_id}"
+  },
+  {
+    "id": "PY-Q-049",
+    "topic": "FastAPI",
+    "level": "Beginner",
+    "question": "Create a GET route '/search' accepting optional query param 'q: str | None = None'.",
+    "data": "Query param: q",
+    "expectedResult": "{\"q\": \"matrix\"}",
+    "answerCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/search\")\ndef search(q: str | None = None):\n    return {\"q\": q}"
+  },
+  {
+    "id": "PY-Q-050",
+    "topic": "FastAPI",
+    "level": "Intermediate",
+    "question": "Return HTTP status code 201 on a POST '/users' endpoint using status_code=201.",
+    "data": "Route: POST /users",
+    "expectedResult": "Status 201 route",
+    "answerCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.post(\"/users\", status_code=201)\ndef create_user():\n    return {\"created\": True}"
+  },
+  {
+    "id": "PY-Q-051",
+    "topic": "FastAPI",
+    "level": "Intermediate",
+    "question": "Raise HTTPException with status_code=404 and detail='Not found' when an item is missing.",
+    "data": "from fastapi import HTTPException",
+    "expectedResult": "404 Not found",
+    "answerCode": "from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\n\n@app.get(\"/check/{ok}\")\ndef check(ok: bool):\n    if not ok:\n        raise HTTPException(status_code=404, detail=\"Not found\")\n    return {\"ok\": True}"
+  },
+  {
+    "id": "PY-Q-052",
+    "topic": "FastAPI",
+    "level": "Intermediate",
+    "question": "Use FastAPI Depends() to inject a helper function 'get_version()' into a route.",
+    "data": "Dependency: get_version -> '1.0.0'",
+    "expectedResult": "{\"version\": \"1.0.0\"}",
+    "answerCode": "from fastapi import Depends, FastAPI\n\napp = FastAPI()\n\ndef get_version():\n    return \"1.0.0\"\n\n@app.get(\"/version\")\ndef version(v: str = Depends(get_version)):\n    return {\"version\": v}"
+  },
+  {
+    "id": "PY-Q-053",
+    "topic": "FastAPI",
+    "level": "Intermediate",
+    "question": "Define a Pydantic response model 'UserOut' with id: int and username: str.",
+    "data": "Model: UserOut",
+    "expectedResult": "UserOut schema defined",
+    "answerCode": "from pydantic import BaseModel\n\nclass UserOut(BaseModel):\n    id: int\n    username: str\n\nu = UserOut(id=1, username=\"neo\")\nprint(u.model_dump())"
+  },
+  {
+    "id": "PY-Q-054",
+    "topic": "FastAPI",
+    "level": "Advanced",
+    "question": "Add CORSMiddleware allowing all origins '*' to a FastAPI app.",
+    "data": "from fastapi.middleware.cors import CORSMiddleware",
+    "expectedResult": "CORS middleware added",
+    "answerCode": "from fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"*\"],\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\nprint(\"CORS enabled\")"
+  },
+  {
+    "id": "PY-Q-055",
+    "topic": "FastAPI",
+    "level": "Advanced",
+    "question": "Define an async GET route '/async-ping' returning {'pong': True}.",
+    "data": "async def ping()",
+    "expectedResult": "{\"pong\": true}",
+    "answerCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/async-ping\")\nasync def ping():\n    return {\"pong\": True}"
+  },
+  {
+    "id": "PY-Q-056",
+    "topic": "FastAPI",
+    "level": "Advanced",
+    "question": "Read an 'X-Token' request header in a FastAPI endpoint using Header().",
+    "data": "from fastapi import Header",
+    "expectedResult": "Header token returned",
+    "answerCode": "from fastapi import FastAPI, Header\n\napp = FastAPI()\n\n@app.get(\"/headers\")\ndef read_headers(x_token: str | None = Header(default=None)):\n    return {\"x_token\": x_token}"
+  },
+  {
+    "id": "PY-Q-057",
+    "topic": "FastAPI",
+    "level": "Advanced",
+    "question": "Validate a Pydantic field 'age' so it must be >= 0 using Field(ge=0).",
+    "data": "from pydantic import BaseModel, Field",
+    "expectedResult": "25",
+    "answerCode": "from pydantic import BaseModel, Field\n\nclass Profile(BaseModel):\n    age: int = Field(ge=0)\n\np = Profile(age=25)\nprint(p.age)"
+  },
+  {
+    "id": "PY-Q-058",
+    "topic": "FastAPI",
+    "level": "Advanced",
+    "question": "Group routes under an APIRouter with prefix='/api/v1'.",
+    "data": "from fastapi import APIRouter",
+    "expectedResult": "/api/v1",
+    "answerCode": "from fastapi import APIRouter\n\nrouter = APIRouter(prefix=\"/api/v1\")\n\n@router.get(\"/status\")\ndef status():\n    return {\"status\": \"online\"}\n\nprint(router.prefix)"
+  },
+  {
+    "id": "PY-Q-059",
+    "topic": "Django",
+    "level": "Beginner",
+    "question": "Retrieve all rows from model 'Project' using Django ORM.",
+    "data": "Model: Project",
+    "expectedResult": "Project.objects.all()",
+    "answerCode": "qs = Project.objects.all()\nprint(qs.query)"
+  },
+  {
+    "id": "PY-Q-060",
+    "topic": "Django",
+    "level": "Beginner",
+    "question": "Get a single Task object with primary key pk=3 using .get(pk=3).",
+    "data": "Model: Task, pk=3",
+    "expectedResult": "Task(pk=3)",
+    "answerCode": "task = Task.objects.get(pk=3)"
+  },
+  {
+    "id": "PY-Q-061",
+    "topic": "Django",
+    "level": "Intermediate",
+    "question": "Count how many Task objects have is_active=True.",
+    "data": "Model: Task(is_active)",
+    "expectedResult": "Active task count",
+    "answerCode": "cnt = Task.objects.filter(is_active=True).count()\nprint(cnt)"
+  },
+  {
+    "id": "PY-Q-062",
+    "topic": "Django",
+    "level": "Intermediate",
+    "question": "Return only ['id', 'title'] dictionaries from Task queryset using .values().",
+    "data": "Fields: id, title",
+    "expectedResult": "Values queryset",
+    "answerCode": "rows = Task.objects.values(\"id\", \"title\")"
+  },
+  {
+    "id": "PY-Q-063",
+    "topic": "Django",
+    "level": "Intermediate",
+    "question": "Exclude Task rows where title is empty using .exclude(title='').",
+    "data": "Model: Task(title)",
+    "expectedResult": "Filtered queryset",
+    "answerCode": "qs = Task.objects.exclude(title=\"\")"
+  },
+  {
+    "id": "PY-Q-064",
+    "topic": "Django",
+    "level": "Intermediate",
+    "question": "Use Django F() expression to increment 'views' by 1 on a Post queryset.",
+    "data": "from django.db.models import F",
+    "expectedResult": "Incremented views by 1",
+    "answerCode": "from django.db.models import F\n\nPost.objects.filter(id=1).update(views=F(\"views\") + 1)"
+  },
+  {
+    "id": "PY-Q-065",
+    "topic": "Django",
+    "level": "Advanced",
+    "question": "Use Q objects to filter Task where title contains 'api' OR is_active is True.",
+    "data": "from django.db.models import Q",
+    "expectedResult": "Q filter queryset",
+    "answerCode": "from django.db.models import Q\n\nqs = Task.objects.filter(Q(title__icontains=\"api\") | Q(is_active=True))"
+  },
+  {
+    "id": "PY-Q-066",
+    "topic": "Django",
+    "level": "Advanced",
+    "question": "Optimize foreign-key access using select_related('author') on Article.",
+    "data": "Model: Article(author)",
+    "expectedResult": "select_related('author') queryset",
+    "answerCode": "articles = Article.objects.select_related(\"author\").all()"
+  },
+  {
+    "id": "PY-Q-067",
+    "topic": "Django",
+    "level": "Advanced",
+    "question": "Aggregate total 'amount' across Order rows with sum_total using Aggregate(Sum('amount')).",
+    "data": "from django.db.models import Sum",
+    "expectedResult": "{'sum_total': ...}",
+    "answerCode": "from django.db.models import Sum\n\ntot = Order.objects.aggregate(sum_total=Sum(\"amount\"))\nprint(tot)"
+  },
+  {
+    "id": "PY-Q-068",
+    "topic": "Django",
+    "level": "Advanced",
+    "question": "Annotate each Department with employee count using Count('employee').",
+    "data": "from django.db.models import Count",
+    "expectedResult": "Annotated department queryset",
+    "answerCode": "from django.db.models import Count\n\ndepts = Department.objects.annotate(emp_count=Count(\"employee\"))"
+  },
+  {
+    "id": "PY-Q-069",
+    "topic": "Django",
+    "level": "Advanced",
+    "question": "Define a clean URL path 'health/' mapped to a view function 'health_view'.",
+    "data": "from django.urls import path",
+    "expectedResult": "path('health/', health_view)",
+    "answerCode": "from django.urls import path\n\nurlpatterns = [\n    path(\"health/\", health_view, name=\"health\"),\n]"
+  },
+  {
+    "id": "PY-Q-070",
+    "topic": "Pandas",
+    "level": "Beginner",
+    "question": "Create a DataFrame from {'x': [1, 2, 3], 'y': [4, 5, 6]} and print its shape.",
+    "data": "{'x': [1, 2, 3], 'y': [4, 5, 6]}",
+    "expectedResult": "(3, 2)",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"x\": [1, 2, 3], \"y\": [4, 5, 6]})\nprint(df.shape)"
+  },
+  {
+    "id": "PY-Q-071",
+    "topic": "Pandas",
+    "level": "Beginner",
+    "question": "Select the first 2 rows of a DataFrame using .head(2) and print row count.",
+    "data": "rows: [10, 20, 30, 40]",
+    "expectedResult": "2",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"val\": [10, 20, 30, 40]})\nprint(len(df.head(2)))"
+  },
+  {
+    "id": "PY-Q-072",
+    "topic": "Pandas",
+    "level": "Intermediate",
+    "question": "Sort DataFrame by 'score' descending and print the top score.",
+    "data": "score: [45, 92, 78]",
+    "expectedResult": "92",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"score\": [45, 92, 78]})\nsorted_df = df.sort_values(\"score\", ascending=False)\nprint(int(sorted_df[\"score\"].iloc[0]))"
+  },
+  {
+    "id": "PY-Q-073",
+    "topic": "Pandas",
+    "level": "Intermediate",
+    "question": "Drop duplicate rows from a DataFrame and print remaining row count.",
+    "data": "a: [1, 1, 2]",
+    "expectedResult": "2",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"a\": [1, 1, 2]}).drop_duplicates()\nprint(len(df))"
+  },
+  {
+    "id": "PY-Q-074",
+    "topic": "Pandas",
+    "level": "Intermediate",
+    "question": "Create a new column 'doubled' equal to 'val' * 2 and print it as a list.",
+    "data": "val: [3, 7, 9]",
+    "expectedResult": "[6, 14, 18]",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"val\": [3, 7, 9]})\ndf[\"doubled\"] = df[\"val\"] * 2\nprint(list(df[\"doubled\"]))"
+  },
+  {
+    "id": "PY-Q-075",
+    "topic": "Pandas",
+    "level": "Intermediate",
+    "question": "Count non-null values in column 'price'.",
+    "data": "price: [10.0, None, 20.0]",
+    "expectedResult": "2",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"price\": [10.0, None, 20.0]})\nprint(int(df[\"price\"].count()))"
+  },
+  {
+    "id": "PY-Q-076",
+    "topic": "Pandas",
+    "level": "Advanced",
+    "question": "Merge two DataFrames 'left' and 'right' on key 'id' using an inner join.",
+    "data": "left(id=[1,2], a=['x','y']), right(id=[2,3], b=['z','w'])",
+    "expectedResult": "[2]",
+    "answerCode": "import pandas as pd\n\nleft = pd.DataFrame({\"id\": [1, 2], \"a\": [\"x\", \"y\"]})\nright = pd.DataFrame({\"id\": [2, 3], \"b\": [\"z\", \"w\"]})\nmerged = pd.merge(left, right, on=\"id\", how=\"inner\")\nprint(list(merged[\"id\"]))"
+  },
+  {
+    "id": "PY-Q-077",
+    "topic": "Pandas",
+    "level": "Advanced",
+    "question": "Use .assign() and .query() to compute 'total' = 'q' * 'p' where 'total' > 20.",
+    "data": "q: [2, 5, 4], p: [8, 6, 3]",
+    "expectedResult": "[30]",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"q\": [2, 5, 4], \"p\": [8, 6, 3]})\nout = df.assign(total=df[\"q\"] * df[\"p\"]).query(\"total > 20\")\nprint(list(out[\"total\"]))"
+  },
+  {
+    "id": "PY-Q-078",
+    "topic": "Pandas",
+    "level": "Advanced",
+    "question": "Pivot a DataFrame with index='day', columns='metric', values='val'.",
+    "data": "day=['d1','d1'], metric=['cpu','mem'], val=[40, 60]",
+    "expectedResult": "40",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"day\": [\"d1\", \"d1\"], \"metric\": [\"cpu\", \"mem\"], \"val\": [40, 60]})\npiv = df.pivot(index=\"day\", columns=\"metric\", values=\"val\")\nprint(int(piv.loc[\"d1\", \"cpu\"]))"
+  },
+  {
+    "id": "PY-Q-079",
+    "topic": "Pandas",
+    "level": "Advanced",
+    "question": "Compute rolling 2-period sum on Series [1, 2, 3, 4] and print the last value.",
+    "data": "[1, 2, 3, 4]",
+    "expectedResult": "7.0",
+    "answerCode": "import pandas as pd\n\ns = pd.Series([1, 2, 3, 4])\nprint(float(s.rolling(2).sum().iloc[-1]))"
+  },
+  {
+    "id": "PY-Q-080",
+    "topic": "Pandas",
+    "level": "Advanced",
+    "question": "Map category codes {'A': 1, 'B': 2} onto a Series ['A', 'B', 'A'] and sum them.",
+    "data": "['A', 'B', 'A']",
+    "expectedResult": "4",
+    "answerCode": "import pandas as pd\n\ns = pd.Series([\"A\", \"B\", \"A\"])\nprint(int(s.map({\"A\": 1, \"B\": 2}).sum()))"
+  },
+  {
+    "id": "PY-Q-081",
+    "topic": "Playwright",
+    "level": "Beginner",
+    "question": "Locate an element by role='button' with name='Submit' and click it.",
+    "data": "page.get_by_role('button', name='Submit')",
+    "expectedResult": "Clicked Submit button",
+    "answerCode": "page.get_by_role(\"button\", name=\"Submit\").click()\nprint(\"Clicked Submit button\")"
+  },
+  {
+    "id": "PY-Q-082",
+    "topic": "Playwright",
+    "level": "Beginner",
+    "question": "Fill an input labeled 'Username' with 'operator_01'.",
+    "data": "page.get_by_label('Username')",
+    "expectedResult": "Filled operator_01",
+    "answerCode": "page.get_by_label(\"Username\").fill(\"operator_01\")\nprint(\"Filled operator_01\")"
+  },
+  {
+    "id": "PY-Q-083",
+    "topic": "Playwright",
+    "level": "Intermediate",
+    "question": "Get inner_text() of '#status-banner' and print it.",
+    "data": "Selector: #status-banner",
+    "expectedResult": "ONLINE",
+    "answerCode": "txt = page.locator(\"#status-banner\").inner_text()\nprint(txt)"
+  },
+  {
+    "id": "PY-Q-084",
+    "topic": "Playwright",
+    "level": "Intermediate",
+    "question": "Wait for a locator '.row-item' to become visible before reading count.",
+    "data": "Selector: .row-item",
+    "expectedResult": "Row visible",
+    "answerCode": "page.locator(\".row-item\").first.wait_for(state=\"visible\")\nprint(\"Row visible\")"
+  },
+  {
+    "id": "PY-Q-085",
+    "topic": "Playwright",
+    "level": "Intermediate",
+    "question": "Take a full-page screenshot and save it as 'screen.png'.",
+    "data": "page.screenshot(path='screen.png', full_page=True)",
+    "expectedResult": "Saved screen.png",
+    "answerCode": "page.screenshot(path=\"screen.png\", full_page=True)\nprint(\"Saved screen.png\")"
+  },
+  {
+    "id": "PY-Q-086",
+    "topic": "Playwright",
+    "level": "Intermediate",
+    "question": "Count how many elements match locator 'li.task-item'.",
+    "data": "Selector: li.task-item",
+    "expectedResult": "Task count printed",
+    "answerCode": "count = page.locator(\"li.task-item\").count()\nprint(count)"
+  },
+  {
+    "id": "PY-Q-087",
+    "topic": "Playwright",
+    "level": "Advanced",
+    "question": "Intercept GET requests to '**/api/health' and fulfill them with JSON {'healthy': True}.",
+    "data": "Route pattern: **/api/health",
+    "expectedResult": "Mocked /api/health route",
+    "answerCode": "def handle_route(route):\n    route.fulfill(status=200, content_type=\"application/json\", body='{\"healthy\": true}')\n\npage.route(\"**/api/health\", handle_route)\nprint(\"Mocked /api/health route\")"
+  },
+  {
+    "id": "PY-Q-088",
+    "topic": "Playwright",
+    "level": "Advanced",
+    "question": "Assert that '#title' has exact text 'Dashboard' using expect().",
+    "data": "from playwright.sync_api import expect",
+    "expectedResult": "Asserted Dashboard",
+    "answerCode": "from playwright.sync_api import expect\n\nexpect(page.locator(\"#title\")).to_have_text(\"Dashboard\")\nprint(\"Asserted Dashboard\")"
+  },
+  {
+    "id": "PY-Q-089",
+    "topic": "Playwright",
+    "level": "Advanced",
+    "question": "Press the 'Enter' key on a search input locator.",
+    "data": "Locator: input[type='search']",
+    "expectedResult": "Pressed Enter",
+    "answerCode": "page.locator(\"input[type='search']\").press(\"Enter\")\nprint(\"Pressed Enter\")"
+  },
+  {
+    "id": "PY-Q-090",
+    "topic": "Playwright",
+    "level": "Advanced",
+    "question": "Launch Chromium in headless mode with a 1280x720 viewport inside sync_playwright.",
+    "data": "viewport={'width': 1280, 'height': 720}",
+    "expectedResult": "1280x720 page opened",
+    "answerCode": "from playwright.sync_api import sync_playwright\n\nwith sync_playwright() as p:\n    browser = p.chromium.launch(headless=True)\n    page = browser.new_page(viewport={\"width\": 1280, \"height\": 720})\n    print(page.viewport_size)\n    browser.close()"
+  },
+  {
+    "id": "PY-Q-091",
+    "topic": "PyTorch",
+    "level": "Beginner",
+    "question": "Create a 1D tensor [1, 2, 3, 4] and print the sum of its elements.",
+    "data": "torch.tensor([1, 2, 3, 4])",
+    "expectedResult": "10",
+    "answerCode": "import torch\n\nt = torch.tensor([1, 2, 3, 4])\nprint(int(t.sum().item()))"
+  },
+  {
+    "id": "PY-Q-092",
+    "topic": "PyTorch",
+    "level": "Beginner",
+    "question": "Create a 3x3 tensor of zeros and print its dtype.",
+    "data": "torch.zeros((3, 3))",
+    "expectedResult": "torch.float32",
+    "answerCode": "import torch\n\nz = torch.zeros((3, 3))\nprint(z.dtype)"
+  },
+  {
+    "id": "PY-Q-093",
+    "topic": "PyTorch",
+    "level": "Intermediate",
+    "question": "Reshape a 1D tensor of 6 elements into shape (2, 3) using .reshape(2, 3).",
+    "data": "torch.arange(6)",
+    "expectedResult": "torch.Size([2, 3])",
+    "answerCode": "import torch\n\nx = torch.arange(6).reshape(2, 3)\nprint(x.shape)"
+  },
+  {
+    "id": "PY-Q-094",
+    "topic": "PyTorch",
+    "level": "Intermediate",
+    "question": "Compute matrix multiplication between (2, 3) and (3, 4) tensors and print result shape.",
+    "data": "A: (2, 3), B: (3, 4)",
+    "expectedResult": "torch.Size([2, 4])",
+    "answerCode": "import torch\n\na = torch.ones((2, 3))\nb = torch.ones((3, 4))\nc = a @ b\nprint(c.shape)"
+  },
+  {
+    "id": "PY-Q-095",
+    "topic": "PyTorch",
+    "level": "Intermediate",
+    "question": "Compute the mean of tensor [2.0, 4.0, 6.0, 8.0].",
+    "data": "torch.tensor([2.0, 4.0, 6.0, 8.0])",
+    "expectedResult": "5.0",
+    "answerCode": "import torch\n\nt = torch.tensor([2.0, 4.0, 6.0, 8.0])\nprint(float(t.mean().item()))"
+  },
+  {
+    "id": "PY-Q-096",
+    "topic": "PyTorch",
+    "level": "Intermediate",
+    "question": "Compute backprop gradient dy/dx for y = x**2 at x = 3.0 with requires_grad=True.",
+    "data": "x = torch.tensor(3.0, requires_grad=True)",
+    "expectedResult": "6.0",
+    "answerCode": "import torch\n\nx = torch.tensor(3.0, requires_grad=True)\ny = x ** 2\ny.backward()\nprint(float(x.grad.item()))"
+  },
+  {
+    "id": "PY-Q-097",
+    "topic": "PyTorch",
+    "level": "Advanced",
+    "question": "Run a forward pass through a single Linear(4, 2) layer on input shape (8, 4).",
+    "data": "nn.Linear(4, 2), x: (8, 4)",
+    "expectedResult": "torch.Size([8, 2])",
+    "answerCode": "import torch\nimport torch.nn as nn\n\nlayer = nn.Linear(4, 2)\nx = torch.randn(8, 4)\nout = layer(x)\nprint(out.shape)"
+  },
+  {
+    "id": "PY-Q-098",
+    "topic": "PyTorch",
+    "level": "Advanced",
+    "question": "Apply nn.ReLU() to tensor [-2.0, 0.0, 3.5] and print values as a list.",
+    "data": "[-2.0, 0.0, 3.5]",
+    "expectedResult": "[0.0, 0.0, 3.5]",
+    "answerCode": "import torch\nimport torch.nn as nn\n\nrelu = nn.ReLU()\nout = relu(torch.tensor([-2.0, 0.0, 3.5]))\nprint(out.tolist())"
+  },
+  {
+    "id": "PY-Q-099",
+    "topic": "PyTorch",
+    "level": "Advanced",
+    "question": "Disable gradient tracking using torch.no_grad() and print is_grad_enabled().",
+    "data": "torch.no_grad()",
+    "expectedResult": "False",
+    "answerCode": "import torch\n\nwith torch.no_grad():\n    print(torch.is_grad_enabled())"
+  },
+  {
+    "id": "PY-Q-100",
+    "topic": "PyTorch",
+    "level": "Advanced",
+    "question": "Compute argmax index along dim=1 for tensor [[0.1, 0.9], [0.8, 0.2]].",
+    "data": "[[0.1, 0.9], [0.8, 0.2]]",
+    "expectedResult": "[1, 0]",
+    "answerCode": "import torch\n\nlogits = torch.tensor([[0.1, 0.9], [0.8, 0.2]])\nprint(logits.argmax(dim=1).tolist())"
+  },
+  {
+    "id": "PY-Q-101",
+    "topic": "TinkerIt",
+    "level": "Beginner",
+    "question": "Add a Button widget with text 'Run' to a Tkinter root window.",
+    "data": "tk.Button(root, text='Run')",
+    "expectedResult": "Button with text Run",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nbtn = tk.Button(root, text=\"Run\")\nbtn.pack()\nprint(btn.cget(\"text\"))"
+  },
+  {
+    "id": "PY-Q-102",
+    "topic": "TinkerIt",
+    "level": "Beginner",
+    "question": "Set the window geometry of a Tkinter root to '400x250'.",
+    "data": "root.geometry('400x250')",
+    "expectedResult": "400x250+0+0",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nroot.geometry(\"400x250\")\nprint(root.geometry())"
+  },
+  {
+    "id": "PY-Q-103",
+    "topic": "TinkerIt",
+    "level": "Intermediate",
+    "question": "Create a tk.StringVar(), set it to 'READY', and print its value.",
+    "data": "tk.StringVar()",
+    "expectedResult": "READY",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nvar = tk.StringVar(value=\"READY\")\nprint(var.get())"
+  },
+  {
+    "id": "PY-Q-104",
+    "topic": "TinkerIt",
+    "level": "Intermediate",
+    "question": "Create an Entry widget and insert initial text 'hello' at index 0.",
+    "data": "entry.insert(0, 'hello')",
+    "expectedResult": "hello",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nentry = tk.Entry(root)\nentry.insert(0, \"hello\")\nprint(entry.get())"
+  },
+  {
+    "id": "PY-Q-105",
+    "topic": "TinkerIt",
+    "level": "Intermediate",
+    "question": "Attach a callback function to a Tkinter Button via the command= option.",
+    "data": "command=on_click",
+    "expectedResult": "Callback attached",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\ndef on_click():\n    return \"clicked\"\n\nbtn = tk.Button(root, text=\"Click\", command=on_click)\nprint(btn.cget(\"command\") is not None)"
+  },
+  {
+    "id": "PY-Q-106",
+    "topic": "TinkerIt",
+    "level": "Advanced",
+    "question": "Create a tk.Canvas of width 300 and height 200 and draw a rectangle from (10, 10) to (90, 60).",
+    "data": "canvas.create_rectangle(10, 10, 90, 60)",
+    "expectedResult": "1",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\ncanvas = tk.Canvas(root, width=300, height=200)\nrect_id = canvas.create_rectangle(10, 10, 90, 60)\nprint(rect_id)"
+  },
+  {
+    "id": "PY-Q-107",
+    "topic": "TinkerIt",
+    "level": "Advanced",
+    "question": "Create a tk.Frame and place two labels inside it using grid(row=0, column=0) and grid(row=0, column=1).",
+    "data": "Grid layout: row 0, cols 0 and 1",
+    "expectedResult": "Grid labels placed",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nframe = tk.Frame(root)\nframe.pack()\ntk.Label(frame, text=\"A\").grid(row=0, column=0)\ntk.Label(frame, text=\"B\").grid(row=0, column=1)\nprint(\"Grid labels placed\")"
+  },
+  {
+    "id": "PY-Q-108",
+    "topic": "JSON",
+    "level": "Beginner",
+    "question": "Convert a Python list ['one', 'two'] into a JSON string.",
+    "data": "['one', 'two']",
+    "expectedResult": "[\"one\", \"two\"]",
+    "answerCode": "import json\n\nprint(json.dumps([\"one\", \"two\"]))"
+  },
+  {
+    "id": "PY-Q-109",
+    "topic": "JSON",
+    "level": "Intermediate",
+    "question": "Extract the boolean 'active' from JSON '{\"active\": false}' and print it.",
+    "data": "'{\"active\": false}'",
+    "expectedResult": "False",
+    "answerCode": "import json\n\nprint(json.loads('{\"active\": false}')[\"active\"])"
+  },
+  {
+    "id": "PY-Q-110",
+    "topic": "JSON",
+    "level": "Advanced",
+    "question": "Sort dictionary keys recursively while serializing to JSON.",
+    "data": "{\"z\": {\"b\": 1, \"a\": 2}, \"m\": 3}",
+    "expectedResult": "{\"m\":3,\"z\":{\"a\":2,\"b\":1}}",
+    "answerCode": "import json\n\nd = {\"z\": {\"b\": 1, \"a\": 2}, \"m\": 3}\nprint(json.dumps(d, sort_keys=True, separators=(\",\", \":\")))"
+  },
+  {
+    "id": "PY-Q-111",
+    "topic": "Excel Files",
+    "level": "Beginner",
+    "question": "Read 'employees.xlsx' and print the number of columns.",
+    "data": "File: employees.xlsx",
+    "expectedResult": "Column count printed",
+    "answerCode": "import pandas as pd\n\ndf = pd.read_excel(\"employees.xlsx\")\nprint(len(df.columns))"
+  },
+  {
+    "id": "PY-Q-112",
+    "topic": "Excel Files",
+    "level": "Intermediate",
+    "question": "Read 'scores.xlsx' and print the maximum value of column 'points'.",
+    "data": "points: [50, 88, 72]",
+    "expectedResult": "88",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"points\": [50, 88, 72]})\nprint(int(df[\"points\"].max()))"
+  },
+  {
+    "id": "PY-Q-113",
+    "topic": "Excel Files",
+    "level": "Advanced",
+    "question": "Drop rows with any missing values before exporting to 'clean.xlsx'.",
+    "data": "a: [1, None, 3], b: [4, 5, 6]",
+    "expectedResult": "2",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"a\": [1.0, None, 3.0], \"b\": [4, 5, 6]}).dropna()\nprint(len(df))"
+  },
+  {
+    "id": "PY-Q-114",
+    "topic": "REST API",
+    "level": "Beginner",
+    "question": "Send a GET request with timeout=5 and print whether status_code == 200.",
+    "data": "URL: https://api.example.com/v1/status",
+    "expectedResult": "True",
+    "answerCode": "import requests\n\nr = requests.get(\"https://api.example.com/v1/status\", timeout=5)\nprint(r.status_code == 200)"
+  },
+  {
+    "id": "PY-Q-115",
+    "topic": "REST API",
+    "level": "Intermediate",
+    "question": "Send custom header 'Accept: application/json' in a GET request.",
+    "data": "Header: Accept = application/json",
+    "expectedResult": "application/json",
+    "answerCode": "import requests\n\nr = requests.get(\"https://api.example.com/v1/items\", headers={\"Accept\": \"application/json\"}, timeout=10)\nprint(r.request.headers[\"Accept\"])"
+  },
+  {
+    "id": "PY-Q-116",
+    "topic": "REST API",
+    "level": "Advanced",
+    "question": "Check if status_code is in (200, 201) and print 'OK' if so.",
+    "data": "status_code = 201",
+    "expectedResult": "OK",
+    "answerCode": "status_code = 201\nif status_code in (200, 201):\n    print(\"OK\")"
+  },
+  {
+    "id": "PY-Q-117",
+    "topic": "FastAPI",
+    "level": "Beginner",
+    "question": "Create a GET route '/' returning {'message': 'welcome'}.",
+    "data": "Route: GET /",
+    "expectedResult": "{\"message\": \"welcome\"}",
+    "answerCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/\")\ndef root():\n    return {\"message\": \"welcome\"}"
+  },
+  {
+    "id": "PY-Q-118",
+    "topic": "FastAPI",
+    "level": "Intermediate",
+    "question": "Create a DELETE endpoint '/items/{item_id}' returning {'deleted': item_id}.",
+    "data": "Route: DELETE /items/{item_id}",
+    "expectedResult": "{\"deleted\": 4}",
+    "answerCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.delete(\"/items/{item_id}\")\ndef delete_item(item_id: int):\n    return {\"deleted\": item_id}"
+  },
+  {
+    "id": "PY-Q-119",
+    "topic": "FastAPI",
+    "level": "Advanced",
+    "question": "Define a Pydantic model 'Token' with access_token: str and token_type: str = 'bearer'.",
+    "data": "Model: Token",
+    "expectedResult": "bearer",
+    "answerCode": "from pydantic import BaseModel\n\nclass Token(BaseModel):\n    access_token: str\n    token_type: str = \"bearer\"\n\nt = Token(access_token=\"abc\")\nprint(t.token_type)"
+  },
+  {
+    "id": "PY-Q-120",
+    "topic": "Django",
+    "level": "Beginner",
+    "question": "Filter Task objects where completed=False using Django ORM.",
+    "data": "Model: Task(completed)",
+    "expectedResult": "Task.objects.filter(completed=False)",
+    "answerCode": "pending = Task.objects.filter(completed=False)"
+  },
+  {
+    "id": "PY-Q-121",
+    "topic": "Django",
+    "level": "Intermediate",
+    "question": "Order User objects by 'username' ascending using Django ORM.",
+    "data": "Model: User(username)",
+    "expectedResult": "User.objects.order_by('username')",
+    "answerCode": "users = User.objects.order_by(\"username\")"
+  },
+  {
+    "id": "PY-Q-122",
+    "topic": "Django",
+    "level": "Advanced",
+    "question": "Check if any active Task exists using .exists().",
+    "data": "Model: Task(is_active)",
+    "expectedResult": "Boolean exists result",
+    "answerCode": "has_active = Task.objects.filter(is_active=True).exists()\nprint(has_active)"
+  },
+  {
+    "id": "PY-Q-123",
+    "topic": "Pandas",
+    "level": "Beginner",
+    "question": "Print the minimum value of Series [15, 4, 29, 8].",
+    "data": "[15, 4, 29, 8]",
+    "expectedResult": "4",
+    "answerCode": "import pandas as pd\n\ns = pd.Series([15, 4, 29, 8])\nprint(int(s.min()))"
+  },
+  {
+    "id": "PY-Q-124",
+    "topic": "Pandas",
+    "level": "Intermediate",
+    "question": "Filter DataFrame rows where 'age' >= 18 and print row count.",
+    "data": "age: [12, 18, 25, 16]",
+    "expectedResult": "2",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"age\": [12, 18, 25, 16]})\nprint(len(df[df[\"age\"] >= 18]))"
+  },
+  {
+    "id": "PY-Q-125",
+    "topic": "Pandas",
+    "level": "Advanced",
+    "question": "Compute percentage change .pct_change() on Series [100.0, 120.0] and print last value.",
+    "data": "[100.0, 120.0]",
+    "expectedResult": "0.2",
+    "answerCode": "import pandas as pd\n\ns = pd.Series([100.0, 120.0])\nprint(round(float(s.pct_change().iloc[-1]), 2))"
+  },
+  {
+    "id": "PY-Q-126",
+    "topic": "Playwright",
+    "level": "Beginner",
+    "question": "Read current page URL via page.url and print it.",
+    "data": "page.url",
+    "expectedResult": "Current URL printed",
+    "answerCode": "print(page.url)"
+  },
+  {
+    "id": "PY-Q-127",
+    "topic": "Playwright",
+    "level": "Intermediate",
+    "question": "Check a checkbox locator input[type='checkbox'] using .check().",
+    "data": "Selector: input[type='checkbox']",
+    "expectedResult": "Checked box",
+    "answerCode": "page.locator(\"input[type='checkbox']\").check()\nprint(\"Checked box\")"
+  },
+  {
+    "id": "PY-Q-128",
+    "topic": "Playwright",
+    "level": "Advanced",
+    "question": "Select option 'ops' from a dropdown locator select#dept using select_option('ops').",
+    "data": "Selector: select#dept, value='ops'",
+    "expectedResult": "Selected ops",
+    "answerCode": "page.locator(\"select#dept\").select_option(\"ops\")\nprint(\"Selected ops\")"
+  },
+  {
+    "id": "PY-Q-129",
+    "topic": "PyTorch",
+    "level": "Beginner",
+    "question": "Create a tensor of shape (4,) filled with value 7.0 and print its sum.",
+    "data": "torch.full((4,), 7.0)",
+    "expectedResult": "28.0",
+    "answerCode": "import torch\n\nt = torch.full((4,), 7.0)\nprint(float(t.sum().item()))"
+  },
+  {
+    "id": "PY-Q-130",
+    "topic": "PyTorch",
+    "level": "Intermediate",
+    "question": "Transpose a (2, 3) tensor using .T and print the new shape.",
+    "data": "Shape: (2, 3)",
+    "expectedResult": "torch.Size([3, 2])",
+    "answerCode": "import torch\n\nt = torch.zeros((2, 3))\nprint(t.T.shape)"
+  },
+  {
+    "id": "PY-Q-131",
+    "topic": "PyTorch",
+    "level": "Advanced",
+    "question": "Compute dot product of 1D tensors [1.0, 2.0, 3.0] and [4.0, 5.0, 6.0].",
+    "data": "[1.0, 2.0, 3.0] . [4.0, 5.0, 6.0]",
+    "expectedResult": "32.0",
+    "answerCode": "import torch\n\na = torch.tensor([1.0, 2.0, 3.0])\nb = torch.tensor([4.0, 5.0, 6.0])\nprint(float(torch.dot(a, b).item()))"
+  },
+  {
+    "id": "PY-Q-132",
+    "topic": "TinkerIt",
+    "level": "Beginner",
+    "question": "Update a Label widget's text to 'Connected' using .config(text='Connected').",
+    "data": "label.config(text='Connected')",
+    "expectedResult": "Connected",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nlbl = tk.Label(root, text=\"Init\")\nlbl.config(text=\"Connected\")\nprint(lbl.cget(\"text\"))"
+  },
+  {
+    "id": "PY-Q-133",
+    "topic": "TinkerIt",
+    "level": "Intermediate",
+    "question": "Create a Checkbutton with a BooleanVar and toggle it to True.",
+    "data": "tk.BooleanVar()",
+    "expectedResult": "True",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nv = tk.BooleanVar(value=False)\ncb = tk.Checkbutton(root, text=\"Enable\", variable=v)\nv.set(True)\nprint(v.get())"
+  },
+  {
+    "id": "PY-Q-134",
+    "topic": "TinkerIt",
+    "level": "Advanced",
+    "question": "Draw an oval on a tk.Canvas inside bounding box (20, 20, 100, 100).",
+    "data": "canvas.create_oval(20, 20, 100, 100)",
+    "expectedResult": "1",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nc = tk.Canvas(root, width=200, height=200)\noid = c.create_oval(20, 20, 100, 100)\nprint(oid)"
+  },
+  {
+    "id": "PY-Q-135",
+    "topic": "JSON",
+    "level": "Beginner",
+    "question": "Parse '{\"count\": 12}' and print count multiplied by 2.",
+    "data": "'{\"count\": 12}'",
+    "expectedResult": "24",
+    "answerCode": "import json\n\nprint(json.loads('{\"count\": 12}')[\"count\"] * 2)"
+  },
+  {
+    "id": "PY-Q-136",
+    "topic": "JSON",
+    "level": "Intermediate",
+    "question": "Serialize {'items': []} with ensure_ascii=False.",
+    "data": "{'items': []}",
+    "expectedResult": "{\"items\": []}",
+    "answerCode": "import json\n\nprint(json.dumps({\"items\": []}, ensure_ascii=False))"
+  },
+  {
+    "id": "PY-Q-137",
+    "topic": "JSON",
+    "level": "Advanced",
+    "question": "Extract top-level keys of '{\"b\": 1, \"a\": 2}' as a sorted list.",
+    "data": "'{\"b\": 1, \"a\": 2}'",
+    "expectedResult": "['a', 'b']",
+    "answerCode": "import json\n\nobj = json.loads('{\"b\": 1, \"a\": 2}')\nprint(sorted(obj.keys()))"
+  },
+  {
+    "id": "PY-Q-138",
+    "topic": "Excel Files",
+    "level": "Beginner",
+    "question": "Read 'budget.xlsx' and print the first column name.",
+    "data": "File: budget.xlsx",
+    "expectedResult": "First column printed",
+    "answerCode": "import pandas as pd\n\ndf = pd.read_excel(\"budget.xlsx\")\nprint(df.columns[0])"
+  },
+  {
+    "id": "PY-Q-139",
+    "topic": "Excel Files",
+    "level": "Intermediate",
+    "question": "Calculate the sum of 'amount' where 'category' == 'cloud'.",
+    "data": "category: ['cloud', 'db', 'cloud'], amount: [30, 50, 70]",
+    "expectedResult": "100",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"category\": [\"cloud\", \"db\", \"cloud\"], \"amount\": [30, 50, 70]})\nprint(int(df[df[\"category\"] == \"cloud\"][\"amount\"].sum()))"
+  },
+  {
+    "id": "PY-Q-140",
+    "topic": "Excel Files",
+    "level": "Advanced",
+    "question": "Save DataFrame 'df' to sheet 'Summary' inside 'output.xlsx'.",
+    "data": "sheet_name='Summary'",
+    "expectedResult": "Saved Summary sheet",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"ok\": [1]})\nwith pd.ExcelWriter(\"output.xlsx\") as w:\n    df.to_excel(w, sheet_name=\"Summary\", index=False)\nprint(\"Saved Summary sheet\")"
+  },
+  {
+    "id": "PY-Q-141",
+    "topic": "REST API",
+    "level": "Beginner",
+    "question": "Send a GET request to '/v1/ping' and print resp.text.",
+    "data": "URL: https://api.example.com/v1/ping",
+    "expectedResult": "pong",
+    "answerCode": "import requests\n\nr = requests.get(\"https://api.example.com/v1/ping\", timeout=10)\nprint(r.text)"
+  },
+  {
+    "id": "PY-Q-142",
+    "topic": "REST API",
+    "level": "Intermediate",
+    "question": "Send a POST request with data={'key': 'val'} and print status_code.",
+    "data": "URL: https://api.example.com/v1/form",
+    "expectedResult": "200",
+    "answerCode": "import requests\n\nr = requests.post(\"https://api.example.com/v1/form\", data={\"key\": \"val\"}, timeout=10)\nprint(r.status_code)"
+  },
+  {
+    "id": "PY-Q-143",
+    "topic": "REST API",
+    "level": "Advanced",
+    "question": "Inspect resp.encoding on a response object and print it.",
+    "data": "Response encoding",
+    "expectedResult": "utf-8",
+    "answerCode": "import requests\n\nr = requests.get(\"https://api.example.com/v1/items\", timeout=10)\nprint(r.encoding)"
+  },
+  {
+    "id": "PY-Q-144",
+    "topic": "FastAPI",
+    "level": "Beginner",
+    "question": "Create a GET route '/ping' returning {'ping': 'pong'}.",
+    "data": "Route: GET /ping",
+    "expectedResult": "{\"ping\": \"pong\"}",
+    "answerCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/ping\")\ndef ping():\n    return {\"ping\": \"pong\"}"
+  },
+  {
+    "id": "PY-Q-145",
+    "topic": "FastAPI",
+    "level": "Intermediate",
+    "question": "Create a PUT endpoint '/items/{item_id}' accepting a Pydantic Item model.",
+    "data": "Route: PUT /items/{item_id}",
+    "expectedResult": "PUT /items/{item_id} route",
+    "answerCode": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n\n@app.put(\"/items/{item_id}\")\ndef update_item(item_id: int, item: Item):\n    return {\"item_id\": item_id, \"item\": item}"
+  },
+  {
+    "id": "PY-Q-146",
+    "topic": "FastAPI",
+    "level": "Advanced",
+    "question": "Define a query parameter 'limit: int = 10' and return {'limit': limit}.",
+    "data": "Query param: limit=10",
+    "expectedResult": "{\"limit\": 10}",
+    "answerCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/list\")\ndef list_items(limit: int = 10):\n    return {\"limit\": limit}"
+  },
+  {
+    "id": "PY-Q-147",
+    "topic": "Django",
+    "level": "Beginner",
+    "question": "Order Task objects by 'id' ascending using Django ORM.",
+    "data": "Model: Task(id)",
+    "expectedResult": "Task.objects.order_by('id')",
+    "answerCode": "qs = Task.objects.order_by(\"id\")"
+  },
+  {
+    "id": "PY-Q-148",
+    "topic": "Django",
+    "level": "Intermediate",
+    "question": "Filter Task objects where title starts with 'Deploy' using title__startswith.",
+    "data": "Model: Task(title)",
+    "expectedResult": "Filtered queryset",
+    "answerCode": "qs = Task.objects.filter(title__startswith=\"Deploy\")"
+  },
+  {
+    "id": "PY-Q-149",
+    "topic": "Django",
+    "level": "Advanced",
+    "question": "Use values_list('id', flat=True) on Task queryset.",
+    "data": "Field: id",
+    "expectedResult": "Flat list of IDs",
+    "answerCode": "ids = list(Task.objects.values_list(\"id\", flat=True))"
+  },
+  {
+    "id": "PY-Q-150",
+    "topic": "Pandas",
+    "level": "Beginner",
+    "question": "Print the sum of Series [5, 15, 25].",
+    "data": "[5, 15, 25]",
+    "expectedResult": "45",
+    "answerCode": "import pandas as pd\n\nprint(int(pd.Series([5, 15, 25]).sum()))"
+  },
+  {
+    "id": "PY-Q-151",
+    "topic": "Pandas",
+    "level": "Intermediate",
+    "question": "Replace NaN values in DataFrame with 0 using .fillna(0) and print sum of column 'a'.",
+    "data": "a: [4.0, None, 6.0]",
+    "expectedResult": "10",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"a\": [4.0, None, 6.0]}).fillna(0)\nprint(int(df[\"a\"].sum()))"
+  },
+  {
+    "id": "PY-Q-152",
+    "topic": "Pandas",
+    "level": "Advanced",
+    "question": "Concatenate two DataFrames vertically using pd.concat([df1, df2], ignore_index=True).",
+    "data": "df1(2 rows), df2(3 rows)",
+    "expectedResult": "5",
+    "answerCode": "import pandas as pd\n\ndf1 = pd.DataFrame({\"x\": [1, 2]})\ndf2 = pd.DataFrame({\"x\": [3, 4, 5]})\nout = pd.concat([df1, df2], ignore_index=True)\nprint(len(out))"
+  },
+  {
+    "id": "PY-Q-153",
+    "topic": "Playwright",
+    "level": "Beginner",
+    "question": "Goto 'https://example.org' and print page.title().",
+    "data": "URL: https://example.org",
+    "expectedResult": "Example Domain",
+    "answerCode": "page.goto(\"https://example.org\")\nprint(page.title())"
+  },
+  {
+    "id": "PY-Q-154",
+    "topic": "Playwright",
+    "level": "Intermediate",
+    "question": "Get the 'href' attribute of first link 'a' on the page.",
+    "data": "Locator: a",
+    "expectedResult": "Href attribute printed",
+    "answerCode": "href = page.locator(\"a\").first.get_attribute(\"href\")\nprint(href)"
+  },
+  {
+    "id": "PY-Q-155",
+    "topic": "Playwright",
+    "level": "Advanced",
+    "question": "Reload the current page using page.reload() and print 'Reloaded'.",
+    "data": "page.reload()",
+    "expectedResult": "Reloaded",
+    "answerCode": "page.reload()\nprint(\"Reloaded\")"
+  },
+  {
+    "id": "PY-Q-156",
+    "topic": "PyTorch",
+    "level": "Beginner",
+    "question": "Create a 2x2 identity matrix using torch.eye(2) and print its sum.",
+    "data": "torch.eye(2)",
+    "expectedResult": "2.0",
+    "answerCode": "import torch\n\nprint(float(torch.eye(2).sum().item()))"
+  },
+  {
+    "id": "PY-Q-157",
+    "topic": "PyTorch",
+    "level": "Intermediate",
+    "question": "Clamp tensor [-1.0, 0.5, 4.0] between 0.0 and 2.0 using .clamp(0.0, 2.0).",
+    "data": "[-1.0, 0.5, 4.0]",
+    "expectedResult": "[0.0, 0.5, 2.0]",
+    "answerCode": "import torch\n\nt = torch.tensor([-1.0, 0.5, 4.0]).clamp(0.0, 2.0)\nprint(t.tolist())"
+  },
+  {
+    "id": "PY-Q-158",
+    "topic": "PyTorch",
+    "level": "Advanced",
+    "question": "Compute softmax along dim=-1 for tensor [1.0, 1.0] and print sum of probabilities.",
+    "data": "[1.0, 1.0]",
+    "expectedResult": "1.0",
+    "answerCode": "import torch\n\nprobs = torch.softmax(torch.tensor([1.0, 1.0]), dim=-1)\nprint(round(float(probs.sum().item()), 1))"
+  },
+  {
+    "id": "PY-Q-159",
+    "topic": "TinkerIt",
+    "level": "Beginner",
+    "question": "Set the window title of a Tkinter root window to 'Control Panel'.",
+    "data": "root.title('Control Panel')",
+    "expectedResult": "Control Panel",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nroot.title(\"Control Panel\")\nprint(root.title())"
+  },
+  {
+    "id": "PY-Q-160",
+    "topic": "TinkerIt",
+    "level": "Intermediate",
+    "question": "Create a tk.Listbox and insert 'Item A' and 'Item B' at index tk.END.",
+    "data": "tk.Listbox",
+    "expectedResult": "2",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nlb = tk.Listbox(root)\nlb.insert(tk.END, \"Item A\")\nlb.insert(tk.END, \"Item B\")\nprint(lb.size())"
+  },
+  {
+    "id": "PY-Q-161",
+    "topic": "TinkerIt",
+    "level": "Advanced",
+    "question": "Draw a line on a tk.Canvas from (0, 0) to (100, 100).",
+    "data": "canvas.create_line(0, 0, 100, 100)",
+    "expectedResult": "1",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nc = tk.Canvas(root, width=120, height=120)\nline_id = c.create_line(0, 0, 100, 100)\nprint(line_id)"
+  },
+  {
+    "id": "PY-Q-162",
+    "topic": "JSON",
+    "level": "Beginner",
+    "question": "Parse '{\"role\": \"admin\"}' and print 'role'.",
+    "data": "'{\"role\": \"admin\"}'",
+    "expectedResult": "admin",
+    "answerCode": "import json\n\nprint(json.loads('{\"role\": \"admin\"}')[\"role\"])"
+  },
+  {
+    "id": "PY-Q-163",
+    "topic": "JSON",
+    "level": "Intermediate",
+    "question": "Convert {'x': 1, 'y': 2} to JSON and check its length.",
+    "data": "{'x': 1, 'y': 2}",
+    "expectedResult": "12",
+    "answerCode": "import json\n\ns = json.dumps({\"x\": 1, \"y\": 2}, separators=(\",\", \":\"))\nprint(len(s))"
+  },
+  {
+    "id": "PY-Q-164",
+    "topic": "JSON",
+    "level": "Advanced",
+    "question": "Parse '{\"scores\": [10, 20, 30]}' and print the average score.",
+    "data": "'{\"scores\": [10, 20, 30]}'",
+    "expectedResult": "20.0",
+    "answerCode": "import json\n\ndata = json.loads('{\"scores\": [10, 20, 30]}')\nprint(sum(data[\"scores\"]) / len(data[\"scores\"]))"
+  },
+  {
+    "id": "PY-Q-165",
+    "topic": "Excel Files",
+    "level": "Beginner",
+    "question": "Read 'orders.xlsx' and print total row count.",
+    "data": "File: orders.xlsx",
+    "expectedResult": "Row count printed",
+    "answerCode": "import pandas as pd\n\ndf = pd.read_excel(\"orders.xlsx\")\nprint(len(df))"
+  },
+  {
+    "id": "PY-Q-166",
+    "topic": "Excel Files",
+    "level": "Intermediate",
+    "question": "Sort DataFrame by 'qty' descending and print last row's 'qty'.",
+    "data": "qty: [10, 5, 20]",
+    "expectedResult": "5",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"qty\": [10, 5, 20]}).sort_values(\"qty\", ascending=False)\nprint(int(df[\"qty\"].iloc[-1]))"
+  },
+  {
+    "id": "PY-Q-167",
+    "topic": "Excel Files",
+    "level": "Advanced",
+    "question": "Rename column 'old_name' to 'new_name' in a DataFrame and print columns.",
+    "data": "Columns: ['old_name']",
+    "expectedResult": "['new_name']",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"old_name\": [1]})\ndf = df.rename(columns={\"old_name\": \"new_name\"})\nprint(list(df.columns))"
+  },
+  {
+    "id": "PY-Q-168",
+    "topic": "REST API",
+    "level": "Beginner",
+    "question": "Send a GET request and print whether resp.status_code < 400.",
+    "data": "URL: https://api.example.com/v1/health",
+    "expectedResult": "True",
+    "answerCode": "import requests\n\nr = requests.get(\"https://api.example.com/v1/health\", timeout=10)\nprint(r.status_code < 400)"
+  },
+  {
+    "id": "PY-Q-169",
+    "topic": "REST API",
+    "level": "Intermediate",
+    "question": "Send a POST request with JSON {'level': 'info'} and return status_code.",
+    "data": "URL: https://api.example.com/v1/logs",
+    "expectedResult": "201",
+    "answerCode": "import requests\n\nr = requests.post(\"https://api.example.com/v1/logs\", json={\"level\": \"info\"}, timeout=10)\nprint(r.status_code)"
+  },
+  {
+    "id": "PY-Q-170",
+    "topic": "REST API",
+    "level": "Advanced",
+    "question": "Extract 'count' from JSON response {'count': 42, 'ok': True}.",
+    "data": "Response: {'count': 42, 'ok': True}",
+    "expectedResult": "42",
+    "answerCode": "import requests\n\nr = requests.get(\"https://api.example.com/v1/stats\", timeout=10)\nprint(r.json()[\"count\"])"
+  },
+  {
+    "id": "PY-Q-171",
+    "topic": "FastAPI",
+    "level": "Beginner",
+    "question": "Create a GET endpoint '/ready' returning {'ready': True}.",
+    "data": "Route: GET /ready",
+    "expectedResult": "{\"ready\": true}",
+    "answerCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/ready\")\ndef ready():\n    return {\"ready\": True}"
+  },
+  {
+    "id": "PY-Q-172",
+    "topic": "FastAPI",
+    "level": "Intermediate",
+    "question": "Create a POST endpoint '/echo' that returns the received dictionary.",
+    "data": "Body: dict[str, object]",
+    "expectedResult": "Echoes body",
+    "answerCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.post(\"/echo\")\ndef echo(payload: dict[str, object]):\n    return payload"
+  },
+  {
+    "id": "PY-Q-173",
+    "topic": "FastAPI",
+    "level": "Advanced",
+    "question": "Define a Pydantic model 'Config' with env: str = 'dev' and print model_dump().",
+    "data": "Model: Config",
+    "expectedResult": "{'env': 'dev'}",
+    "answerCode": "from pydantic import BaseModel\n\nclass Config(BaseModel):\n    env: str = \"dev\"\n\nprint(Config().model_dump())"
+  },
+  {
+    "id": "PY-Q-174",
+    "topic": "Django",
+    "level": "Beginner",
+    "question": "Filter Task objects by title='Init' using Django ORM.",
+    "data": "Model: Task(title)",
+    "expectedResult": "Task.objects.filter(title='Init')",
+    "answerCode": "qs = Task.objects.filter(title=\"Init\")"
+  },
+  {
+    "id": "PY-Q-175",
+    "topic": "Django",
+    "level": "Intermediate",
+    "question": "Count total rows in Task using Task.objects.count().",
+    "data": "Model: Task",
+    "expectedResult": "Total count",
+    "answerCode": "print(Task.objects.count())"
+  },
+  {
+    "id": "PY-Q-176",
+    "topic": "Django",
+    "level": "Advanced",
+    "question": "Order Task objects by '-id' and take the first item using .first().",
+    "data": "Model: Task(id)",
+    "expectedResult": "Latest Task or None",
+    "answerCode": "latest = Task.objects.order_by(\"-id\").first()"
+  },
+  {
+    "id": "PY-Q-177",
+    "topic": "Pandas",
+    "level": "Beginner",
+    "question": "Print the mean of Series [2.0, 6.0].",
+    "data": "[2.0, 6.0]",
+    "expectedResult": "4.0",
+    "answerCode": "import pandas as pd\n\nprint(float(pd.Series([2.0, 6.0]).mean()))"
+  },
+  {
+    "id": "PY-Q-178",
+    "topic": "Pandas",
+    "level": "Intermediate",
+    "question": "Select column 'name' where 'active' == True and print as list.",
+    "data": "name: ['a', 'b', 'c'], active: [True, False, True]",
+    "expectedResult": "['a', 'c']",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"name\": [\"a\", \"b\", \"c\"], \"active\": [True, False, True]})\nprint(list(df[df[\"active\"]][\"name\"]))"
+  },
+  {
+    "id": "PY-Q-179",
+    "topic": "Pandas",
+    "level": "Advanced",
+    "question": "Compute cumulative sum .cumsum() on Series [1, 2, 3, 4] and print as list.",
+    "data": "[1, 2, 3, 4]",
+    "expectedResult": "[1, 3, 6, 10]",
+    "answerCode": "import pandas as pd\n\nprint(list(pd.Series([1, 2, 3, 4]).cumsum()))"
+  },
+  {
+    "id": "PY-Q-180",
+    "topic": "Playwright",
+    "level": "Beginner",
+    "question": "Locate element with text 'Start' using get_by_text('Start') and click it.",
+    "data": "Text: Start",
+    "expectedResult": "Clicked Start",
+    "answerCode": "page.get_by_text(\"Start\").click()\nprint(\"Clicked Start\")"
+  },
+  {
+    "id": "PY-Q-181",
+    "topic": "Playwright",
+    "level": "Intermediate",
+    "question": "Check if locator '#submit' is visible using .is_visible() and print result.",
+    "data": "Selector: #submit",
+    "expectedResult": "Boolean visibility",
+    "answerCode": "print(page.locator(\"#submit\").is_visible())"
+  },
+  {
+    "id": "PY-Q-182",
+    "topic": "Playwright",
+    "level": "Advanced",
+    "question": "Wait for URL containing 'dashboard' using page.wait_for_url('**/dashboard').",
+    "data": "Pattern: **/dashboard",
+    "expectedResult": "Reached dashboard",
+    "answerCode": "page.wait_for_url(\"**/dashboard\")\nprint(\"Reached dashboard\")"
+  },
+  {
+    "id": "PY-Q-183",
+    "topic": "PyTorch",
+    "level": "Beginner",
+    "question": "Create a tensor of shape (5,) of ones and print its length.",
+    "data": "torch.ones((5,))",
+    "expectedResult": "5",
+    "answerCode": "import torch\n\nt = torch.ones((5,))\nprint(len(t))"
+  },
+  {
+    "id": "PY-Q-184",
+    "topic": "PyTorch",
+    "level": "Intermediate",
+    "question": "Add two tensors [1, 2, 3] and [4, 5, 6] elementwise and print list.",
+    "data": "[1, 2, 3] + [4, 5, 6]",
+    "expectedResult": "[5, 7, 9]",
+    "answerCode": "import torch\n\ns = torch.tensor([1, 2, 3]) + torch.tensor([4, 5, 6])\nprint(s.tolist())"
+  },
+  {
+    "id": "PY-Q-185",
+    "topic": "PyTorch",
+    "level": "Advanced",
+    "question": "Squeeze a tensor of shape (1, 3, 1) to remove size-1 dimensions and print shape.",
+    "data": "Shape: (1, 3, 1)",
+    "expectedResult": "torch.Size([3])",
+    "answerCode": "import torch\n\nt = torch.zeros((1, 3, 1)).squeeze()\nprint(t.shape)"
+  },
+  {
+    "id": "PY-Q-186",
+    "topic": "TinkerIt",
+    "level": "Beginner",
+    "question": "Create a tk.Label with text 'Hello World' and print its text.",
+    "data": "text='Hello World'",
+    "expectedResult": "Hello World",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nlbl = tk.Label(root, text=\"Hello World\")\nprint(lbl.cget(\"text\"))"
+  },
+  {
+    "id": "PY-Q-187",
+    "topic": "TinkerIt",
+    "level": "Intermediate",
+    "question": "Create a tk.Spinbox from 1 to 10 and print its from_ value.",
+    "data": "from_=1, to=10",
+    "expectedResult": "1.0",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nsb = tk.Spinbox(root, from_=1, to=10)\nprint(sb.cget(\"from_\"))"
+  },
+  {
+    "id": "PY-Q-188",
+    "topic": "TinkerIt",
+    "level": "Advanced",
+    "question": "Bind '<Return>' on a Tkinter Entry widget to a handler function.",
+    "data": "entry.bind('<Return>', handler)",
+    "expectedResult": "Bound Return event",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nentry = tk.Entry(root)\ndef handler(event):\n    pass\n\nentry.bind(\"<Return>\", handler)\nprint(\"Bound Return event\")"
+  },
+  {
+    "id": "PY-Q-189",
+    "topic": "JSON",
+    "level": "Beginner",
+    "question": "Parse '{\"ok\": true}' and print 'ok'.",
+    "data": "'{\"ok\": true}'",
+    "expectedResult": "True",
+    "answerCode": "import json\n\nprint(json.loads('{\"ok\": true}')[\"ok\"])"
+  },
+  {
+    "id": "PY-Q-190",
+    "topic": "JSON",
+    "level": "Intermediate",
+    "question": "Convert {'nums': [1, 2]} to JSON string.",
+    "data": "{'nums': [1, 2]}",
+    "expectedResult": "{\"nums\": [1, 2]}",
+    "answerCode": "import json\n\nprint(json.dumps({\"nums\": [1, 2]}))"
+  },
+  {
+    "id": "PY-Q-191",
+    "topic": "JSON",
+    "level": "Advanced",
+    "question": "Parse JSON string '{\"user\": {\"name\": \"Link\"}}' and print nested name.",
+    "data": "'{\"user\": {\"name\": \"Link\"}}'",
+    "expectedResult": "Link",
+    "answerCode": "import json\n\nprint(json.loads('{\"user\": {\"name\": \"Link\"}}')[\"user\"][\"name\"])"
+  },
+  {
+    "id": "PY-Q-192",
+    "topic": "Excel Files",
+    "level": "Beginner",
+    "question": "Read 'data.xlsx' and print shape tuple.",
+    "data": "File: data.xlsx",
+    "expectedResult": "Shape tuple printed",
+    "answerCode": "import pandas as pd\n\ndf = pd.read_excel(\"data.xlsx\")\nprint(df.shape)"
+  },
+  {
+    "id": "PY-Q-193",
+    "topic": "Excel Files",
+    "level": "Intermediate",
+    "question": "Compute mean of column 'cost' [10, 20, 30].",
+    "data": "cost: [10, 20, 30]",
+    "expectedResult": "20.0",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"cost\": [10, 20, 30]})\nprint(float(df[\"cost\"].mean()))"
+  },
+  {
+    "id": "PY-Q-194",
+    "topic": "Excel Files",
+    "level": "Advanced",
+    "question": "Filter DataFrame where 'qty' > 5 and print row count.",
+    "data": "qty: [2, 8, 12, 1]",
+    "expectedResult": "2",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"qty\": [2, 8, 12, 1]})\nprint(len(df[df[\"qty\"] > 5]))"
+  },
+  {
+    "id": "PY-Q-195",
+    "topic": "REST API",
+    "level": "Beginner",
+    "question": "Send GET request to '/v1/version' and print status code.",
+    "data": "URL: https://api.example.com/v1/version",
+    "expectedResult": "200",
+    "answerCode": "import requests\n\nr = requests.get(\"https://api.example.com/v1/version\", timeout=10)\nprint(r.status_code)"
+  },
+  {
+    "id": "PY-Q-196",
+    "topic": "REST API",
+    "level": "Intermediate",
+    "question": "Send POST request with JSON {'ping': 1} and print ok boolean.",
+    "data": "URL: https://api.example.com/v1/ping",
+    "expectedResult": "True",
+    "answerCode": "import requests\n\nr = requests.post(\"https://api.example.com/v1/ping\", json={\"ping\": 1}, timeout=10)\nprint(r.ok)"
+  },
+  {
+    "id": "PY-Q-197",
+    "topic": "REST API",
+    "level": "Advanced",
+    "question": "Read 'X-Request-Id' header from a response object.",
+    "data": "Header: X-Request-Id",
+    "expectedResult": "Header value",
+    "answerCode": "import requests\n\nr = requests.get(\"https://api.example.com/v1/items\", timeout=10)\nprint(r.headers.get(\"X-Request-Id\"))"
+  },
+  {
+    "id": "PY-Q-198",
+    "topic": "FastAPI",
+    "level": "Beginner",
+    "question": "Create a GET route '/status' returning {'status': 'up'}.",
+    "data": "Route: GET /status",
+    "expectedResult": "{\"status\": \"up\"}",
+    "answerCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/status\")\ndef status():\n    return {\"status\": \"up\"}"
+  },
+  {
+    "id": "PY-Q-199",
+    "topic": "FastAPI",
+    "level": "Intermediate",
+    "question": "Define a Pydantic model 'Metric' with name: str and value: float.",
+    "data": "Model: Metric",
+    "expectedResult": "{'name': 'cpu', 'value': 12.5}",
+    "answerCode": "from pydantic import BaseModel\n\nclass Metric(BaseModel):\n    name: str\n    value: float\n\nm = Metric(name=\"cpu\", value=12.5)\nprint(m.model_dump())"
+  },
+  {
+    "id": "PY-Q-200",
+    "topic": "FastAPI",
+    "level": "Advanced",
+    "question": "Create a GET route '/sum/{a}/{b}' returning {'sum': a + b}.",
+    "data": "a: int, b: int",
+    "expectedResult": "{\"sum\": 7}",
+    "answerCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/sum/{a}/{b}\")\ndef add_nums(a: int, b: int):\n    return {\"sum\": a + b}"
+  },
+  {
+    "id": "PY-Q-201",
+    "topic": "Django",
+    "level": "Beginner",
+    "question": "Select all Task rows ordered by 'title'.",
+    "data": "Model: Task(title)",
+    "expectedResult": "Task.objects.order_by('title')",
+    "answerCode": "qs = Task.objects.order_by(\"title\")"
+  },
+  {
+    "id": "PY-Q-202",
+    "topic": "Django",
+    "level": "Intermediate",
+    "question": "Filter Task rows where id__gt=5.",
+    "data": "Model: Task(id)",
+    "expectedResult": "Task.objects.filter(id__gt=5)",
+    "answerCode": "qs = Task.objects.filter(id__gt=5)"
+  },
+  {
+    "id": "PY-Q-203",
+    "topic": "Django",
+    "level": "Advanced",
+    "question": "Get distinct 'title' values from Task using .distinct().",
+    "data": "Model: Task(title)",
+    "expectedResult": "Distinct titles queryset",
+    "answerCode": "titles = Task.objects.values_list(\"title\", flat=True).distinct()"
+  },
+  {
+    "id": "PY-Q-204",
+    "topic": "Pandas",
+    "level": "Beginner",
+    "question": "Print maximum value of Series [1, 9, 3].",
+    "data": "[1, 9, 3]",
+    "expectedResult": "9",
+    "answerCode": "import pandas as pd\n\nprint(int(pd.Series([1, 9, 3]).max()))"
+  },
+  {
+    "id": "PY-Q-205",
+    "topic": "Pandas",
+    "level": "Intermediate",
+    "question": "Count rows where 'score' > 50.",
+    "data": "score: [40, 60, 80, 20]",
+    "expectedResult": "2",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"score\": [40, 60, 80, 20]})\nprint(len(df[df[\"score\"] > 50]))"
+  },
+  {
+    "id": "PY-Q-206",
+    "topic": "Pandas",
+    "level": "Advanced",
+    "question": "Compute product of Series [2, 3, 4] using .prod().",
+    "data": "[2, 3, 4]",
+    "expectedResult": "24",
+    "answerCode": "import pandas as pd\n\nprint(int(pd.Series([2, 3, 4]).prod()))"
+  },
+  {
+    "id": "PY-Q-207",
+    "topic": "Playwright",
+    "level": "Beginner",
+    "question": "Locate button with role 'button' and name 'Save' and click it.",
+    "data": "role='button', name='Save'",
+    "expectedResult": "Clicked Save",
+    "answerCode": "page.get_by_role(\"button\", name=\"Save\").click()\nprint(\"Clicked Save\")"
+  },
+  {
+    "id": "PY-Q-208",
+    "topic": "Playwright",
+    "level": "Intermediate",
+    "question": "Get text content of locator 'h1' and print it.",
+    "data": "Selector: h1",
+    "expectedResult": "Heading text",
+    "answerCode": "print(page.locator(\"h1\").text_content())"
+  },
+  {
+    "id": "PY-Q-209",
+    "topic": "Playwright",
+    "level": "Advanced",
+    "question": "Fill '#email' with 'user@example.com' and click 'button[type=\"submit\"]'.",
+    "data": "email='user@example.com'",
+    "expectedResult": "Submitted form",
+    "answerCode": "page.locator(\"#email\").fill(\"user@example.com\")\npage.locator(\"button[type='submit']\").click()\nprint(\"Submitted form\")"
+  },
+  {
+    "id": "PY-Q-210",
+    "topic": "PyTorch",
+    "level": "Beginner",
+    "question": "Create a 2x2 tensor of zeros and print its shape.",
+    "data": "torch.zeros((2, 2))",
+    "expectedResult": "torch.Size([2, 2])",
+    "answerCode": "import torch\n\nprint(torch.zeros((2, 2)).shape)"
+  },
+  {
+    "id": "PY-Q-211",
+    "topic": "PyTorch",
+    "level": "Intermediate",
+    "question": "Multiply tensor [2.0, 3.0, 4.0] by scalar 2.0 and print list.",
+    "data": "[2.0, 3.0, 4.0] * 2.0",
+    "expectedResult": "[4.0, 6.0, 8.0]",
+    "answerCode": "import torch\n\nt = torch.tensor([2.0, 3.0, 4.0]) * 2.0\nprint(t.tolist())"
+  },
+  {
+    "id": "PY-Q-212",
+    "topic": "PyTorch",
+    "level": "Advanced",
+    "question": "Unsqueeze a 1D tensor of shape (3,) at dim=0 and print shape.",
+    "data": "Shape: (3,), dim=0",
+    "expectedResult": "torch.Size([1, 3])",
+    "answerCode": "import torch\n\nt = torch.ones((3,)).unsqueeze(0)\nprint(t.shape)"
+  },
+  {
+    "id": "PY-Q-213",
+    "topic": "TinkerIt",
+    "level": "Beginner",
+    "question": "Create a tk.Button with text 'Exit' and print its text.",
+    "data": "text='Exit'",
+    "expectedResult": "Exit",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nb = tk.Button(root, text=\"Exit\")\nprint(b.cget(\"text\"))"
+  },
+  {
+    "id": "PY-Q-214",
+    "topic": "TinkerIt",
+    "level": "Intermediate",
+    "question": "Create a tk.IntVar() set to 42 and print its value.",
+    "data": "value=42",
+    "expectedResult": "42",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nv = tk.IntVar(value=42)\nprint(v.get())"
+  },
+  {
+    "id": "PY-Q-215",
+    "topic": "TinkerIt",
+    "level": "Advanced",
+    "question": "Create a tk.Text widget, insert 'Line 1' at '1.0', and print its content.",
+    "data": "index='1.0', text='Line 1'",
+    "expectedResult": "Line 1",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\ntxt = tk.Text(root)\ntxt.insert(\"1.0\", \"Line 1\")\nprint(txt.get(\"1.0\", \"end-1c\"))"
+  },
+  {
+    "id": "PY-Q-216",
+    "topic": "JSON",
+    "level": "Beginner",
+    "question": "Parse '[1, 2, 3, 4]' and print its length.",
+    "data": "'[1, 2, 3, 4]'",
+    "expectedResult": "4",
+    "answerCode": "import json\n\nprint(len(json.loads(\"[1, 2, 3, 4]\")))"
+  },
+  {
+    "id": "PY-Q-217",
+    "topic": "JSON",
+    "level": "Intermediate",
+    "question": "Serialize {'k': 'v'} with sort_keys=True.",
+    "data": "{'k': 'v'}",
+    "expectedResult": "{\"k\": \"v\"}",
+    "answerCode": "import json\n\nprint(json.dumps({\"k\": \"v\"}, sort_keys=True))"
+  },
+  {
+    "id": "PY-Q-218",
+    "topic": "JSON",
+    "level": "Advanced",
+    "question": "Parse '{\"items\": [{\"id\": 1}, {\"id\": 2}]}' and print sum of IDs.",
+    "data": "'{\"items\": [{\"id\": 1}, {\"id\": 2}]}'",
+    "expectedResult": "3",
+    "answerCode": "import json\n\nobj = json.loads('{\"items\": [{\"id\": 1}, {\"id\": 2}]}')\nprint(sum(x[\"id\"] for x in obj[\"items\"]))"
+  },
+  {
+    "id": "PY-Q-219",
+    "topic": "Excel Files",
+    "level": "Beginner",
+    "question": "Read 'items.xlsx' and print list of column names.",
+    "data": "File: items.xlsx",
+    "expectedResult": "Columns printed",
+    "answerCode": "import pandas as pd\n\ndf = pd.read_excel(\"items.xlsx\")\nprint(list(df.columns))"
+  },
+  {
+    "id": "PY-Q-220",
+    "topic": "Excel Files",
+    "level": "Intermediate",
+    "question": "Compute sum of column 'total' [15, 25, 60].",
+    "data": "total: [15, 25, 60]",
+    "expectedResult": "100",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"total\": [15, 25, 60]})\nprint(int(df[\"total\"].sum()))"
+  },
+  {
+    "id": "PY-Q-221",
+    "topic": "Excel Files",
+    "level": "Advanced",
+    "question": "Export DataFrame 'df' to 'final.xlsx' with sheet_name='Data' and index=False.",
+    "data": "sheet_name='Data', index=False",
+    "expectedResult": "Saved final.xlsx",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"col\": [1, 2]})\ndf.to_excel(\"final.xlsx\", sheet_name=\"Data\", index=False)\nprint(\"Saved final.xlsx\")"
+  },
+  {
+    "id": "PY-Q-222",
+    "topic": "REST API",
+    "level": "Beginner",
+    "question": "Send GET request to '/v1/ping' and print status_code.",
+    "data": "URL: https://api.example.com/v1/ping",
+    "expectedResult": "200",
+    "answerCode": "import requests\n\nr = requests.get(\"https://api.example.com/v1/ping\", timeout=10)\nprint(r.status_code)"
+  },
+  {
+    "id": "PY-Q-223",
+    "topic": "REST API",
+    "level": "Intermediate",
+    "question": "Send POST request with JSON {'mode': 'fast'} and print status_code.",
+    "data": "URL: https://api.example.com/v1/mode",
+    "expectedResult": "200",
+    "answerCode": "import requests\n\nr = requests.post(\"https://api.example.com/v1/mode\", json={\"mode\": \"fast\"}, timeout=10)\nprint(r.status_code)"
+  },
+  {
+    "id": "PY-Q-224",
+    "topic": "REST API",
+    "level": "Advanced",
+    "question": "Extract 'status' field from JSON response {'status': 'active'}.",
+    "data": "Response: {'status': 'active'}",
+    "expectedResult": "active",
+    "answerCode": "import requests\n\nr = requests.get(\"https://api.example.com/v1/state\", timeout=10)\nprint(r.json()[\"status\"])"
+  },
+  {
+    "id": "PY-Q-225",
+    "topic": "FastAPI",
+    "level": "Beginner",
+    "question": "Create a GET endpoint '/hello' returning {'hello': 'world'}.",
+    "data": "Route: GET /hello",
+    "expectedResult": "{\"hello\": \"world\"}",
+    "answerCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/hello\")\ndef hello():\n    return {\"hello\": \"world\"}"
+  },
+  {
+    "id": "PY-Q-226",
+    "topic": "FastAPI",
+    "level": "Intermediate",
+    "question": "Create a Pydantic model 'TaskIn' with title: str and done: bool = False.",
+    "data": "Model: TaskIn",
+    "expectedResult": "{'title': 'Test', 'done': False}",
+    "answerCode": "from pydantic import BaseModel\n\nclass TaskIn(BaseModel):\n    title: str\n    done: bool = False\n\nprint(TaskIn(title=\"Test\").model_dump())"
+  },
+  {
+    "id": "PY-Q-227",
+    "topic": "FastAPI",
+    "level": "Advanced",
+    "question": "Create a GET route '/items' with optional query param 'skip: int = 0'.",
+    "data": "Query param: skip=0",
+    "expectedResult": "{\"skip\": 0}",
+    "answerCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items\")\ndef items(skip: int = 0):\n    return {\"skip\": skip}"
+  },
+  {
+    "id": "PY-Q-228",
+    "topic": "Django",
+    "level": "Beginner",
+    "question": "Retrieve all Task objects using Task.objects.all().",
+    "data": "Model: Task",
+    "expectedResult": "Task.objects.all()",
+    "answerCode": "qs = Task.objects.all()"
+  },
+  {
+    "id": "PY-Q-229",
+    "topic": "Django",
+    "level": "Intermediate",
+    "question": "Filter Task rows where is_active=False using Django ORM.",
+    "data": "Model: Task(is_active)",
+    "expectedResult": "Task.objects.filter(is_active=False)",
+    "answerCode": "qs = Task.objects.filter(is_active=False)"
+  },
+  {
+    "id": "PY-Q-230",
+    "topic": "Django",
+    "level": "Advanced",
+    "question": "Use count() on filtered Task rows where is_active=True.",
+    "data": "Model: Task(is_active)",
+    "expectedResult": "Count printed",
+    "answerCode": "print(Task.objects.filter(is_active=True).count())"
+  },
+  {
+    "id": "PY-Q-231",
+    "topic": "Pandas",
+    "level": "Beginner",
+    "question": "Print sum of Series [10, 20, 30, 40].",
+    "data": "[10, 20, 30, 40]",
+    "expectedResult": "100",
+    "answerCode": "import pandas as pd\n\nprint(int(pd.Series([10, 20, 30, 40]).sum()))"
+  },
+  {
+    "id": "PY-Q-232",
+    "topic": "Pandas",
+    "level": "Intermediate",
+    "question": "Filter rows where 'val' == 5 and print count.",
+    "data": "val: [5, 1, 5, 2]",
+    "expectedResult": "2",
+    "answerCode": "import pandas as pd\n\ndf = pd.DataFrame({\"val\": [5, 1, 5, 2]})\nprint(len(df[df[\"val\"] == 5]))"
+  },
+  {
+    "id": "PY-Q-233",
+    "topic": "Pandas",
+    "level": "Advanced",
+    "question": "Compute mean of Series [10.0, 20.0, 30.0].",
+    "data": "[10.0, 20.0, 30.0]",
+    "expectedResult": "20.0",
+    "answerCode": "import pandas as pd\n\nprint(float(pd.Series([10.0, 20.0, 30.0]).mean()))"
+  },
+  {
+    "id": "PY-Q-234",
+    "topic": "Playwright",
+    "level": "Beginner",
+    "question": "Navigate to 'https://example.com' using page.goto('https://example.com').",
+    "data": "URL: https://example.com",
+    "expectedResult": "Navigated",
+    "answerCode": "page.goto(\"https://example.com\")\nprint(\"Navigated\")"
+  },
+  {
+    "id": "PY-Q-235",
+    "topic": "Playwright",
+    "level": "Intermediate",
+    "question": "Count elements matching locator 'button' using .count().",
+    "data": "Selector: button",
+    "expectedResult": "Button count printed",
+    "answerCode": "print(page.locator(\"button\").count())"
+  },
+  {
+    "id": "PY-Q-236",
+    "topic": "Playwright",
+    "level": "Advanced",
+    "question": "Click locator '#next-btn' and print 'Next clicked'.",
+    "data": "Selector: #next-btn",
+    "expectedResult": "Next clicked",
+    "answerCode": "page.locator(\"#next-btn\").click()\nprint(\"Next clicked\")"
+  },
+  {
+    "id": "PY-Q-237",
+    "topic": "PyTorch",
+    "level": "Beginner",
+    "question": "Create a 1D tensor of 3 ones and print its sum.",
+    "data": "torch.ones((3,))",
+    "expectedResult": "3.0",
+    "answerCode": "import torch\n\nprint(float(torch.ones((3,)).sum().item()))"
+  },
+  {
+    "id": "PY-Q-238",
+    "topic": "PyTorch",
+    "level": "Intermediate",
+    "question": "Compute sum of tensor [5.0, 5.0, 5.0].",
+    "data": "[5.0, 5.0, 5.0]",
+    "expectedResult": "15.0",
+    "answerCode": "import torch\n\nprint(float(torch.tensor([5.0, 5.0, 5.0]).sum().item()))"
+  },
+  {
+    "id": "PY-Q-239",
+    "topic": "PyTorch",
+    "level": "Advanced",
+    "question": "Compute shape of torch.zeros((2, 4)).",
+    "data": "torch.zeros((2, 4))",
+    "expectedResult": "torch.Size([2, 4])",
+    "answerCode": "import torch\n\nprint(torch.zeros((2, 4)).shape)"
+  },
+  {
+    "id": "PY-Q-240",
+    "topic": "TinkerIt",
+    "level": "Beginner",
+    "question": "Create a tk.Label with text 'Ready' and print its text.",
+    "data": "text='Ready'",
+    "expectedResult": "Ready",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nlbl = tk.Label(root, text=\"Ready\")\nprint(lbl.cget(\"text\"))"
+  },
+  {
+    "id": "PY-Q-241",
+    "topic": "TinkerIt",
+    "level": "Intermediate",
+    "question": "Create a tk.Button with text 'Go' and print its text.",
+    "data": "text='Go'",
+    "expectedResult": "Go",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nbtn = tk.Button(root, text=\"Go\")\nprint(btn.cget(\"text\"))"
+  },
+  {
+    "id": "PY-Q-242",
+    "topic": "TinkerIt",
+    "level": "Advanced",
+    "question": "Set geometry '500x300' on a Tkinter root window and print it.",
+    "data": "geometry='500x300'",
+    "expectedResult": "500x300+0+0",
+    "answerCode": "import tkinter as tk\n\nroot = tk.Tk()\nroot.geometry(\"500x300\")\nprint(root.geometry())"
+  },
+  {
+    "id": "PY-Q-243",
+    "topic": "JSON",
+    "level": "Beginner",
+    "question": "Serialize {'a': 10} to JSON string.",
+    "data": "{'a': 10}",
+    "expectedResult": "{\"a\": 10}",
+    "answerCode": "import json\n\nprint(json.dumps({\"a\": 10}))"
+  },
+  {
+    "id": "PY-Q-244",
+    "topic": "JSON",
+    "level": "Intermediate",
+    "question": "Parse '{\"n\": 7}' and print n + 3.",
+    "data": "'{\"n\": 7}'",
+    "expectedResult": "10",
+    "answerCode": "import json\n\nprint(json.loads('{\"n\": 7}')[\"n\"] + 3)"
+  },
+  {
+    "id": "PY-Q-245",
+    "topic": "Excel Files",
+    "level": "Beginner",
+    "question": "Read 'sheet1.xlsx' and print len(df).",
+    "data": "File: sheet1.xlsx",
+    "expectedResult": "Row count printed",
+    "answerCode": "import pandas as pd\n\ndf = pd.read_excel(\"sheet1.xlsx\")\nprint(len(df))"
+  },
+  {
+    "id": "PY-Q-246",
+    "topic": "REST API",
+    "level": "Beginner",
+    "question": "Send GET request to '/v1/ping' and print r.status_code.",
+    "data": "URL: https://api.example.com/v1/ping",
+    "expectedResult": "200",
+    "answerCode": "import requests\n\nr = requests.get(\"https://api.example.com/v1/ping\", timeout=10)\nprint(r.status_code)"
+  },
+  {
+    "id": "PY-Q-247",
+    "topic": "FastAPI",
+    "level": "Beginner",
+    "question": "Create a GET route '/ok' returning {'ok': True}.",
+    "data": "Route: GET /ok",
+    "expectedResult": "{\"ok\": true}",
+    "answerCode": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/ok\")\ndef ok():\n    return {\"ok\": True}"
+  },
+  {
+    "id": "PY-Q-248",
+    "topic": "Django",
+    "level": "Intermediate",
+    "question": "Filter Task rows where id=1 using Django ORM.",
+    "data": "Model: Task(id)",
+    "expectedResult": "Task.objects.filter(id=1)",
+    "answerCode": "qs = Task.objects.filter(id=1)"
+  },
+  {
+    "id": "PY-Q-249",
+    "topic": "Pandas",
+    "level": "Intermediate",
+    "question": "Print sum of Series [3, 6, 9].",
+    "data": "[3, 6, 9]",
+    "expectedResult": "18",
+    "answerCode": "import pandas as pd\n\nprint(int(pd.Series([3, 6, 9]).sum()))"
+  },
+  {
+    "id": "PY-Q-250",
+    "topic": "PyTorch",
+    "level": "Intermediate",
+    "question": "Print sum of tensor [1.0, 2.0, 3.0].",
+    "data": "[1.0, 2.0, 3.0]",
+    "expectedResult": "6.0",
+    "answerCode": "import torch\n\nprint(float(torch.tensor([1.0, 2.0, 3.0]).sum().item()))"
+  }
+]

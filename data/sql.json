@@ -1,0 +1,1352 @@
+[
+  {
+    "id": "SQL-CRUD-1",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Update the status of user id 4 to 'SUSPENDED'.",
+    "data": "Table: users(id, username, status)\n4 | apoc | ACTIVE",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "UPDATE users\nSET status = 'SUSPENDED'\nWHERE id = 4;"
+  },
+  {
+    "id": "SQL-CRUD-2",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Delete all rows from nodes where status is 'OFFLINE' and cores is less than 4.",
+    "data": "Table: nodes(id, hostname, status, cores)\n1 | n1 | OFFLINE | 2\n2 | n2 | OFFLINE | 8\n3 | n3 | ACTIVE | 2",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "DELETE FROM nodes\nWHERE status = 'OFFLINE' AND cores < 4;"
+  },
+  {
+    "id": "SQL-BASICS-1",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "List distinct roles in the operators table.",
+    "data": "Table: operators(id, role)\n1 | Pilot\n2 | Pilot\n3 | Engineer",
+    "expectedResult": "Pilot\nEngineer",
+    "answerCode": "SELECT DISTINCT role\nFROM operators;"
+  },
+  {
+    "id": "SQL-BASICS-2",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Select the name and salary of employees earning more than 80000, ordered by salary descending.",
+    "data": "Table: employees(id, name, dept, salary)\n1 | Neo | Ops | 95000\n2 | Trinity | Sec | 110000\n3 | Cypher | Ops | 62000",
+    "expectedResult": "Trinity | 110000\nNeo | 95000",
+    "answerCode": "SELECT name, salary\nFROM employees\nWHERE salary > 80000\nORDER BY salary DESC;"
+  },
+  {
+    "id": "SQL-JOB-1",
+    "topic": "Job Basics",
+    "level": "Intermediate",
+    "question": "Find orders whose total is above the average order total.",
+    "data": "Table: orders(id, total)\n1 | 100\n2 | 200\n3 | 300",
+    "expectedResult": "3 | 300",
+    "answerCode": "SELECT id, total\nFROM orders\nWHERE total > (SELECT AVG(total) FROM orders);"
+  },
+  {
+    "id": "SQL-JOB-2",
+    "topic": "Job Basics",
+    "level": "Intermediate",
+    "question": "Return each department name and total employee count using a LEFT JOIN and GROUP BY.",
+    "data": "departments(id, name): 1=Core, 2=Relay\nemp_dept(id, name, dept_id): 1=Neo/1, 2=Morpheus/1, 3=Link/2",
+    "expectedResult": "Core | 2\nRelay | 1",
+    "answerCode": "SELECT d.name, COUNT(e.id) AS total_employees\nFROM departments d\nLEFT JOIN emp_dept e ON e.dept_id = d.id\nGROUP BY d.id, d.name\nORDER BY d.id;"
+  },
+  {
+    "id": "SQL-ADV-1",
+    "topic": "Advanced",
+    "level": "Advanced",
+    "question": "Compute running cumulative revenue ordered by day using a window function.",
+    "data": "Table: daily_rev(day, rev)\n2026-01-01 | 50\n2026-01-02 | 75\n2026-01-03 | 25",
+    "expectedResult": "2026-01-01 | 50\n2026-01-02 | 125\n2026-01-03 | 150",
+    "answerCode": "SELECT day,\n  SUM(rev) OVER (ORDER BY day ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cumulative_rev\nFROM daily_rev;"
+  },
+  {
+    "id": "SQL-ADV-2",
+    "topic": "Advanced",
+    "level": "Advanced",
+    "question": "Rank sessions per user by duration_ms descending using DENSE_RANK.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)\ns1 | u1 | 400\ns2 | u1 | 900\ns3 | u2 | 500",
+    "expectedResult": "s2 | u1 | 900 | 1\ns1 | u1 | 400 | 2\ns3 | u2 | 500 | 1",
+    "answerCode": "SELECT session_id, user_id, duration_ms,\n  DENSE_RANK() OVER (PARTITION BY user_id ORDER BY duration_ms DESC) AS rnk\nFROM sessions\nORDER BY session_id;"
+  },
+  {
+    "id": "SQL-Q-009",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Insert a new user (id=5, username='dozer', status='ACTIVE') into users.",
+    "data": "Table: users(id, username, status)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "INSERT INTO users (id, username, status)\nVALUES (5, 'dozer', 'ACTIVE');"
+  },
+  {
+    "id": "SQL-Q-010",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Insert two operators in one statement: (4, 'Medic') and (5, 'Scout').",
+    "data": "Table: operators(id, role)",
+    "expectedResult": "2 row(s) affected",
+    "answerCode": "INSERT INTO operators (id, role)\nVALUES (4, 'Medic'), (5, 'Scout');"
+  },
+  {
+    "id": "SQL-Q-011",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Give a 10% salary raise to all employees in the 'Ops' department.",
+    "data": "Table: employees(id, name, dept, salary)\n1 | Neo | Ops | 95000\n3 | Cypher | Ops | 62000",
+    "expectedResult": "2 row(s) affected",
+    "answerCode": "UPDATE employees\nSET salary = CAST(salary * 1.10 AS INT)\nWHERE dept = 'Ops';"
+  },
+  {
+    "id": "SQL-Q-012",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Delete the order with id equal to 2.",
+    "data": "Table: orders(id, total)\n1 | 100\n2 | 200\n3 | 300",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "DELETE FROM orders\nWHERE id = 2;"
+  },
+  {
+    "id": "SQL-Q-013",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Set status to 'ONLINE' for all rows in nodes.",
+    "data": "Table: nodes(id, hostname, status, cores)",
+    "expectedResult": "3 row(s) affected",
+    "answerCode": "UPDATE nodes\nSET status = 'ONLINE';"
+  },
+  {
+    "id": "SQL-Q-014",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Insert a new department (id=3, name='Vault') into departments.",
+    "data": "Table: departments(id, name)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "INSERT INTO departments (id, name)\nVALUES (3, 'Vault');"
+  },
+  {
+    "id": "SQL-Q-015",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Delete all rows from sessions where duration_ms is less than 450.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "DELETE FROM sessions\nWHERE duration_ms < 450;"
+  },
+  {
+    "id": "SQL-Q-016",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Update daily_rev on '2026-01-03' so rev becomes 120.",
+    "data": "Table: daily_rev(day, rev)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "UPDATE daily_rev\nSET rev = 120\nWHERE day = '2026-01-03';"
+  },
+  {
+    "id": "SQL-Q-017",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Increase cores by 4 for nodes that have status 'ACTIVE'.",
+    "data": "Table: nodes(id, hostname, status, cores)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "UPDATE nodes\nSET cores = cores + 4\nWHERE status = 'ACTIVE';"
+  },
+  {
+    "id": "SQL-Q-018",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Insert a new order (id=4, total=450) only if id 4 does not already exist.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "INSERT OR IGNORE INTO orders (id, total)\nVALUES (4, 450);"
+  },
+  {
+    "id": "SQL-Q-019",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Replace or insert user (id=4, username='apoc', status='ARCHIVED').",
+    "data": "Table: users(id, username, status)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "INSERT OR REPLACE INTO users (id, username, status)\nVALUES (4, 'apoc', 'ARCHIVED');"
+  },
+  {
+    "id": "SQL-Q-020",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Update all employees in 'Sec' to have salary 125000.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "UPDATE employees\nSET salary = 125000\nWHERE dept = 'Sec';"
+  },
+  {
+    "id": "SQL-Q-021",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Delete orders whose total is strictly less than 150.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "DELETE FROM orders\nWHERE total < 150;"
+  },
+  {
+    "id": "SQL-Q-022",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Update session 's3' so duration_ms becomes 750.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "UPDATE sessions\nSET duration_ms = 750\nWHERE session_id = 's3';"
+  },
+  {
+    "id": "SQL-Q-023",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Insert a daily_rev row for '2026-01-04' with rev equal to 90.",
+    "data": "Table: daily_rev(day, rev)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "INSERT INTO daily_rev (day, rev)\nVALUES ('2026-01-04', 90);"
+  },
+  {
+    "id": "SQL-Q-024",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Delete operators whose role is 'Engineer'.",
+    "data": "Table: operators(id, role)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "DELETE FROM operators\nWHERE role = 'Engineer';"
+  },
+  {
+    "id": "SQL-Q-025",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Update emp_dept so employee id 3 belongs to department 1.",
+    "data": "Table: emp_dept(id, name, dept_id)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "UPDATE emp_dept\nSET dept_id = 1\nWHERE id = 3;"
+  },
+  {
+    "id": "SQL-Q-026",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Delete rows from emp_dept where dept_id is 2.",
+    "data": "Table: emp_dept(id, name, dept_id)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "DELETE FROM emp_dept\nWHERE dept_id = 2;"
+  },
+  {
+    "id": "SQL-Q-027",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Double the salary of employees whose salary is below the overall average salary.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "UPDATE employees\nSET salary = salary * 2\nWHERE salary < (SELECT AVG(salary) FROM employees);"
+  },
+  {
+    "id": "SQL-Q-028",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Delete sessions whose duration_ms is lower than the user's own average duration.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "DELETE FROM sessions\nWHERE duration_ms < (\n  SELECT AVG(s2.duration_ms)\n  FROM sessions s2\n  WHERE s2.user_id = sessions.user_id\n);"
+  },
+  {
+    "id": "SQL-Q-029",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Update nodes to set status='STANDBY' where cores equals the minimum core count in nodes.",
+    "data": "Table: nodes(id, hostname, status, cores)",
+    "expectedResult": "2 row(s) affected",
+    "answerCode": "UPDATE nodes\nSET status = 'STANDBY'\nWHERE cores = (SELECT MIN(cores) FROM nodes);"
+  },
+  {
+    "id": "SQL-Q-030",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Insert a new order with id=4 and total equal to the maximum total in orders.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "INSERT INTO orders (id, total)\nSELECT 4, MAX(total) FROM orders;"
+  },
+  {
+    "id": "SQL-Q-031",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Delete departments that have zero matching rows in emp_dept.",
+    "data": "departments(id, name), emp_dept(id, name, dept_id)",
+    "expectedResult": "0 row(s) affected",
+    "answerCode": "DELETE FROM departments\nWHERE id NOT IN (\n  SELECT DISTINCT dept_id FROM emp_dept WHERE dept_id IS NOT NULL\n);"
+  },
+  {
+    "id": "SQL-Q-032",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Add 25 to rev for every day whose rev is less than 75.",
+    "data": "Table: daily_rev(day, rev)",
+    "expectedResult": "2 row(s) affected",
+    "answerCode": "UPDATE daily_rev\nSET rev = rev + 25\nWHERE rev < 75;"
+  },
+  {
+    "id": "SQL-Q-033",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Select all columns from employees ordered by id ascending.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "1 | Neo | Ops | 95000\n2 | Trinity | Sec | 110000\n3 | Cypher | Ops | 62000",
+    "answerCode": "SELECT id, name, dept, salary\nFROM employees\nORDER BY id ASC;"
+  },
+  {
+    "id": "SQL-Q-034",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Select the name of employees in the 'Ops' department.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Neo\nCypher",
+    "answerCode": "SELECT name\nFROM employees\nWHERE dept = 'Ops';"
+  },
+  {
+    "id": "SQL-Q-035",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Count total rows in the orders table.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "3",
+    "answerCode": "SELECT COUNT(*)\nFROM orders;"
+  },
+  {
+    "id": "SQL-Q-036",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Find the maximum salary in the employees table.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "110000",
+    "answerCode": "SELECT MAX(salary)\nFROM employees;"
+  },
+  {
+    "id": "SQL-Q-037",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Find the minimum total in the orders table.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "100",
+    "answerCode": "SELECT MIN(total)\nFROM orders;"
+  },
+  {
+    "id": "SQL-Q-038",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Calculate the sum of all order totals.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "600",
+    "answerCode": "SELECT SUM(total)\nFROM orders;"
+  },
+  {
+    "id": "SQL-Q-039",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Select hostnames from nodes where cores is greater than or equal to 8.",
+    "data": "Table: nodes(id, hostname, status, cores)",
+    "expectedResult": "n2",
+    "answerCode": "SELECT hostname\nFROM nodes\nWHERE cores >= 8;"
+  },
+  {
+    "id": "SQL-Q-040",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Select all orders where total is between 150 and 300 inclusive.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "2 | 200\n3 | 300",
+    "answerCode": "SELECT id, total\nFROM orders\nWHERE total BETWEEN 150 AND 300\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-041",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Select session_id and duration_ms for sessions with duration_ms in (400, 500).",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "s1 | 400\ns3 | 500",
+    "answerCode": "SELECT session_id, duration_ms\nFROM sessions\nWHERE duration_ms IN (400, 500)\nORDER BY session_id;"
+  },
+  {
+    "id": "SQL-Q-042",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Select the top 2 highest-paying employees (name and salary).",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Trinity | 110000\nNeo | 95000",
+    "answerCode": "SELECT name, salary\nFROM employees\nORDER BY salary DESC\nLIMIT 2;"
+  },
+  {
+    "id": "SQL-Q-043",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Select users whose username starts with 'a'.",
+    "data": "Table: users(id, username, status)",
+    "expectedResult": "4 | apoc | ACTIVE",
+    "answerCode": "SELECT id, username, status\nFROM users\nWHERE username LIKE 'a%';"
+  },
+  {
+    "id": "SQL-Q-044",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Select all days and rev from daily_rev ordered by rev ascending.",
+    "data": "Table: daily_rev(day, rev)",
+    "expectedResult": "2026-01-03 | 25\n2026-01-01 | 50\n2026-01-02 | 75",
+    "answerCode": "SELECT day, rev\nFROM daily_rev\nORDER BY rev ASC;"
+  },
+  {
+    "id": "SQL-Q-045",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Select employee names where dept is not 'Sec'.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Neo\nCypher",
+    "answerCode": "SELECT name\nFROM employees\nWHERE dept <> 'Sec';"
+  },
+  {
+    "id": "SQL-Q-046",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Select distinct status values from nodes.",
+    "data": "Table: nodes(id, hostname, status, cores)",
+    "expectedResult": "OFFLINE\nACTIVE",
+    "answerCode": "SELECT DISTINCT status\nFROM nodes;"
+  },
+  {
+    "id": "SQL-Q-047",
+    "topic": "Basics",
+    "level": "Intermediate",
+    "question": "Select the average salary in the employees table.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "89000",
+    "answerCode": "SELECT AVG(salary)\nFROM employees;"
+  },
+  {
+    "id": "SQL-Q-048",
+    "topic": "Basics",
+    "level": "Intermediate",
+    "question": "Select name and a label 'High' if salary >= 90000 else 'Standard'.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Neo | High\nTrinity | High\nCypher | Standard",
+    "answerCode": "SELECT name,\n  CASE WHEN salary >= 90000 THEN 'High' ELSE 'Standard' END AS tier\nFROM employees\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-049",
+    "topic": "Basics",
+    "level": "Intermediate",
+    "question": "Select total rev for days on or after '2026-01-02'.",
+    "data": "Table: daily_rev(day, rev)",
+    "expectedResult": "100",
+    "answerCode": "SELECT SUM(rev)\nFROM daily_rev\nWHERE day >= '2026-01-02';"
+  },
+  {
+    "id": "SQL-Q-050",
+    "topic": "Basics",
+    "level": "Intermediate",
+    "question": "Select the second highest salary using ORDER BY, LIMIT, and OFFSET.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "95000",
+    "answerCode": "SELECT salary\nFROM employees\nORDER BY salary DESC\nLIMIT 1 OFFSET 1;"
+  },
+  {
+    "id": "SQL-Q-051",
+    "topic": "Basics",
+    "level": "Intermediate",
+    "question": "Count how many nodes have status 'OFFLINE'.",
+    "data": "Table: nodes(id, hostname, status, cores)",
+    "expectedResult": "2",
+    "answerCode": "SELECT COUNT(*)\nFROM nodes\nWHERE status = 'OFFLINE';"
+  },
+  {
+    "id": "SQL-Q-052",
+    "topic": "Basics",
+    "level": "Intermediate",
+    "question": "Select orders with total greater than 100 and less than 300.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "2 | 200",
+    "answerCode": "SELECT id, total\nFROM orders\nWHERE total > 100 AND total < 300;"
+  },
+  {
+    "id": "SQL-Q-053",
+    "topic": "Basics",
+    "level": "Intermediate",
+    "question": "Select uppercase usernames from users.",
+    "data": "Table: users(id, username, status)",
+    "expectedResult": "APOC",
+    "answerCode": "SELECT UPPER(username)\nFROM users;"
+  },
+  {
+    "id": "SQL-Q-054",
+    "topic": "Basics",
+    "level": "Intermediate",
+    "question": "Select duration_ms converted to seconds as duration_sec for session 's2'.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "0.9",
+    "answerCode": "SELECT duration_ms / 1000.0 AS duration_sec\nFROM sessions\nWHERE session_id = 's2';"
+  },
+  {
+    "id": "SQL-Q-055",
+    "topic": "Basics",
+    "level": "Intermediate",
+    "question": "Select departments ordered alphabetically by name.",
+    "data": "Table: departments(id, name)",
+    "expectedResult": "1 | Core\n2 | Relay",
+    "answerCode": "SELECT id, name\nFROM departments\nORDER BY name ASC;"
+  },
+  {
+    "id": "SQL-Q-056",
+    "topic": "Basics",
+    "level": "Intermediate",
+    "question": "Select employee id and name where salary is in (62000, 110000).",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "2 | Trinity\n3 | Cypher",
+    "answerCode": "SELECT id, name\nFROM employees\nWHERE salary IN (62000, 110000)\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-057",
+    "topic": "Basics",
+    "level": "Advanced",
+    "question": "Return departments with more than 1 employee using GROUP BY and HAVING.",
+    "data": "Table: emp_dept(id, name, dept_id)",
+    "expectedResult": "1 | 2",
+    "answerCode": "SELECT dept_id, COUNT(*) AS cnt\nFROM emp_dept\nGROUP BY dept_id\nHAVING COUNT(*) > 1;"
+  },
+  {
+    "id": "SQL-Q-058",
+    "topic": "Basics",
+    "level": "Advanced",
+    "question": "Select employee name and salary where salary equals the maximum salary in employees.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Trinity | 110000",
+    "answerCode": "SELECT name, salary\nFROM employees\nWHERE salary = (SELECT MAX(salary) FROM employees);"
+  },
+  {
+    "id": "SQL-Q-059",
+    "topic": "Basics",
+    "level": "Advanced",
+    "question": "Return the difference between maximum and minimum order total.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "200",
+    "answerCode": "SELECT MAX(total) - MIN(total) AS spread\nFROM orders;"
+  },
+  {
+    "id": "SQL-Q-060",
+    "topic": "Basics",
+    "level": "Advanced",
+    "question": "Count distinct user_id values in sessions.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "2",
+    "answerCode": "SELECT COUNT(DISTINCT user_id)\nFROM sessions;"
+  },
+  {
+    "id": "SQL-Q-061",
+    "topic": "Basics",
+    "level": "Advanced",
+    "question": "Select total rev for '2026-01-01' and '2026-01-02' combined.",
+    "data": "Table: daily_rev(day, rev)",
+    "expectedResult": "125",
+    "answerCode": "SELECT SUM(rev)\nFROM daily_rev\nWHERE day IN ('2026-01-01', '2026-01-02');"
+  },
+  {
+    "id": "SQL-Q-062",
+    "topic": "Basics",
+    "level": "Advanced",
+    "question": "Select hostname and cores for nodes whose cores are strictly above average cores.",
+    "data": "Table: nodes(id, hostname, status, cores)",
+    "expectedResult": "n2 | 8",
+    "answerCode": "SELECT hostname, cores\nFROM nodes\nWHERE cores > (SELECT AVG(cores) FROM nodes);"
+  },
+  {
+    "id": "SQL-Q-063",
+    "topic": "Job Basics",
+    "level": "Beginner",
+    "question": "Group employees by dept and return dept and total salary per department.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Ops | 157000\nSec | 110000",
+    "answerCode": "SELECT dept, SUM(salary) AS dept_salary\nFROM employees\nGROUP BY dept\nORDER BY dept;"
+  },
+  {
+    "id": "SQL-Q-064",
+    "topic": "Job Basics",
+    "level": "Beginner",
+    "question": "Join emp_dept with departments to list employee name and department name.",
+    "data": "emp_dept(id, name, dept_id), departments(id, name)",
+    "expectedResult": "Neo | Core\nMorpheus | Core\nLink | Relay",
+    "answerCode": "SELECT e.name, d.name\nFROM emp_dept e\nJOIN departments d ON e.dept_id = d.id\nORDER BY e.id;"
+  },
+  {
+    "id": "SQL-Q-065",
+    "topic": "Job Basics",
+    "level": "Beginner",
+    "question": "Group sessions by user_id and return user_id and total duration_ms.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "u1 | 1300\nu2 | 500",
+    "answerCode": "SELECT user_id, SUM(duration_ms) AS total_ms\nFROM sessions\nGROUP BY user_id\nORDER BY user_id;"
+  },
+  {
+    "id": "SQL-Q-066",
+    "topic": "Job Basics",
+    "level": "Beginner",
+    "question": "Count how many rows exist for each role in operators.",
+    "data": "Table: operators(id, role)",
+    "expectedResult": "Pilot | 2\nEngineer | 1",
+    "answerCode": "SELECT role, COUNT(*) AS role_count\nFROM operators\nGROUP BY role\nORDER BY role_count DESC;"
+  },
+  {
+    "id": "SQL-Q-067",
+    "topic": "Job Basics",
+    "level": "Beginner",
+    "question": "Find the average salary per department in employees.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Ops | 78500\nSec | 110000",
+    "answerCode": "SELECT dept, AVG(salary) AS avg_salary\nFROM employees\nGROUP BY dept\nORDER BY dept;"
+  },
+  {
+    "id": "SQL-Q-068",
+    "topic": "Job Basics",
+    "level": "Beginner",
+    "question": "Select orders whose total is greater than or equal to the average order total.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "2 | 200\n3 | 300",
+    "answerCode": "SELECT id, total\nFROM orders\nWHERE total >= (SELECT AVG(total) FROM orders)\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-069",
+    "topic": "Job Basics",
+    "level": "Intermediate",
+    "question": "Find departments whose total employee count is greater than 1.",
+    "data": "departments(id, name), emp_dept(id, name, dept_id)",
+    "expectedResult": "Core | 2",
+    "answerCode": "SELECT d.name, COUNT(e.id) AS emp_count\nFROM departments d\nJOIN emp_dept e ON e.dept_id = d.id\nGROUP BY d.id, d.name\nHAVING COUNT(e.id) > 1;"
+  },
+  {
+    "id": "SQL-Q-070",
+    "topic": "Job Basics",
+    "level": "Intermediate",
+    "question": "Find the maximum session duration_ms for each user_id.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "u1 | 900\nu2 | 500",
+    "answerCode": "SELECT user_id, MAX(duration_ms) AS max_ms\nFROM sessions\nGROUP BY user_id\nORDER BY user_id;"
+  },
+  {
+    "id": "SQL-Q-071",
+    "topic": "Job Basics",
+    "level": "Intermediate",
+    "question": "Group nodes by status and return status and total cores per status.",
+    "data": "Table: nodes(id, hostname, status, cores)",
+    "expectedResult": "OFFLINE | 10\nACTIVE | 2",
+    "answerCode": "SELECT status, SUM(cores) AS total_cores\nFROM nodes\nGROUP BY status\nORDER BY total_cores DESC;"
+  },
+  {
+    "id": "SQL-Q-072",
+    "topic": "Job Basics",
+    "level": "Intermediate",
+    "question": "Select employee names who work in the same department as 'Neo'.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Neo\nCypher",
+    "answerCode": "SELECT name\nFROM employees\nWHERE dept = (SELECT dept FROM employees WHERE name = 'Neo')\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-073",
+    "topic": "Job Basics",
+    "level": "Intermediate",
+    "question": "List each department name and the highest salary among employees in that department.",
+    "data": "departments(id, name), emp_dept(id, name, dept_id), employees(id, name, dept, salary)",
+    "expectedResult": "Core | 110000\nRelay | 62000",
+    "answerCode": "SELECT d.name, MAX(emp.salary) AS top_salary\nFROM departments d\nLEFT JOIN emp_dept ed ON ed.dept_id = d.id\nLEFT JOIN employees emp ON emp.name = ed.name\nGROUP BY d.id, d.name\nORDER BY d.id;"
+  },
+  {
+    "id": "SQL-Q-074",
+    "topic": "Job Basics",
+    "level": "Intermediate",
+    "question": "Count sessions per user_id where duration_ms >= 400.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "u1 | 2\nu2 | 1",
+    "answerCode": "SELECT user_id, COUNT(*) AS session_count\nFROM sessions\nWHERE duration_ms >= 400\nGROUP BY user_id\nORDER BY user_id;"
+  },
+  {
+    "id": "SQL-Q-075",
+    "topic": "Job Basics",
+    "level": "Intermediate",
+    "question": "Select orders whose total is below the maximum order total.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "1 | 100\n2 | 200",
+    "answerCode": "SELECT id, total\nFROM orders\nWHERE total < (SELECT MAX(total) FROM orders)\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-076",
+    "topic": "Job Basics",
+    "level": "Intermediate",
+    "question": "Group daily_rev by month prefix '2026-01' and return total revenue.",
+    "data": "Table: daily_rev(day, rev)",
+    "expectedResult": "2026-01 | 150",
+    "answerCode": "SELECT SUBSTR(day, 1, 7) AS ym, SUM(rev) AS month_rev\nFROM daily_rev\nGROUP BY SUBSTR(day, 1, 7);"
+  },
+  {
+    "id": "SQL-Q-077",
+    "topic": "Job Basics",
+    "level": "Advanced",
+    "question": "Find departments whose average linked employee salary is over 80000.",
+    "data": "departments(id, name), emp_dept(id, name, dept_id), employees(id, name, dept, salary)",
+    "expectedResult": "Core | 102500",
+    "answerCode": "SELECT d.name, AVG(emp.salary) AS avg_sal\nFROM departments d\nJOIN emp_dept ed ON ed.dept_id = d.id\nJOIN employees emp ON emp.name = ed.name\nGROUP BY d.id, d.name\nHAVING AVG(emp.salary) > 80000;"
+  },
+  {
+    "id": "SQL-Q-078",
+    "topic": "Job Basics",
+    "level": "Advanced",
+    "question": "Select employees earning strictly more than the average salary of 'Ops'.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Neo | 95000\nTrinity | 110000",
+    "answerCode": "SELECT name, salary\nFROM employees\nWHERE salary > (\n  SELECT AVG(salary) FROM employees WHERE dept = 'Ops'\n)\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-079",
+    "topic": "Job Basics",
+    "level": "Advanced",
+    "question": "List users whose total session duration_ms is greater than 600.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "u1 | 1300",
+    "answerCode": "SELECT user_id, SUM(duration_ms) AS total_ms\nFROM sessions\nGROUP BY user_id\nHAVING SUM(duration_ms) > 600;"
+  },
+  {
+    "id": "SQL-Q-080",
+    "topic": "Job Basics",
+    "level": "Advanced",
+    "question": "Find orders whose total is not equal to the minimum total in orders.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "2 | 200\n3 | 300",
+    "answerCode": "SELECT id, total\nFROM orders\nWHERE total <> (SELECT MIN(total) FROM orders)\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-081",
+    "topic": "Job Basics",
+    "level": "Advanced",
+    "question": "Return role and count for roles appearing at least 2 times in operators.",
+    "data": "Table: operators(id, role)",
+    "expectedResult": "Pilot | 2",
+    "answerCode": "SELECT role, COUNT(*) AS cnt\nFROM operators\nGROUP BY role\nHAVING COUNT(*) >= 2;"
+  },
+  {
+    "id": "SQL-Q-082",
+    "topic": "Job Basics",
+    "level": "Advanced",
+    "question": "Join emp_dept and departments and return only rows where department name is 'Relay'.",
+    "data": "emp_dept(id, name, dept_id), departments(id, name)",
+    "expectedResult": "Link | Relay",
+    "answerCode": "SELECT e.name, d.name\nFROM emp_dept e\nJOIN departments d ON e.dept_id = d.id\nWHERE d.name = 'Relay';"
+  },
+  {
+    "id": "SQL-Q-083",
+    "topic": "Advanced",
+    "level": "Beginner",
+    "question": "Assign ROW_NUMBER ordered by salary descending across employees.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Trinity | 1\nNeo | 2\nCypher | 3",
+    "answerCode": "SELECT name, ROW_NUMBER() OVER (ORDER BY salary DESC) AS rn\nFROM employees;"
+  },
+  {
+    "id": "SQL-Q-084",
+    "topic": "Advanced",
+    "level": "Beginner",
+    "question": "Compute running total of order totals ordered by id.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "1 | 100\n2 | 300\n3 | 600",
+    "answerCode": "SELECT id, SUM(total) OVER (ORDER BY id) AS running_total\nFROM orders;"
+  },
+  {
+    "id": "SQL-Q-085",
+    "topic": "Advanced",
+    "level": "Beginner",
+    "question": "Use a CTE to select employees with salary >= 95000.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Neo | 95000\nTrinity | 110000",
+    "answerCode": "WITH high_earners AS (\n  SELECT name, salary, id\n  FROM employees\n  WHERE salary >= 95000\n)\nSELECT name, salary FROM high_earners ORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-086",
+    "topic": "Advanced",
+    "level": "Beginner",
+    "question": "Show each session_id and the previous user session duration using LAG.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "s1 | NULL\ns2 | 400\ns3 | NULL",
+    "answerCode": "SELECT session_id,\n  LAG(duration_ms) OVER (PARTITION BY user_id ORDER BY session_id) AS prev_ms\nFROM sessions\nORDER BY session_id;"
+  },
+  {
+    "id": "SQL-Q-087",
+    "topic": "Advanced",
+    "level": "Beginner",
+    "question": "Show each session_id and the next user session duration using LEAD.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "s1 | 900\ns2 | NULL\ns3 | NULL",
+    "answerCode": "SELECT session_id,\n  LEAD(duration_ms) OVER (PARTITION BY user_id ORDER BY session_id) AS next_ms\nFROM sessions\nORDER BY session_id;"
+  },
+  {
+    "id": "SQL-Q-088",
+    "topic": "Advanced",
+    "level": "Beginner",
+    "question": "Use COALESCE to replace NULL with 0 when selecting rev.",
+    "data": "Table: daily_rev(day, rev)",
+    "expectedResult": "2026-01-01 | 50\n2026-01-02 | 75\n2026-01-03 | 25",
+    "answerCode": "SELECT day, COALESCE(rev, 0) AS rev\nFROM daily_rev\nORDER BY day;"
+  },
+  {
+    "id": "SQL-Q-089",
+    "topic": "Advanced",
+    "level": "Intermediate",
+    "question": "Rank employees within each dept by salary descending using RANK.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Neo | Ops | 1\nCypher | Ops | 2\nTrinity | Sec | 1",
+    "answerCode": "SELECT name, dept,\n  RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS dept_rank\nFROM employees\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-090",
+    "topic": "Advanced",
+    "level": "Intermediate",
+    "question": "Compute a 2-day moving average of rev ordered by day.",
+    "data": "Table: daily_rev(day, rev)",
+    "expectedResult": "2026-01-01 | 50\n2026-01-02 | 62.5\n2026-01-03 | 50",
+    "answerCode": "SELECT day,\n  AVG(rev) OVER (ORDER BY day ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS moving_avg\nFROM daily_rev;"
+  },
+  {
+    "id": "SQL-Q-091",
+    "topic": "Advanced",
+    "level": "Intermediate",
+    "question": "Use a CTE with aggregate total to filter orders above average total.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "3 | 300",
+    "answerCode": "WITH avg_cte AS (\n  SELECT AVG(total) AS avg_t FROM orders\n)\nSELECT o.id, o.total\nFROM orders o, avg_cte\nWHERE o.total > avg_cte.avg_t;"
+  },
+  {
+    "id": "SQL-Q-092",
+    "topic": "Advanced",
+    "level": "Intermediate",
+    "question": "Include each employee's salary alongside the department average salary via window AVG.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Neo | 95000 | 78500\nTrinity | 110000 | 110000\nCypher | 62000 | 78500",
+    "answerCode": "SELECT name, salary,\n  AVG(salary) OVER (PARTITION BY dept) AS dept_avg\nFROM employees\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-093",
+    "topic": "Advanced",
+    "level": "Intermediate",
+    "question": "Compute difference between each session duration_ms and the user's max duration_ms.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "s1 | 500\ns2 | 0\ns3 | 0",
+    "answerCode": "SELECT session_id,\n  MAX(duration_ms) OVER (PARTITION BY user_id) - duration_ms AS gap_from_max\nFROM sessions\nORDER BY session_id;"
+  },
+  {
+    "id": "SQL-Q-094",
+    "topic": "Advanced",
+    "level": "Intermediate",
+    "question": "Use FIRST_VALUE on duration_ms ordered by duration_ms DESC per user.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "s1 | 900\ns2 | 900\ns3 | 500",
+    "answerCode": "SELECT session_id,\n  FIRST_VALUE(duration_ms) OVER (PARTITION BY user_id ORDER BY duration_ms DESC) AS top_ms\nFROM sessions\nORDER BY session_id;"
+  },
+  {
+    "id": "SQL-Q-095",
+    "topic": "Advanced",
+    "level": "Advanced",
+    "question": "Use a recursive CTE to generate numbers 1 through 5.",
+    "data": "Anchor: 1, Step: n + 1 while n < 5",
+    "expectedResult": "1\n2\n3\n4\n5",
+    "answerCode": "WITH RECURSIVE seq(n) AS (\n  SELECT 1\n  UNION ALL\n  SELECT n + 1 FROM seq WHERE n < 5\n)\nSELECT n FROM seq;"
+  },
+  {
+    "id": "SQL-Q-096",
+    "topic": "Advanced",
+    "level": "Advanced",
+    "question": "Use conditional aggregation (SUM with CASE WHEN) to count active vs offline nodes.",
+    "data": "Table: nodes(id, hostname, status, cores)",
+    "expectedResult": "1 | 2",
+    "answerCode": "SELECT\n  SUM(CASE WHEN status = 'ACTIVE' THEN 1 ELSE 0 END) AS active_cnt,\n  SUM(CASE WHEN status = 'OFFLINE' THEN 1 ELSE 0 END) AS offline_cnt\nFROM nodes;"
+  },
+  {
+    "id": "SQL-Q-097",
+    "topic": "Advanced",
+    "level": "Advanced",
+    "question": "Compute percentage of total order revenue for each order rounded to 1 decimal.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "1 | 16.7\n2 | 33.3\n3 | 50.0",
+    "answerCode": "SELECT id,\n  ROUND(total * 100.0 / SUM(total) OVER (), 1) AS pct_share\nFROM orders\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-098",
+    "topic": "Advanced",
+    "level": "Advanced",
+    "question": "Return only the #1 ranked session per user by duration_ms descending.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "s2 | u1 | 900\ns3 | u2 | 500",
+    "answerCode": "WITH ranked AS (\n  SELECT session_id, user_id, duration_ms,\n    ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY duration_ms DESC) AS rn\n  FROM sessions\n)\nSELECT session_id, user_id, duration_ms\nFROM ranked\nWHERE rn = 1\nORDER BY session_id;"
+  },
+  {
+    "id": "SQL-Q-099",
+    "topic": "Advanced",
+    "level": "Advanced",
+    "question": "Compute day-over-day change in rev using LAG.",
+    "data": "Table: daily_rev(day, rev)",
+    "expectedResult": "2026-01-01 | NULL\n2026-01-02 | 25\n2026-01-03 | -50",
+    "answerCode": "SELECT day,\n  rev - LAG(rev) OVER (ORDER BY day) AS dod_change\nFROM daily_rev;"
+  },
+  {
+    "id": "SQL-Q-100",
+    "topic": "Advanced",
+    "level": "Advanced",
+    "question": "Split employees into 2 salary quartiles using NTILE(2).",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Trinity | 1\nNeo | 1\nCypher | 2",
+    "answerCode": "SELECT name, NTILE(2) OVER (ORDER BY salary DESC) AS bucket\nFROM employees;"
+  },
+  {
+    "id": "SQL-Q-101",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Insert a new employee (4, 'Tank', 'Ops', 88000) into employees.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "INSERT INTO employees (id, name, dept, salary)\nVALUES (4, 'Tank', 'Ops', 88000);"
+  },
+  {
+    "id": "SQL-Q-102",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Update operator id 3 so role becomes 'Architect'.",
+    "data": "Table: operators(id, role)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "UPDATE operators\nSET role = 'Architect'\nWHERE id = 3;"
+  },
+  {
+    "id": "SQL-Q-103",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Delete daily_rev rows where rev is equal to 25.",
+    "data": "Table: daily_rev(day, rev)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "DELETE FROM daily_rev\nWHERE rev = 25;"
+  },
+  {
+    "id": "SQL-Q-104",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Update department id 2 name to 'Relay-B'.",
+    "data": "Table: departments(id, name)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "UPDATE departments\nSET name = 'Relay-B'\nWHERE id = 2;"
+  },
+  {
+    "id": "SQL-Q-105",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Delete orders whose total is greater than the average order total.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "DELETE FROM orders\nWHERE total > (SELECT AVG(total) FROM orders);"
+  },
+  {
+    "id": "SQL-Q-106",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Update nodes to double cores where cores is less than 8.",
+    "data": "Table: nodes(id, hostname, status, cores)",
+    "expectedResult": "2 row(s) affected",
+    "answerCode": "UPDATE nodes\nSET cores = cores * 2\nWHERE cores < 8;"
+  },
+  {
+    "id": "SQL-Q-107",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Select name and dept for employees ordered by name ascending.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Cypher | Ops\nNeo | Ops\nTrinity | Sec",
+    "answerCode": "SELECT name, dept\nFROM employees\nORDER BY name ASC;"
+  },
+  {
+    "id": "SQL-Q-108",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Select orders where total is greater than 150.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "2 | 200\n3 | 300",
+    "answerCode": "SELECT id, total\nFROM orders\nWHERE total > 150\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-109",
+    "topic": "Basics",
+    "level": "Intermediate",
+    "question": "Select session_id and user_id where duration_ms is at least 500.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "s2 | u1\ns3 | u2",
+    "answerCode": "SELECT session_id, user_id\nFROM sessions\nWHERE duration_ms >= 500\nORDER BY session_id;"
+  },
+  {
+    "id": "SQL-Q-110",
+    "topic": "Basics",
+    "level": "Intermediate",
+    "question": "Select day and rev where rev is not 75.",
+    "data": "Table: daily_rev(day, rev)",
+    "expectedResult": "2026-01-01 | 50\n2026-01-03 | 25",
+    "answerCode": "SELECT day, rev\nFROM daily_rev\nWHERE rev <> 75\nORDER BY day;"
+  },
+  {
+    "id": "SQL-Q-111",
+    "topic": "Basics",
+    "level": "Advanced",
+    "question": "Select employees with salary between 70000 and 100000 inclusive.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Neo | 95000",
+    "answerCode": "SELECT name, salary\nFROM employees\nWHERE salary BETWEEN 70000 AND 100000;"
+  },
+  {
+    "id": "SQL-Q-112",
+    "topic": "Basics",
+    "level": "Advanced",
+    "question": "Count how many sessions belong to user 'u1'.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "2",
+    "answerCode": "SELECT COUNT(*)\nFROM sessions\nWHERE user_id = 'u1';"
+  },
+  {
+    "id": "SQL-Q-113",
+    "topic": "Job Basics",
+    "level": "Beginner",
+    "question": "Select all employees from emp_dept who belong to dept_id 1.",
+    "data": "Table: emp_dept(id, name, dept_id)",
+    "expectedResult": "1 | Neo\n2 | Morpheus",
+    "answerCode": "SELECT id, name\nFROM emp_dept\nWHERE dept_id = 1\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-114",
+    "topic": "Job Basics",
+    "level": "Beginner",
+    "question": "Return total number of rows in employees per dept.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Ops | 2\nSec | 1",
+    "answerCode": "SELECT dept, COUNT(*) AS emp_cnt\nFROM employees\nGROUP BY dept\nORDER BY dept;"
+  },
+  {
+    "id": "SQL-Q-115",
+    "topic": "Job Basics",
+    "level": "Intermediate",
+    "question": "Return minimum salary per department in employees.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Ops | 62000\nSec | 110000",
+    "answerCode": "SELECT dept, MIN(salary) AS min_sal\nFROM employees\nGROUP BY dept\nORDER BY dept;"
+  },
+  {
+    "id": "SQL-Q-116",
+    "topic": "Job Basics",
+    "level": "Intermediate",
+    "question": "Join departments and emp_dept and return department name and employee name for dept_id 1.",
+    "data": "departments(id, name), emp_dept(id, name, dept_id)",
+    "expectedResult": "Core | Neo\nCore | Morpheus",
+    "answerCode": "SELECT d.name, e.name\nFROM departments d\nJOIN emp_dept e ON e.dept_id = d.id\nWHERE d.id = 1\nORDER BY e.id;"
+  },
+  {
+    "id": "SQL-Q-117",
+    "topic": "Job Basics",
+    "level": "Advanced",
+    "question": "Find user_id values whose average session duration_ms is greater than 600.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "u1 | 650",
+    "answerCode": "SELECT user_id, AVG(duration_ms) AS avg_ms\nFROM sessions\nGROUP BY user_id\nHAVING AVG(duration_ms) > 600;"
+  },
+  {
+    "id": "SQL-Q-118",
+    "topic": "Job Basics",
+    "level": "Advanced",
+    "question": "Select orders where total is strictly above the minimum order total.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "2 | 200\n3 | 300",
+    "answerCode": "SELECT id, total\nFROM orders\nWHERE total > (SELECT MIN(total) FROM orders)\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-119",
+    "topic": "Advanced",
+    "level": "Beginner",
+    "question": "Use a CTE to get days where rev >= 50.",
+    "data": "Table: daily_rev(day, rev)",
+    "expectedResult": "2026-01-01 | 50\n2026-01-02 | 75",
+    "answerCode": "WITH good_days AS (\n  SELECT day, rev FROM daily_rev WHERE rev >= 50\n)\nSELECT day, rev FROM good_days ORDER BY day;"
+  },
+  {
+    "id": "SQL-Q-120",
+    "topic": "Advanced",
+    "level": "Beginner",
+    "question": "Compute running count of rows in orders ordered by id.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "1 | 1\n2 | 2\n3 | 3",
+    "answerCode": "SELECT id, COUNT(*) OVER (ORDER BY id) AS running_cnt\nFROM orders;"
+  },
+  {
+    "id": "SQL-Q-121",
+    "topic": "Advanced",
+    "level": "Intermediate",
+    "question": "Compute cumulative duration_ms per user ordered by session_id.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "s1 | 400\ns2 | 1300\ns3 | 500",
+    "answerCode": "SELECT session_id,\n  SUM(duration_ms) OVER (PARTITION BY user_id ORDER BY session_id) AS cum_ms\nFROM sessions\nORDER BY session_id;"
+  },
+  {
+    "id": "SQL-Q-122",
+    "topic": "Advanced",
+    "level": "Intermediate",
+    "question": "Select employee name and overall company average salary using a window function.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Neo | 89000\nTrinity | 89000\nCypher | 89000",
+    "answerCode": "SELECT name, AVG(salary) OVER () AS company_avg\nFROM employees\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-123",
+    "topic": "Advanced",
+    "level": "Advanced",
+    "question": "Return each session_id and the duration_ms of the user's longest session.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "s1 | 900\ns2 | 900\ns3 | 500",
+    "answerCode": "SELECT session_id,\n  MAX(duration_ms) OVER (PARTITION BY user_id) AS user_max_ms\nFROM sessions\nORDER BY session_id;"
+  },
+  {
+    "id": "SQL-Q-124",
+    "topic": "Advanced",
+    "level": "Advanced",
+    "question": "Use a CTE to compute department totals and return departments with total > 100000.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Ops | 157000\nSec | 110000",
+    "answerCode": "WITH dept_totals AS (\n  SELECT dept, SUM(salary) AS tot\n  FROM employees\n  GROUP BY dept\n)\nSELECT dept, tot FROM dept_totals WHERE tot > 100000 ORDER BY dept;"
+  },
+  {
+    "id": "SQL-Q-125",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Insert a new node (4, 'n4', 'ACTIVE', 16) into nodes.",
+    "data": "Table: nodes(id, hostname, status, cores)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "INSERT INTO nodes (id, hostname, status, cores)\nVALUES (4, 'n4', 'ACTIVE', 16);"
+  },
+  {
+    "id": "SQL-Q-126",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Update user id 4 status back to 'ACTIVE'.",
+    "data": "Table: users(id, username, status)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "UPDATE users\nSET status = 'ACTIVE'\nWHERE id = 4;"
+  },
+  {
+    "id": "SQL-Q-127",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Delete sessions where duration_ms is equal to the minimum duration_ms in sessions.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "DELETE FROM sessions\nWHERE duration_ms = (SELECT MIN(duration_ms) FROM sessions);"
+  },
+  {
+    "id": "SQL-Q-128",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Select all columns from departments ordered by id descending.",
+    "data": "Table: departments(id, name)",
+    "expectedResult": "2 | Relay\n1 | Core",
+    "answerCode": "SELECT id, name\nFROM departments\nORDER BY id DESC;"
+  },
+  {
+    "id": "SQL-Q-129",
+    "topic": "Basics",
+    "level": "Intermediate",
+    "question": "Select orders where total is greater than or equal to 200.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "2 | 200\n3 | 300",
+    "answerCode": "SELECT id, total\nFROM orders\nWHERE total >= 200\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-130",
+    "topic": "Basics",
+    "level": "Advanced",
+    "question": "Select employee names whose salary is not equal to 95000.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Trinity\nCypher",
+    "answerCode": "SELECT name\nFROM employees\nWHERE salary <> 95000\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-131",
+    "topic": "Job Basics",
+    "level": "Beginner",
+    "question": "Count total rows in sessions grouped by user_id.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "u1 | 2\nu2 | 1",
+    "answerCode": "SELECT user_id, COUNT(*) AS cnt\nFROM sessions\nGROUP BY user_id\nORDER BY user_id;"
+  },
+  {
+    "id": "SQL-Q-132",
+    "topic": "Job Basics",
+    "level": "Intermediate",
+    "question": "Find the sum of total in orders where total > 100.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "500",
+    "answerCode": "SELECT SUM(total)\nFROM orders\nWHERE total > 100;"
+  },
+  {
+    "id": "SQL-Q-133",
+    "topic": "Job Basics",
+    "level": "Advanced",
+    "question": "Return departments that have at least 1 employee in emp_dept.",
+    "data": "departments(id, name), emp_dept(id, name, dept_id)",
+    "expectedResult": "Core\nRelay",
+    "answerCode": "SELECT DISTINCT d.name\nFROM departments d\nJOIN emp_dept e ON e.dept_id = d.id\nORDER BY d.id;"
+  },
+  {
+    "id": "SQL-Q-134",
+    "topic": "Advanced",
+    "level": "Beginner",
+    "question": "Select day and rev with DENSE_RANK ordered by rev descending.",
+    "data": "Table: daily_rev(day, rev)",
+    "expectedResult": "2026-01-02 | 1\n2026-01-01 | 2\n2026-01-03 | 3",
+    "answerCode": "SELECT day, DENSE_RANK() OVER (ORDER BY rev DESC) AS rnk\nFROM daily_rev;"
+  },
+  {
+    "id": "SQL-Q-135",
+    "topic": "Advanced",
+    "level": "Intermediate",
+    "question": "Compute running max of cores ordered by id in nodes.",
+    "data": "Table: nodes(id, hostname, status, cores)",
+    "expectedResult": "1 | 2\n2 | 8\n3 | 8",
+    "answerCode": "SELECT id, MAX(cores) OVER (ORDER BY id) AS max_cores_so_far\nFROM nodes;"
+  },
+  {
+    "id": "SQL-Q-136",
+    "topic": "Advanced",
+    "level": "Advanced",
+    "question": "Use a CTE to compute average order total and list order ids above that average.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "3",
+    "answerCode": "WITH stats AS (\n  SELECT AVG(total) AS avg_total FROM orders\n)\nSELECT id FROM orders, stats WHERE total > stats.avg_total;"
+  },
+  {
+    "id": "SQL-Q-137",
+    "topic": "CRUD",
+    "level": "Beginner",
+    "question": "Insert a new order (id=5, total=50) into orders.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "INSERT INTO orders (id, total)\nVALUES (5, 50);"
+  },
+  {
+    "id": "SQL-Q-138",
+    "topic": "CRUD",
+    "level": "Intermediate",
+    "question": "Update nodes so status becomes 'MAINTENANCE' where hostname is 'n1'.",
+    "data": "Table: nodes(id, hostname, status, cores)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "UPDATE nodes\nSET status = 'MAINTENANCE'\nWHERE hostname = 'n1';"
+  },
+  {
+    "id": "SQL-Q-139",
+    "topic": "CRUD",
+    "level": "Advanced",
+    "question": "Delete employees whose salary is less than 70000.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "1 row(s) affected",
+    "answerCode": "DELETE FROM employees\nWHERE salary < 70000;"
+  },
+  {
+    "id": "SQL-Q-140",
+    "topic": "Basics",
+    "level": "Beginner",
+    "question": "Select username and status from users.",
+    "data": "Table: users(id, username, status)",
+    "expectedResult": "apoc | ACTIVE",
+    "answerCode": "SELECT username, status\nFROM users;"
+  },
+  {
+    "id": "SQL-Q-141",
+    "topic": "Basics",
+    "level": "Intermediate",
+    "question": "Select session_id and duration_ms ordered by duration_ms descending.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "s2 | 900\ns3 | 500\ns1 | 400",
+    "answerCode": "SELECT session_id, duration_ms\nFROM sessions\nORDER BY duration_ms DESC;"
+  },
+  {
+    "id": "SQL-Q-142",
+    "topic": "Basics",
+    "level": "Advanced",
+    "question": "Select the sum of rev for all days in daily_rev.",
+    "data": "Table: daily_rev(day, rev)",
+    "expectedResult": "150",
+    "answerCode": "SELECT SUM(rev)\nFROM daily_rev;"
+  },
+  {
+    "id": "SQL-Q-143",
+    "topic": "Job Basics",
+    "level": "Beginner",
+    "question": "Group emp_dept by dept_id and return dept_id and employee count.",
+    "data": "Table: emp_dept(id, name, dept_id)",
+    "expectedResult": "1 | 2\n2 | 1",
+    "answerCode": "SELECT dept_id, COUNT(*) AS cnt\nFROM emp_dept\nGROUP BY dept_id\nORDER BY dept_id;"
+  },
+  {
+    "id": "SQL-Q-144",
+    "topic": "Job Basics",
+    "level": "Intermediate",
+    "question": "Return average order total across all rows in orders.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "200",
+    "answerCode": "SELECT AVG(total)\nFROM orders;"
+  },
+  {
+    "id": "SQL-Q-145",
+    "topic": "Job Basics",
+    "level": "Advanced",
+    "question": "Return dept and total salary for departments where total salary is at least 110000.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Ops | 157000\nSec | 110000",
+    "answerCode": "SELECT dept, SUM(salary) AS total_sal\nFROM employees\nGROUP BY dept\nHAVING SUM(salary) >= 110000\nORDER BY dept;"
+  },
+  {
+    "id": "SQL-Q-146",
+    "topic": "Advanced",
+    "level": "Beginner",
+    "question": "Compute running sum of rev ordered by day ascending.",
+    "data": "Table: daily_rev(day, rev)",
+    "expectedResult": "2026-01-01 | 50\n2026-01-02 | 125\n2026-01-03 | 150",
+    "answerCode": "SELECT day, SUM(rev) OVER (ORDER BY day ASC) AS cum_rev\nFROM daily_rev;"
+  },
+  {
+    "id": "SQL-Q-147",
+    "topic": "Advanced",
+    "level": "Intermediate",
+    "question": "Use ROW_NUMBER ordered by id ascending on orders.",
+    "data": "Table: orders(id, total)",
+    "expectedResult": "1 | 1\n2 | 2\n3 | 3",
+    "answerCode": "SELECT id, ROW_NUMBER() OVER (ORDER BY id ASC) AS rn\nFROM orders;"
+  },
+  {
+    "id": "SQL-Q-148",
+    "topic": "Advanced",
+    "level": "Advanced",
+    "question": "Use a CTE to select users with duration_ms >= 500 and return session_id and duration_ms.",
+    "data": "Table: sessions(session_id, user_id, duration_ms)",
+    "expectedResult": "s2 | 900\ns3 | 500",
+    "answerCode": "WITH long_sessions AS (\n  SELECT session_id, duration_ms\n  FROM sessions\n  WHERE duration_ms >= 500\n)\nSELECT session_id, duration_ms FROM long_sessions ORDER BY session_id;"
+  },
+  {
+    "id": "SQL-Q-149",
+    "topic": "Advanced",
+    "level": "Advanced",
+    "question": "Compute total cores across all nodes using a window SUM.",
+    "data": "Table: nodes(id, hostname, status, cores)",
+    "expectedResult": "1 | 12\n2 | 12\n3 | 12",
+    "answerCode": "SELECT id, SUM(cores) OVER () AS all_cores\nFROM nodes\nORDER BY id;"
+  },
+  {
+    "id": "SQL-Q-150",
+    "topic": "Advanced",
+    "level": "Advanced",
+    "question": "Rank employees by salary descending using DENSE_RANK.",
+    "data": "Table: employees(id, name, dept, salary)",
+    "expectedResult": "Trinity | 1\nNeo | 2\nCypher | 3",
+    "answerCode": "SELECT name, DENSE_RANK() OVER (ORDER BY salary DESC) AS sal_rank\nFROM employees;"
+  }
+]
